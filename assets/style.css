@@ -1292,12 +1292,12 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   letter-spacing: inherit;
   line-height: 1;
   color: currentColor;
-  opacity: .42;
+  opacity: .5;
   transition: opacity .35s var(--ease), border-color .35s var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
 
-.lang__btn:hover { opacity: .78; }
+.lang__btn:hover { opacity: .82; }
 
 .lang__btn.is-active {
   opacity: 1;
@@ -1374,5 +1374,12 @@ html[data-lang="en"] .journal-coming__line {
 html[data-lang="en"] .stay__feats li { letter-spacing: .1em; }
 
 html[data-lang="en"] .brand__acc { letter-spacing: .06em; }
+
+html[data-lang="en"] .brand__list { max-width: 460px; }
+
+html[data-lang="en"] .brand__acc-body p {
+  line-height: 1.88;
+  letter-spacing: 0;
+}
 
 html[data-lang="en"] .stay__name { letter-spacing: 0; }
