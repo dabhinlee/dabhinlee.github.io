@@ -515,12 +515,49 @@ section[id] { scroll-margin-top: 76px; }
   color: var(--muted);
 }
 
-/* ---------- stays — upcoming (4·5호점, COMING SOON) ---------- */
+/* ---------- stays — upcoming (4호점, COMING SOON) ---------- */
 
+/* 단일 카드 — 컨테이너 전체 폭을 쓰는 와이드 카드 */
 .stays--upcoming {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(24px, 3.2vw, 52px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
   margin-top: clamp(56px, 7vw, 96px);
+}
+
+.stay__soon-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 6px 12px;
+  background: rgba(28, 25, 23, .82);
+  color: rgba(251, 248, 243, .92);
+  font-size: 9.5px;
+  letter-spacing: .18em;
+}
+
+.stay--upcoming .stay__body {
+  margin-top: clamp(28px, 6vw, 32px);
+}
+
+/* 데스크톱 — 사진 좌 / 텍스트 우 가로형 와이드 split */
+@media (min-width: 901px) {
+  .stay--upcoming {
+    display: grid;
+    grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+    column-gap: clamp(36px, 4.6vw, 76px);
+    align-items: center;
+  }
+
+  .stay--upcoming .stay__media { aspect-ratio: 16 / 10; }
+
+  .stay--upcoming .stay__body {
+    margin-top: 0;
+    padding-right: clamp(0px, 2vw, 32px);
+  }
+
+  .stay--upcoming .stay__soon {
+    margin-top: clamp(26px, 3vw, 40px);
+    padding-top: 0;
+  }
 }
 
 .stay--upcoming .stay__media::after {
@@ -552,9 +589,13 @@ section[id] { scroll-margin-top: 76px; }
   backdrop-filter: blur(6px);
 }
 
-.stay--upcoming .stay__name { margin-top: clamp(20px, 2vw, 24px); }
+.stay--upcoming .stay__name { margin-top: clamp(18px, 2vw, 24px); }
 
-.stay--upcoming .stay__desc { color: var(--muted); }
+.stay--upcoming .stay__desc {
+  margin-top: 18px;
+  max-width: 34em;
+  color: var(--muted);
+}
 
 .stay__soon {
   display: inline-flex;
