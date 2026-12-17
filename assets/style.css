@@ -653,6 +653,45 @@ section[id] { scroll-margin-top: 76px; }
 }
 .journal__card:hover .journal__more { color: var(--bronze); border-color: var(--bronze); }
 
+/* ---------- journal — coming soon ---------- */
+
+.journal-coming {
+  max-width: 1180px;
+  margin: clamp(44px, 6vw, 72px) auto 0;
+  padding: clamp(56px, 9vw, 104px) clamp(22px, 5vw, 64px);
+  border: 1px solid var(--line);
+  background: var(--ivory);
+  text-align: center;
+}
+
+.journal-coming__label {
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: .42em;
+  text-indent: .42em;
+  color: var(--bronze);
+}
+
+.journal-coming__label::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 1px;
+  margin: 22px auto 0;
+  background: var(--bronze);
+  opacity: .45;
+}
+
+.journal-coming__line {
+  margin-top: clamp(20px, 3vw, 30px);
+  font-family: var(--serif-ko);
+  font-weight: 400;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.75;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
 /* ---------- contact ---------- */
 
 .section--contact { background: var(--ivory); padding-bottom: clamp(58px, 7vw, 100px); }
