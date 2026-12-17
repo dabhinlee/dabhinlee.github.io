@@ -666,27 +666,8 @@ section[id] { scroll-margin-top: 76px; }
   word-break: keep-all;
 }
 
-.contact__phone {
-  display: inline-block;
-  margin-top: clamp(30px, 4vw, 46px);
-  font-family: var(--serif-ko);
-  font-weight: 300;
-  font-size: clamp(34px, 6.4vw, 76px);
-  line-height: 1;
-  letter-spacing: .01em;
-  transition: color .4s var(--ease);
-}
-.contact__phone:hover { color: var(--bronze); }
-
-.contact__intl {
-  margin-top: 14px;
-  font-size: 11px;
-  letter-spacing: .12em;
-  color: var(--muted);
-}
-
 .contact__book {
-  margin: clamp(44px, 5vw, 64px) auto 0;
+  margin: clamp(30px, 4vw, 46px) auto 0;
   padding-top: 26px;
   max-width: 620px;
   border-top: 1px solid var(--line);
