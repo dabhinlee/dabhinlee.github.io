@@ -80,16 +80,43 @@
     Array.prototype.forEach.call(items, function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- ambient bgm ---------- */
+  /* ---------- ambient bgm (3 tracks, random, no back-to-back repeat) ---------- */
   var bgm = document.getElementById('ll-bgm');
   var bgmBtn = document.getElementById('bgmToggle');
   var bgmLabel = document.getElementById('bgmLabel');
 
   if (bgm && bgmBtn) {
     var BGM_VOL = 0.4;
+    var BGM_VER = '20261217f';
+    var BGM_TRACKS = [
+      './assets/bgm-1.mp3?v=' + BGM_VER,
+      './assets/bgm-2.mp3?v=' + BGM_VER,
+      './assets/bgm-3.mp3?v=' + BGM_VER
+    ];
+    var lastTrack = -1;
+    var errorRetries = 0;
     var fadeTimer = null;
 
+    bgm.loop = false;
+    bgm.removeAttribute('loop');
     bgm.volume = BGM_VOL;
+
+    var pickTrack = function () {
+      var n = BGM_TRACKS.length;
+      if (n < 2) return 0;
+      var idx;
+      do {
+        idx = Math.floor(Math.random() * n);
+      } while (idx === lastTrack);
+      return idx;
+    };
+
+    var useTrack = function (idx) {
+      lastTrack = idx;
+      bgm.volume = 0;
+      bgm.src = BGM_TRACKS[idx];
+      bgm.load();
+    };
 
     var fadeTo = function (target, ms, done) {
       if (fadeTimer) clearInterval(fadeTimer);
@@ -116,25 +143,45 @@
       if (bgmLabel) bgmLabel.textContent = on ? 'Playing' : 'Sound';
     };
 
+    var playCurrent = function () {
+      bgm.volume = 0;
+      var req = bgm.play();
+      if (req && typeof req.then === 'function') {
+        req.then(function () {
+          fadeTo(BGM_VOL, 1600);
+        }).catch(function () {
+          bgm.volume = BGM_VOL;
+          setBgmState(false);
+        });
+      } else {
+        fadeTo(BGM_VOL, 1600);
+      }
+    };
+
     bgmBtn.addEventListener('click', function () {
       if (bgm.paused) {
-        bgm.volume = 0;
-        var req = bgm.play();
-        if (req && typeof req.then === 'function') {
-          req.then(function () {
-            fadeTo(BGM_VOL, 1600);
-          }).catch(function () {
-            setBgmState(false);
-          });
-        } else {
-          fadeTo(BGM_VOL, 1600);
-        }
+        if (!bgm.getAttribute('src')) useTrack(pickTrack());
+        playCurrent();
       } else {
         fadeTo(0, 420, function () {
           bgm.pause();
           bgm.volume = BGM_VOL;
         });
       }
+    });
+
+    /* a finished track hands over to a different one, never the same back to back */
+    bgm.addEventListener('ended', function () {
+      useTrack(pickTrack());
+      playCurrent();
+    });
+
+    /* if a file fails to load, try another track a couple of times instead of going silent */
+    bgm.addEventListener('error', function () {
+      if (!bgm.getAttribute('src') || errorRetries >= BGM_TRACKS.length - 1) return;
+      errorRetries += 1;
+      useTrack(pickTrack());
+      playCurrent();
     });
 
     bgm.addEventListener('play', function () { setBgmState(true); });
