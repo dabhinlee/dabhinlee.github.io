@@ -89,7 +89,7 @@
     var BGM_VOL = 0.4;
     var fadeTimer = null;
 
-    bgm.volume = 0;
+    bgm.volume = BGM_VOL;
 
     var fadeTo = function (target, ms, done) {
       if (fadeTimer) clearInterval(fadeTimer);
@@ -130,7 +130,10 @@
           fadeTo(BGM_VOL, 1600);
         }
       } else {
-        fadeTo(0, 420, function () { bgm.pause(); });
+        fadeTo(0, 420, function () {
+          bgm.pause();
+          bgm.volume = BGM_VOL;
+        });
       }
     });
 
