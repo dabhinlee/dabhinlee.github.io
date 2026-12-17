@@ -855,6 +855,15 @@ section[id] { scroll-margin-top: 76px; }
 }
 .contact__links a:hover { color: var(--bronze); border-color: var(--bronze); }
 
+.contact__direct {
+  margin: clamp(28px, 3.6vw, 40px) auto 0;
+  padding-top: 26px;
+  max-width: 620px;
+  border-top: 1px solid var(--line);
+}
+
+.contact__tel { letter-spacing: .1em; }
+
 .contact__note {
   margin-top: 26px;
   font-size: 11.5px;
@@ -918,6 +927,7 @@ section[id] { scroll-margin-top: 76px; }
 .footer__links {
   display: flex;
   flex-direction: column;
+  flex-wrap: wrap;
   gap: 8px;
   justify-self: end;
   text-align: right;
@@ -1002,7 +1012,7 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .contact__links a { border-bottom: 0; padding-bottom: 0; }
 
   .footer__inner { grid-template-columns: 1fr; gap: 22px; }
-  .footer__links { flex-direction: row; }
+  .footer__links { flex-direction: row; flex-wrap: wrap; gap: 10px 20px; }
   .footer__rooms span { display: block; }
   .footer__rooms span + span::before { content: none; }
 }
