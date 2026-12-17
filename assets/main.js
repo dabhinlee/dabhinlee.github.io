@@ -3,6 +3,95 @@
 
   document.documentElement.classList.add('js');
 
+  /* ---------- language : KR / EN ---------- */
+  var root = document.documentElement;
+  var LANG_KEY = 'll-lang';
+  var langHooks = [];
+
+  var urlLang = function () {
+    try {
+      var p = new URLSearchParams(window.location.search).get('lang');
+      return (p === 'en' || p === 'ko') ? p : null;
+    } catch (e) { return null; }
+  };
+
+  var storedLang = function () {
+    try {
+      var s = localStorage.getItem(LANG_KEY);
+      return (s === 'en' || s === 'ko') ? s : null;
+    } catch (e) { return null; }
+  };
+
+  var currentLang = (function () {
+    var marked = root.getAttribute('data-lang');
+    if (marked === 'en' || marked === 'ko') return marked;
+    return urlLang() || storedLang() || 'ko';
+  })();
+
+  var t = function (ko, en) { return currentLang === 'en' ? en : ko; };
+
+  var EN_ATTRS = ['alt', 'aria-label', 'title', 'content'];
+
+  var swapText = function (lang) {
+    var nodes = document.querySelectorAll('[data-en]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.__koHTML === undefined) el.__koHTML = el.innerHTML;
+      var markup = lang === 'en' ? el.getAttribute('data-en') : el.__koHTML;
+      if (el.innerHTML !== markup) el.innerHTML = markup;
+    }
+
+    for (var a = 0; a < EN_ATTRS.length; a++) {
+      var attr = EN_ATTRS[a];
+      var list = document.querySelectorAll('[data-en-' + attr + ']');
+      for (var j = 0; j < list.length; j++) {
+        var node = list[j];
+        if (!node.__koAttrs) node.__koAttrs = {};
+        if (node.__koAttrs[attr] === undefined) node.__koAttrs[attr] = node.getAttribute(attr) || '';
+        var value = lang === 'en' ? node.getAttribute('data-en-' + attr) : node.__koAttrs[attr];
+        if (value) node.setAttribute(attr, value);
+        else node.removeAttribute(attr);
+      }
+    }
+  };
+
+  var syncLangButtons = function (lang) {
+    var btns = document.querySelectorAll('[data-lang-btn]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-lang-btn') === lang;
+      if (on) btns[i].classList.add('is-active');
+      else btns[i].classList.remove('is-active');
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  };
+
+  var applyLang = function (lang, writeUrl) {
+    currentLang = lang;
+    swapText(lang);
+    root.setAttribute('lang', lang === 'en' ? 'en' : 'ko');
+    root.setAttribute('data-lang', lang);
+    syncLangButtons(lang);
+
+    if (writeUrl) {
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.set('lang', lang);
+        window.history.replaceState(null, '', url.toString());
+      } catch (e) {}
+    }
+
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+
+    for (var i = 0; i < langHooks.length; i++) langHooks[i](lang);
+  };
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lang-btn]'), function (btn) {
+    btn.addEventListener('click', function () {
+      var lang = btn.getAttribute('data-lang-btn');
+      if (lang && lang !== currentLang) applyLang(lang, true);
+    });
+  });
+
   /* ---------- nav state ---------- */
   var nav = document.getElementById('nav');
   var onScroll = function () {
@@ -106,6 +195,11 @@
     window.addEventListener('resize', function () {
       if (accOpen) accPanel.style.height = 'auto';
     });
+
+    /* a language switch rewrites the panel text, so re-measure it */
+    langHooks.push(function () {
+      if (accOpen) accPanel.style.height = 'auto';
+    });
   }
 
   /* ---------- scroll reveal ---------- */
@@ -169,9 +263,9 @@
       var i = 0;
       fadeTimer = setInterval(function () {
         i += 1;
-        var t = Math.min(1, i / steps);
-        bgm.volume = Math.max(0, Math.min(1, from + (target - from) * t));
-        if (t >= 1) {
+        var t2 = Math.min(1, i / steps);
+        bgm.volume = Math.max(0, Math.min(1, from + (target - from) * t2));
+        if (t2 >= 1) {
           clearInterval(fadeTimer);
           fadeTimer = null;
           bgm.volume = target;
@@ -183,7 +277,9 @@
     var setBgmState = function (on) {
       bgmBtn.classList.toggle('is-on', on);
       bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      bgmBtn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
+      bgmBtn.setAttribute('aria-label', on
+        ? t('배경음악 끄기', 'Turn off background music')
+        : t('배경음악 켜기', 'Turn on background music'));
       if (bgmLabel) bgmLabel.textContent = on ? 'Playing' : 'Sound';
     };
 
@@ -231,5 +327,13 @@
     bgm.addEventListener('play', function () { setBgmState(true); });
     bgm.addEventListener('pause', function () { setBgmState(false); });
     setBgmState(false);
+
+    /* keep the toggle's wording in the chosen language */
+    langHooks.push(function () {
+      setBgmState(bgmBtn.classList.contains('is-on'));
+    });
   }
+
+  /* ---------- first paint with the chosen language ---------- */
+  applyLang(currentLang, false);
 })();
