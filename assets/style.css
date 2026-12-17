@@ -994,3 +994,142 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .hero__scroll i { animation: none; }
   .stay__img, .journal__media img { transition: none; }
 }
+
+/* ---------- ambient bgm toggle ---------- */
+
+:root { --sound-clear: 84px; }
+
+.bgm {
+  position: fixed;
+  z-index: 86;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 16px 0 15px;
+  border: 1px solid rgba(154, 123, 79, .45);
+  border-radius: 999px;
+  background: rgba(28, 25, 23, .64);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  color: rgba(251, 248, 243, .92);
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  line-height: 1;
+  box-shadow: 0 6px 20px rgba(28, 25, 23, .18);
+  transition: background .45s var(--ease), border-color .45s var(--ease),
+              color .45s var(--ease), box-shadow .45s var(--ease),
+              transform .45s var(--ease);
+}
+
+.bgm:hover {
+  background: rgba(28, 25, 23, .84);
+  border-color: rgba(154, 123, 79, .9);
+  color: var(--ivory);
+}
+
+.bgm:active { transform: scale(.97); }
+
+.bgm:focus-visible {
+  outline: 1px solid rgba(251, 248, 243, .85);
+  outline-offset: 3px;
+}
+
+.bgm__mark {
+  position: relative;
+  display: block;
+  width: 11px;
+  height: 14px;
+  flex: none;
+  color: var(--bronze);
+}
+
+.bgm__note {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1;
+  transition: opacity .35s var(--ease);
+}
+
+.bgm__bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity .35s var(--ease);
+}
+
+.bgm__bars i {
+  display: block;
+  width: 2px;
+  height: 11px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: scaleY(.4);
+  transform-origin: center;
+  animation: bgmBar 1.15s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.bgm__bars i:nth-child(2) { height: 13px; animation-delay: .19s; }
+.bgm__bars i:nth-child(3) { height: 9px; animation-delay: .38s; }
+
+@keyframes bgmBar {
+  0%, 100% { transform: scaleY(.32); }
+  50% { transform: scaleY(1); }
+}
+
+.bgm.is-on {
+  border-color: rgba(154, 123, 79, .95);
+  background: rgba(28, 25, 23, .78);
+  box-shadow: 0 6px 22px rgba(28, 25, 23, .24);
+}
+
+.bgm.is-on .bgm__note { opacity: 0; }
+.bgm.is-on .bgm__bars { opacity: 1; }
+.bgm.is-on .bgm__bars i { animation-play-state: running; }
+
+/* keep the hero scroll cue clear of the floating sound pill */
+.hero__bottom { padding-right: var(--sound-clear); }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bgm { background: rgba(28, 25, 23, .84); }
+  .bgm.is-on { background: rgba(28, 25, 23, .9); }
+}
+
+@media (max-width: 1100px) {
+  :root { --sound-clear: 96px; }
+}
+
+@media (max-width: 900px) {
+  :root { --sound-clear: 108px; }
+}
+
+@media (max-width: 760px) {
+  :root { --sound-clear: 124px; }
+  .footer { padding-bottom: 64px; }
+  .bgm {
+    height: 36px;
+    gap: 8px;
+    padding: 0 14px 0 13px;
+    font-size: 9px;
+    letter-spacing: .24em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bgm, .bgm__note, .bgm__bars { transition: none; }
+  .bgm__bars i { animation: none; transform: scaleY(.7); }
+}

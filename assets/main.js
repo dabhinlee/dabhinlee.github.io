@@ -79,4 +79,63 @@
   } else {
     Array.prototype.forEach.call(items, function (el) { el.classList.add('is-in'); });
   }
+
+  /* ---------- ambient bgm ---------- */
+  var bgm = document.getElementById('ll-bgm');
+  var bgmBtn = document.getElementById('bgmToggle');
+  var bgmLabel = document.getElementById('bgmLabel');
+
+  if (bgm && bgmBtn) {
+    var BGM_VOL = 0.4;
+    var fadeTimer = null;
+
+    bgm.volume = 0;
+
+    var fadeTo = function (target, ms, done) {
+      if (fadeTimer) clearInterval(fadeTimer);
+      var from = bgm.volume;
+      var steps = Math.max(1, Math.round(ms / 40));
+      var i = 0;
+      fadeTimer = setInterval(function () {
+        i += 1;
+        var t = Math.min(1, i / steps);
+        bgm.volume = Math.max(0, Math.min(1, from + (target - from) * t));
+        if (t >= 1) {
+          clearInterval(fadeTimer);
+          fadeTimer = null;
+          bgm.volume = target;
+          if (done) done();
+        }
+      }, 40);
+    };
+
+    var setBgmState = function (on) {
+      bgmBtn.classList.toggle('is-on', on);
+      bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      bgmBtn.setAttribute('aria-label', on ? '배경음악 끄기' : '배경음악 켜기');
+      if (bgmLabel) bgmLabel.textContent = on ? 'Playing' : 'Sound';
+    };
+
+    bgmBtn.addEventListener('click', function () {
+      if (bgm.paused) {
+        bgm.volume = 0;
+        var req = bgm.play();
+        if (req && typeof req.then === 'function') {
+          req.then(function () {
+            fadeTo(BGM_VOL, 1600);
+          }).catch(function () {
+            setBgmState(false);
+          });
+        } else {
+          fadeTo(BGM_VOL, 1600);
+        }
+      } else {
+        fadeTo(0, 420, function () { bgm.pause(); });
+      }
+    });
+
+    bgm.addEventListener('play', function () { setBgmState(true); });
+    bgm.addEventListener('pause', function () { setBgmState(false); });
+    setBgmState(false);
+  }
 })();

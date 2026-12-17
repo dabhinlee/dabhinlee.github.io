@@ -9,12 +9,12 @@
 <meta property="og:title" content="LIBERTY LEE · SEOUL PRIVATE STAY">
 <meta property="og:description" content="강남역 · 역삼, 양재역 · 서초 | 도심 속 프라이빗 스테이">
 <meta property="og:type" content="website">
-<meta property="og:image" content="./assets/hero-poster.jpg">
+<meta property="og:image" content="https://libertylee.co.kr/assets/hero-poster.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231C1917'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%239A7B4F' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+KR:wght@200;300;400;500&family=Noto+Serif+KR:wght@200;300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/style.css?v=20261217d">
+<link rel="stylesheet" href="./assets/style.css?v=20261217e">
 </head>
 <body>
 
@@ -240,6 +240,16 @@
   <p class="footer__copy">© 2026 LIBERTY LEE. All rights reserved.</p>
 </footer>
 
-<script src="./assets/main.js"></script>
+<audio id="ll-bgm" src="./assets/bgm.mp3" loop preload="none"></audio>
+
+<button class="bgm" id="bgmToggle" type="button" aria-pressed="false" aria-label="배경음악 켜기">
+  <span class="bgm__mark" aria-hidden="true">
+    <span class="bgm__note">♪</span>
+    <span class="bgm__bars"><i></i><i></i><i></i></span>
+  </span>
+  <span class="bgm__label" id="bgmLabel">Sound</span>
+</button>
+
+<script src="./assets/main.js?v=20261217e"></script>
 </body>
 </html>
