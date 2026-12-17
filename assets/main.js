@@ -64,6 +64,50 @@
     });
   });
 
+  /* ---------- brand · 04 host note accordion ---------- */
+  var accBtn = document.getElementById('brandAccBtn');
+  var accPanel = document.getElementById('brandAccPanel');
+
+  if (accBtn && accPanel) {
+    var accBody = accPanel.firstElementChild;
+    var accOpen = false;
+    var accReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    var accExpand = function () {
+      accOpen = true;
+      accBtn.setAttribute('aria-expanded', 'true');
+      accPanel.classList.add('is-open');
+      accPanel.style.height = accReduce.matches ? 'auto' : accBody.offsetHeight + 'px';
+    };
+
+    var accCollapse = function () {
+      accOpen = false;
+      accBtn.setAttribute('aria-expanded', 'false');
+      accPanel.classList.remove('is-open');
+      if (accReduce.matches) {
+        accPanel.style.height = '0px';
+        return;
+      }
+      accPanel.style.height = accBody.offsetHeight + 'px';
+      void accPanel.offsetHeight; /* lock the current height before collapsing */
+      accPanel.style.height = '0px';
+    };
+
+    accBtn.addEventListener('click', function () {
+      if (accOpen) accCollapse(); else accExpand();
+    });
+
+    /* let the height free itself once opened, so reflow and zoom stay exact */
+    accPanel.addEventListener('transitionend', function (e) {
+      if (e.target !== accPanel || e.propertyName !== 'height') return;
+      if (accOpen) accPanel.style.height = 'auto';
+    });
+
+    window.addEventListener('resize', function () {
+      if (accOpen) accPanel.style.height = 'auto';
+    });
+  }
+
   /* ---------- scroll reveal ---------- */
   var items = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
