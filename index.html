@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIBERTY LEE · SEOUL PRIVATE STAY</title>
+<meta name="description" content="리버티리 — 강남역·양재역·서초, 세 개의 프라이빗 스테이. Stay like home.">
+<meta name="theme-color" content="#1C1917">
+<meta property="og:title" content="LIBERTY LEE · SEOUL PRIVATE STAY">
+<meta property="og:description" content="강남역 · 양재역 · 서초 | 도심 속 프라이빗 스테이">
+<meta property="og:type" content="website">
+<meta property="og:image" content="./assets/hero-poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231C1917'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%239A7B4F' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+KR:wght@200;300;400;500&family=Noto+Serif+KR:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <button class="menu__close" id="menuClose" aria-label="메뉴 닫기"><span></span><span></span></button>
+  <nav class="menu__nav" aria-label="모바일 메뉴">
+    <a href="#stays">STAYS <em>세 개의 방</em></a>
+    <a href="#brand">BRAND <em>브랜드 이야기</em></a>
+    <a href="#journal">JOURNAL <em>기록</em></a>
+    <a href="#contact">CONTACT <em>문의</em></a>
+  </nav>
+  <div class="menu__foot">
+    <a href="tel:+821030563433">+82 10 3056 3433</a>
+    <span>SEOUL PRIVATE STAY</span>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top" aria-label="LIBERTY LEE 홈">
+    LIBERTY LEE
+    <span class="nav__sub">SEOUL PRIVATE STAY</span>
+  </a>
+  <nav class="nav__links" aria-label="주요 메뉴">
+    <a href="#stays">STAYS</a>
+    <a href="#brand">BRAND</a>
+    <a href="#journal">JOURNAL</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+  <a class="nav__cta" href="tel:+821030563433">예약 문의</a>
+  <button class="nav__burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="./assets/hero-poster.jpg" aria-hidden="true">
+      <source src="./assets/hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero__frame" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="eyebrow eyebrow--light">LIBERTY LEE · SEOUL PRIVATE STAY</p>
+      <h1 class="hero__title">Stay like home</h1>
+      <p class="hero__sub">강남역 · 양재역 · 서초 <span class="hero__bar">|</span> 도심 속 프라이빗 스테이</p>
+    </div>
+    <div class="hero__bottom">
+      <span>SEOUL, KOREA</span>
+      <a class="hero__scroll" href="#stays"><i></i>SCROLL</a>
+    </div>
+  </section>
+
+  <!-- STAYS -->
+  <section class="section section--stays" id="stays">
+    <div class="section__head reveal">
+      <p class="eyebrow">01 — STAYS</p>
+      <h2 class="section__title">세 개의 방, 같은 기준</h2>
+      <p class="lead">강남과 양재, 서초. 세 곳 모두 역에서 걸어서 닿는 도심 안에 있습니다. 청소와 정비는 같은 손이 봅니다.</p>
+    </div>
+
+    <div class="stays">
+
+      <article class="stay reveal">
+        <div class="stay__media">
+          <span class="stay__tag">1호점</span>
+          <img class="stay__img" id="img-stay-1" src="./assets/stay-1.jpg" alt="1호점 침실 — 낮은 조명과 침대, 창가 커튼" width="1800" height="1350">
+        </div>
+        <div class="stay__thumbs" role="group" aria-label="1호점 사진 선택">
+          <button class="stay__thumb is-active" data-target="#img-stay-1" data-src="./assets/stay-1.jpg" aria-label="1호점 사진 1" aria-pressed="true"><img src="./assets/stay-1.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-1" data-src="./assets/stay-1-b.jpg" aria-label="1호점 사진 2" aria-pressed="false"><img src="./assets/stay-1-b.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-1" data-src="./assets/stay-1-c.jpg" aria-label="1호점 사진 3" aria-pressed="false"><img src="./assets/stay-1-c.jpg" alt="" loading="lazy"></button>
+        </div>
+        <h3 class="stay__name">강남센트럴푸르지오시티</h3>
+        <p class="stay__loc">강남역 1번 출구 도보 1분</p>
+        <p class="stay__desc">강남역 1번 출구에서 1분. 침대와 창가 책상, 간단한 주방과 세탁기를 한 방에 정리했습니다. 늦게 도착하는 날에도 동선이 짧습니다.</p>
+        <ul class="stay__feats">
+          <li>역세권</li><li>풀옵션</li><li>단기임대</li>
+        </ul>
+        <a class="stay__link" href="https://33m2.co.kr/room/detail/130610" target="_blank" rel="noopener">33m2에서 예약하기<span>↗</span></a>
+      </article>
+
+      <article class="stay reveal">
+        <div class="stay__media">
+          <span class="stay__tag">2호점</span>
+          <img class="stay__img" id="img-stay-2" src="./assets/stay-2.jpg" alt="2호점 침실 — 창을 따라 놓인 두 개의 침대" width="1800" height="1350">
+        </div>
+        <div class="stay__thumbs" role="group" aria-label="2호점 사진 선택">
+          <button class="stay__thumb is-active" data-target="#img-stay-2" data-src="./assets/stay-2.jpg" aria-label="2호점 사진 1" aria-pressed="true"><img src="./assets/stay-2.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-2" data-src="./assets/stay-2-b.jpg" aria-label="2호점 사진 2" aria-pressed="false"><img src="./assets/stay-2-b.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-2" data-src="./assets/stay-2-c.jpg" aria-label="2호점 사진 3" aria-pressed="false"><img src="./assets/stay-2-c.jpg" alt="" loading="lazy"></button>
+        </div>
+        <h3 class="stay__name">한라비발디스튜디오193</h3>
+        <p class="stay__loc">양재역 2번 출구 도보 3분</p>
+        <p class="stay__desc">양재역 2번 출구에서 3분. 퀸 침대 두 개로 최대 네 명까지 머뭅니다. 창이 길게 이어진, 해가 오래 남는 방입니다.</p>
+        <ul class="stay__feats">
+          <li>역세권</li><li>풀옵션</li><li>단기임대</li>
+        </ul>
+        <a class="stay__link" href="https://33m2.co.kr/room/detail/130553" target="_blank" rel="noopener">33m2에서 예약하기<span>↗</span></a>
+      </article>
+
+      <article class="stay reveal">
+        <div class="stay__media">
+          <span class="stay__tag">3호점</span>
+          <img class="stay__img" id="img-stay-3" src="./assets/stay-3.jpg" alt="3호점 침실 — 원목 바닥과 스탠드 조명" width="1800" height="1350">
+        </div>
+        <div class="stay__thumbs" role="group" aria-label="3호점 사진 선택">
+          <button class="stay__thumb is-active" data-target="#img-stay-3" data-src="./assets/stay-3.jpg" aria-label="3호점 사진 1" aria-pressed="true"><img src="./assets/stay-3.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-3" data-src="./assets/stay-3-b.jpg" aria-label="3호점 사진 2" aria-pressed="false"><img src="./assets/stay-3-b.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-3" data-src="./assets/stay-3-c.jpg" aria-label="3호점 사진 3" aria-pressed="false"><img src="./assets/stay-3-c.jpg" alt="" loading="lazy"></button>
+        </div>
+        <h3 class="stay__name">서초대우디오빌</h3>
+        <p class="stay__loc">양재역 1번 출구 도보 5분</p>
+        <p class="stay__desc">양재역 1번 출구에서 5분. 퀸 침대 하나와 싱글 침대 하나, 창가 책상과 바 테이블. 셋이 머물러도 좁아지지 않습니다.</p>
+        <ul class="stay__feats">
+          <li>역세권</li><li>풀옵션</li><li>단기임대</li>
+        </ul>
+        <a class="stay__link" href="https://33m2.co.kr/room/detail/138867" target="_blank" rel="noopener">33m2에서 예약하기<span>↗</span></a>
+      </article>
+
+    </div>
+    <p class="stays__note reveal">모든 객실은 삼삼엠투(33m2)에서 계약과 결제가 진행됩니다. 날짜와 요금은 각 호점 링크에서 확인하실 수 있습니다.</p>
+  </section>
+
+  <!-- BRAND -->
+  <section class="section section--brand" id="brand">
+    <div class="brand">
+      <div class="brand__left reveal">
+        <p class="eyebrow eyebrow--light">02 — BRAND</p>
+        <h2 class="brand__statement">화려한 것보다,<br>다음 날 아침이 편한 방.</h2>
+        <ul class="brand__list">
+          <li><span>01</span>직접 관리</li>
+          <li><span>02</span>도심 안의 위치</li>
+          <li><span>03</span>단기 계약</li>
+        </ul>
+      </div>
+      <div class="brand__right reveal">
+        <p>리버티리는 세 개의 방을 직접 관리합니다. 예약 문의도, 체크인 안내도, 청소도 같은 사람이 봅니다.</p>
+        <p>방은 크지 않습니다. 대신 조명을 낮추고, 침구를 정돈하고, 물어보지 않아도 필요한 것이 어디 있는지 알 수 있게 둡니다.</p>
+        <p>역에서 가깝고, 밤에 조용하고, 답장이 빠른 것. 그 세 가지를 기준으로 방을 고릅니다.</p>
+        <p class="brand__sign">LIBERTY LEE <span>SEOUL</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNAL -->
+  <section class="section section--journal" id="journal">
+    <div class="section__head reveal">
+      <p class="eyebrow">03 — JOURNAL</p>
+      <h2 class="section__title">방 밖의 기록</h2>
+      <p class="lead">방 이야기와 동네의 식탁, 서울에서 보낸 평범한 날들. 블로그에 조금씩 쌓아 둡니다.</p>
+    </div>
+
+    <div class="journal">
+      <a class="journal__card reveal" href="https://www.libertylee.co.kr/2026/12/5-3-3.html" target="_blank" rel="noopener">
+        <div class="journal__media"><img src="./assets/journal-stay.jpg" alt="1호점 객실 — 창가와 침대" loading="lazy"></div>
+        <p class="journal__label">STAY</p>
+        <h3 class="journal__title">3호점, 창가 자리가 중심인 방</h3>
+        <p class="journal__more">읽기 <span>↗</span></p>
+      </a>
+
+      <a class="journal__card reveal" href="https://www.libertylee.co.kr/2026/12/2-1.html" target="_blank" rel="noopener">
+        <div class="journal__media"><img src="./assets/journal-food.jpg" alt="훅트포케 스페셜 포케 볼" loading="lazy"></div>
+        <p class="journal__label">맛집</p>
+        <h3 class="journal__title">2호점 1층, 훅트포케</h3>
+        <p class="journal__more">읽기 <span>↗</span></p>
+      </a>
+
+      <a class="journal__card reveal" href="https://www.libertylee.co.kr/" target="_blank" rel="noopener">
+        <div class="journal__media"><img src="./assets/journal-day.jpg" alt="서울의 작은 카페 외관" loading="lazy"></div>
+        <p class="journal__label">일상</p>
+        <h3 class="journal__title">서울에서 보내는 느린 오후</h3>
+        <p class="journal__more">블로그 전체 보기 <span>↗</span></p>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section section--contact" id="contact">
+    <div class="contact reveal">
+      <p class="eyebrow">04 — CONTACT</p>
+      <h2 class="contact__title">머물 날짜가 정해졌다면,<br>편하게 문의 주세요.</h2>
+      <a class="contact__phone" href="tel:+821030563433">010-3056-3433</a>
+      <p class="contact__intl">해외에서 걸 때 · +82 10 3056 3433</p>
+
+      <div class="contact__book">
+        <p class="contact__book-label">삼삼엠투에서 예약</p>
+        <div class="contact__links">
+          <a href="https://33m2.co.kr/room/detail/130610" target="_blank" rel="noopener">1호점 · 강남</a>
+          <a href="https://33m2.co.kr/room/detail/130553" target="_blank" rel="noopener">2호점 · 양재</a>
+          <a href="https://33m2.co.kr/room/detail/138867" target="_blank" rel="noopener">3호점 · 서초</a>
+        </div>
+      </div>
+      <p class="contact__note">문의는 순서대로 직접 답장드립니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      LIBERTY LEE
+      <span>SEOUL PRIVATE STAY</span>
+    </div>
+    <div class="footer__meta">
+      <p class="footer__rooms"><span>강남센트럴푸르지오시티</span><span>한라비발디스튜디오193</span><span>서초대우디오빌</span></p>
+      <p>서울 강남구 · 서초구</p>
+    </div>
+    <div class="footer__links">
+      <a href="https://www.libertylee.co.kr/" target="_blank" rel="noopener">JOURNAL / BLOG</a>
+      <a href="tel:+821030563433">+82 10 3056 3433</a>
+    </div>
+  </div>
+  <p class="footer__copy">© 2026 LIBERTY LEE. All rights reserved.</p>
+</footer>
+
+<script src="./assets/main.js"></script>
+</body>
+</html>
