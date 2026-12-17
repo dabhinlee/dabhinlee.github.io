@@ -515,6 +515,68 @@ section[id] { scroll-margin-top: 76px; }
   color: var(--muted);
 }
 
+/* ---------- stays — upcoming (4·5호점, COMING SOON) ---------- */
+
+.stays--upcoming {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3.2vw, 52px);
+  margin-top: clamp(56px, 7vw, 96px);
+}
+
+.stay--upcoming .stay__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(28, 25, 23, .02) 0%, rgba(28, 25, 23, .1) 58%, rgba(28, 25, 23, .34) 100%);
+}
+
+.stay--upcoming .stay__img {
+  filter: saturate(.7) contrast(.97) brightness(.98) sepia(.14);
+  transition: transform 1.4s var(--ease), filter .7s var(--ease);
+}
+
+.stay--upcoming:hover .stay__img {
+  transform: scale(1.02);
+  filter: saturate(.82) contrast(1) brightness(1.01) sepia(.08);
+}
+
+.stay__tag--soon {
+  background: rgba(28, 25, 23, .8);
+  color: rgba(251, 248, 243, .92);
+  font-size: 9.5px;
+  letter-spacing: .18em;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.stay--upcoming .stay__name { margin-top: clamp(20px, 2vw, 24px); }
+
+.stay--upcoming .stay__desc { color: var(--muted); }
+
+.stay__soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: clamp(20px, 2vw, 26px);
+  font-size: 11px;
+  letter-spacing: .18em;
+  color: var(--bronze);
+}
+
+.stay__soon::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  opacity: .5;
+}
+
 /* ---------- brand ---------- */
 
 .section--brand {
@@ -832,6 +894,7 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .brand { grid-template-columns: 1fr; gap: 38px; }
   .brand__right { padding-top: 0; }
   .stays { grid-template-columns: 1fr; gap: 54px; max-width: 560px; }
+  .stays--upcoming { gap: 42px; margin-top: clamp(48px, 9vw, 68px); }
   .stay__media { aspect-ratio: 16 / 11; }
   .journal { grid-template-columns: 1fr 1fr; }
   .journal__card:last-child { grid-column: 1 / -1; }
