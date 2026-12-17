@@ -674,8 +674,11 @@ section[id] { scroll-margin-top: 76px; }
   color: rgba(251, 248, 243, .84);
 }
 
-.brand__list em {
-  font-style: normal;
+.brand__list .brand__label {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  color: inherit;
 }
 .brand__list li:last-child { border-bottom: 1px solid rgba(251, 248, 243, .14); }
 .brand__list span {
