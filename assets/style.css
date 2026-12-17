@@ -424,14 +424,17 @@ section[id] { scroll-margin-top: 76px; }
 }
 
 .stay__thumbs {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   margin-top: 10px;
 }
 
 .stay__thumb {
-  width: 64px;
+  width: 100%;
   padding: 0;
+  cursor: pointer;
+  background: none;
   border: 1px solid transparent;
   opacity: .55;
   transition: opacity .35s var(--ease), border-color .35s var(--ease);
@@ -818,7 +821,6 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .lead { font-size: 13.5px; line-height: 1.9; }
 
   .stay__media { aspect-ratio: 4 / 3; }
-  .stay__thumb { width: 56px; }
   .stay__name { margin-top: 20px; }
   .stays__note { font-size: 11px; line-height: 1.85; }
 
