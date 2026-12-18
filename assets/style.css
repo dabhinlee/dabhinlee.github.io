@@ -1200,10 +1200,6 @@ html:not(.js) .intro { display: none; }
 }
 
 .footer__rooms span { display: block; }
-.footer__meta .footer__host {
-  margin-top: 8px;
-  letter-spacing: .1em;
-}
 
 .footer__links {
   display: flex;
@@ -1218,6 +1214,9 @@ html:not(.js) .intro { display: none; }
 }
 .footer__links a { transition: color .35s var(--ease); }
 .footer__links a:hover { color: var(--bronze); }
+.footer__links .footer__host {
+  letter-spacing: .1em;
+}
 
 .footer__copy {
   max-width: 1180px;
@@ -1442,6 +1441,7 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .journal__card:last-child .journal__media { aspect-ratio: 16 / 9; }
   .footer__inner { grid-template-columns: 1fr 1fr; }
   .footer__links { grid-column: 1 / -1; justify-self: start; text-align: left; flex-direction: row; gap: 20px; }
+  .footer__links .footer__host { flex-basis: 100%; }
 }
 
 @media (max-width: 760px) {
