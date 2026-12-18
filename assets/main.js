@@ -374,14 +374,15 @@
     });
   }
 
-  /* ---------- brand · 04 host note accordion ---------- */
-  var accBtn = document.getElementById('brandAccBtn');
-  var accPanel = document.getElementById('brandAccPanel');
+  /* ---------- brand accordions · 04 host note & 05 FAQ ---------- */
+  var accReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var accPairs = [];
 
-  if (accBtn && accPanel) {
+  Array.prototype.forEach.call(document.querySelectorAll('.brand__acc[aria-controls]'), function (accBtn) {
+    var accPanel = document.getElementById(accBtn.getAttribute('aria-controls'));
+    if (!accPanel) return;
     var accBody = accPanel.firstElementChild;
     var accOpen = false;
-    var accReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     var accExpand = function () {
       accOpen = true;
@@ -417,9 +418,15 @@
       if (accOpen) accPanel.style.height = 'auto';
     });
 
-    /* a language switch rewrites the panel text, so re-measure it */
+    accPairs.push({ panel: accPanel, isOpen: function () { return accOpen; } });
+  });
+
+  if (accPairs.length) {
+    /* a language switch rewrites the panel text, so re-measure any open panel */
     langHooks.push(function () {
-      if (accOpen) accPanel.style.height = 'auto';
+      for (var i = 0; i < accPairs.length; i++) {
+        if (accPairs[i].isOpen()) accPairs[i].panel.style.height = 'auto';
+      }
     });
   }
 

@@ -659,32 +659,53 @@ html:not(.js) .intro { display: none; }
 .stay__actions {
   margin-top: auto;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px 18px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
 }
 
+/* primary CTA — direct booking on 33m2 */
 .stay__link {
-  align-self: flex-start;
-  margin-top: 0;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid rgba(28, 25, 23, .28);
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 46px;
+  padding: 13px 22px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--ivory);
   font-size: 12px;
-  letter-spacing: .1em;
-  transition: color .35s var(--ease), border-color .35s var(--ease);
+  font-weight: 400;
+  letter-spacing: .14em;
+  text-align: center;
+  transition: background .4s var(--ease), border-color .4s var(--ease),
+              color .4s var(--ease), box-shadow .4s var(--ease);
 }
-.stay__link span { font-size: 11px; }
-.stay__link:hover { color: var(--bronze); border-color: var(--bronze); }
+.stay__link span {
+  font-size: 12px;
+  line-height: 1;
+  transition: transform .4s var(--ease);
+}
+.stay__link:hover {
+  background: var(--bronze);
+  border-color: var(--bronze);
+  color: var(--ivory);
+  box-shadow: 0 10px 24px -14px rgba(28, 25, 23, .55);
+}
+.stay__link:hover span { transform: translate(2px, -2px); }
+.stay__link:focus-visible {
+  outline: 2px solid var(--bronze);
+  outline-offset: 3px;
+}
 
 .stay__maps {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 14px;
+  justify-content: center;
+  gap: 4px 16px;
 }
 
 .stay__maps a {
@@ -961,6 +982,30 @@ html:not(.js) .intro { display: none; }
 .brand__acc-panel.is-open .brand__acc-body p:nth-child(2) { transition-delay: .06s; }
 .brand__acc-panel.is-open .brand__acc-body p:nth-child(3) { transition-delay: .12s; }
 .brand__acc-panel.is-open .brand__acc-body p:nth-child(4) { transition-delay: .18s; }
+
+/* brand · 05 FAQ (accordion) */
+
+.brand__acc-body--faq { padding-bottom: 30px; }
+
+.brand__faq + .brand__faq {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(251, 248, 243, .1);
+}
+
+.brand__acc-body--faq .brand__faq .brand__faq-q {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: rgba(251, 248, 243, .92);
+}
+
+.brand__acc-body--faq .brand__faq .brand__faq-a {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.95;
+  color: rgba(251, 248, 243, .68);
+}
 
 .brand__right {
   padding-top: clamp(0px, 4vw, 44px);
@@ -1760,4 +1805,5 @@ html[data-lang="en"] .stay__spec { grid-template-columns: 98px minmax(0, 1fr); }
 html[data-lang="en"] .stay__spec dt { letter-spacing: .07em; }
 html[data-lang="en"] .stay__spec dd { letter-spacing: 0; }
 html[data-lang="en"] .stay__maps a { letter-spacing: .05em; }
+html[data-lang="en"] .stay__link { letter-spacing: .12em; }
 html[data-lang="en"] .lightbox__caption { letter-spacing: .01em; word-break: normal; }
