@@ -1200,6 +1200,10 @@ html:not(.js) .intro { display: none; }
 }
 
 .footer__rooms span { display: block; }
+.footer__meta .footer__host {
+  margin-top: 8px;
+  letter-spacing: .1em;
+}
 
 .footer__links {
   display: flex;
