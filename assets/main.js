@@ -334,6 +334,90 @@
     });
   }
 
+  /* ---------- hero film sequence : rain hero -> LIBERTY LEE title -> 1·2·3호점 film -> loop ---------- */
+  var heroSec = document.querySelector('.hero');
+  var heroVids = heroSec ? heroSec.querySelectorAll('.hero__video') : [];
+  if (heroSec && heroVids.length > 1) {
+    var heroRain = heroVids[0];
+    var heroFilm = heroVids[1];
+    var heroReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var HERO_TITLE_AT = 10.3;   /* hero.mp4 fades into its own LIBERTY LEE / Stay like home title card */
+    var HERO_FILM_AT = 13.3;    /* dissolve into the vertical 1·2·3호점 film (same beat as the combined preview) */
+    var heroFilmOn = false;
+    var heroLastTry = -9999;
+    var heroTitleHold = 0;
+
+    if (heroReduce) {
+      /* reduced motion: keep just the single looping rain hero, as before */
+      heroFilm.parentNode.removeChild(heroFilm);
+    } else {
+      heroFilm.pause();
+      try { heroFilm.currentTime = 0; } catch (e) {}
+
+      var startHeroFilm = function () {
+        if (heroFilmOn) return;
+        heroFilmOn = true;
+        try { heroFilm.currentTime = 0; } catch (e) {}
+        var go = function () {
+          heroSec.classList.add('is-film');
+          window.setTimeout(function () {
+            if (heroFilmOn && !heroRain.paused) heroRain.pause();
+          }, 800);
+        };
+        var req = heroFilm.play();
+        if (req && typeof req.then === 'function') {
+          req.then(go).catch(function () { heroFilmOn = false; });
+        } else {
+          go();
+        }
+      };
+
+      var heroTick = function () {
+        if (heroFilmOn) return;
+        var ct = heroRain.currentTime || 0;
+        if (heroRain.ended) { startHeroFilm(); return; }
+        if (ct >= HERO_TITLE_AT) {
+          heroSec.classList.add('is-title');
+        } else if (Date.now() > heroTitleHold) {
+          heroSec.classList.remove('is-title');
+        }
+        if (ct >= HERO_FILM_AT) {
+          var now = Date.now();
+          if (now - heroLastTry > 1200) { heroLastTry = now; startHeroFilm(); }
+        }
+      };
+
+      heroRain.addEventListener('timeupdate', heroTick);
+      heroRain.addEventListener('ended', heroTick);
+      (function heroLoop() {
+        heroTick();
+        window.requestAnimationFrame(heroLoop);
+      })();
+
+      /* the film closes on its own LIBERTY LEE / SEOUL PRIVATE STAY title, then hands back to the rain */
+      heroFilm.addEventListener('ended', function () {
+        heroFilmOn = false;
+        heroTitleHold = Date.now() + 650;   /* let the film title fade out before the HTML headline returns */
+        heroSec.classList.remove('is-film');
+        try { heroRain.currentTime = 0; } catch (e) {}
+        var req = heroRain.play();
+        if (req && typeof req.catch === 'function') req.catch(function () {});
+        window.setTimeout(function () {
+          if (heroFilmOn) return;
+          heroFilm.pause();
+          try { heroFilm.currentTime = 0; } catch (e) {}
+        }, 800);
+      });
+
+      /* if the film cannot load or play, stay on the looping rain hero */
+      heroFilm.addEventListener('error', function () {
+        heroFilmOn = false;
+        heroSec.classList.remove('is-film');
+        heroSec.classList.remove('is-title');
+      });
+    }
+  }
+
   /* ---------- first paint with the chosen language ---------- */
   applyLang(currentLang, false);
 })();

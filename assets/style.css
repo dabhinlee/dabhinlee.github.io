@@ -298,7 +298,18 @@ section[id] { scroll-margin-top: 76px; }
   height: 100%;
   object-fit: cover;
   filter: brightness(.72) saturate(.92);
+  transition: opacity .7s var(--ease);
 }
+
+/* second act: vertical 1·2·3호점 film, dissolved in over the hero's closing title card */
+.hero__video--film {
+  opacity: 0;
+  filter: brightness(.9) saturate(.94);
+  pointer-events: none;
+}
+
+.hero.is-film .hero__video { opacity: 0; }
+.hero.is-film .hero__video--film { opacity: 1; }
 
 .hero::after {
   content: "";
@@ -324,7 +335,12 @@ section[id] { scroll-margin-top: 76px; }
   padding: 0 var(--pad);
   text-align: center;
   max-width: 1100px;
+  transition: opacity .9s var(--ease);
 }
+
+/* the videos carry their own LIBERTY LEE title cards at the end — step the HTML headline aside so nothing overlaps */
+.hero.is-title .hero__inner,
+.hero.is-film .hero__inner { opacity: 0; pointer-events: none; }
 
 .hero__title {
   margin: 22px 0 26px;
@@ -1129,6 +1145,7 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
+  .hero__video, .hero__inner { transition: none; }
   .hero__scroll i { animation: none; }
   .stay__img, .journal__media img { transition: none; }
   .brand__acc-panel, .brand__acc-icon::before, .brand__acc-icon::after { transition: none; }
