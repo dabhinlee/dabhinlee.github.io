@@ -9,6 +9,7 @@
 /* pick the language before anything paints: ?lang= wins, then the saved choice */
 (function () {
   try {
+    document.documentElement.classList.add('js');
     var q = new URLSearchParams(location.search).get('lang');
     var saved = null;
     try { saved = localStorage.getItem('ll-lang'); } catch (e) {}
@@ -68,9 +69,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+KR:wght@200;300;400;500&family=Noto+Serif+KR:wght@200;300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/style.css?v=20261218e">
+<link rel="stylesheet" href="./assets/style.css?v=20261218f">
 </head>
 <body>
+
+<!-- INTRO CURTAIN -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__inner">
+    <svg class="brand-mark intro__mark" viewBox="1.42 5.65 29.04 19.89" width="84" height="58" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M 3.372 25.037 L 28.334 25.037 M 8.023 15.205 L 8.023 25.037 M 23.742 15.205 L 23.742 25.037 M 10.378 25.037 L 10.378 20.003 M 10.378 20.003 A 5.563 5.563 0 0 1 21.505 20.003 M 21.505 20.003 L 21.505 25.037 M 1.923 15.029 A 21.159 21.159 0 0 1 29.960 15.029 M 9.451 8.258 A 11.035 11.035 0 0 1 22.431 8.258 M 15.941 6.904 L 15.941 9.730"/>
+    </svg>
+    <p class="intro__word">LIBERTY LEE</p>
+    <p class="intro__sub">SEOUL PRIVATE STAY</p>
+  </div>
+</div>
 
 <div class="menu" id="menu" aria-hidden="true">
   <button class="menu__close" id="menuClose" aria-label="메뉴 닫기" data-en-aria-label="Close menu"><span></span><span></span></button>
@@ -153,7 +165,8 @@
       <article class="stay reveal">
         <div class="stay__media">
           <span class="stay__tag" data-en="Stay 1">1호점</span>
-          <img class="stay__img" id="img-stay-1" src="./assets/stays/gangnam/stay-01.jpg" alt="1호점 침실 — 낮 창가, 정돈된 침대와 창밖 강남 도심 뷰" data-en-alt="Stay 1 bedroom — daylight at the window, a made bed, the Gangnam skyline beyond" width="1600" height="1200">
+          <img class="stay__img" id="img-stay-1" src="./assets/stays/gangnam/stay-01.jpg" alt="1호점 침실 — 낮 창가, 정돈된 침대와 창밖 강남 도심 뷰" data-en-alt="Stay 1 bedroom — daylight at the window, a made bed, the Gangnam skyline beyond" width="1600" height="1200" tabindex="0" role="button" aria-label="1호점 사진 크게 보기" data-en-aria-label="View Stay 1 photos larger">
+          <span class="stay__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span>
         </div>
         <div class="stay__thumbs" role="group" aria-label="1호점 사진 선택" data-en-aria-label="Stay 1 photos">
           <button class="stay__thumb is-active" data-target="#img-stay-1" data-src="./assets/stays/gangnam/stay-01.jpg" aria-label="1호점 사진 1 — 낮 창가, 정돈된 침대와 창밖 도심 뷰" data-en-aria-label="Stay 1 photo 1 — window light, made bed, city view" aria-pressed="true"><img src="./assets/stays/gangnam/stay-01.jpg" alt="" loading="lazy"></button>
@@ -166,16 +179,37 @@
         <h3 class="stay__name" data-en="Gangnam Central Prugio City">강남센트럴푸르지오시티</h3>
         <p class="stay__loc" data-en="Gangnam Station Exit 1 · 1 min walk">강남역 1번 출구 도보 1분</p>
         <p class="stay__desc" data-en="One minute from Gangnam Station Exit 1. A bed, a desk at the window, a small kitchen and a washer, all kept in one room. A short path in, even on a late arrival.">강남역 1번 출구에서 1분. 침대와 창가 책상, 간단한 주방과 세탁기를 한 방에 정리했습니다. 늦게 도착하는 날에도 동선이 짧습니다.</p>
+        <dl class="stay__specs">
+          <div class="stay__spec">
+            <dt data-en="Guests · Beds">인원 · 침대</dt>
+            <dd data-en="Up to 2 guests · 1 Queen bed">최대 2인 · 퀸 침대 1개</dd>
+          </div>
+          <div class="stay__spec">
+            <dt data-en="Check-in · Out">체크인 · 아웃</dt>
+            <dd>15:00 / 11:00</dd>
+          </div>
+          <div class="stay__spec">
+            <dt data-en="Parking">주차</dt>
+            <dd data-en="Paid parking in building">건물 내 유료 주차</dd>
+          </div>
+        </dl>
         <ul class="stay__feats">
           <li data-en="Near the station">역세권</li><li data-en="Fully furnished">풀옵션</li><li data-en="Short stays">단기임대</li>
         </ul>
-        <a class="stay__link" href="https://33m2.co.kr/room/detail/130610" target="_blank" rel="noopener" data-en="Book on 33m2<span>↗</span>">33m2에서 예약하기<span>↗</span></a>
+        <div class="stay__actions">
+          <a class="stay__link" href="https://33m2.co.kr/room/detail/130610" target="_blank" rel="noopener" data-en="Book on 33m2<span>↗</span>">33m2에서 예약하기<span>↗</span></a>
+          <div class="stay__maps">
+            <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%97%AD%EC%82%BC%EB%8F%99%20825-20%20%EA%B0%95%EB%82%A8%EC%97%AD%EC%84%BC%ED%8A%B8%EB%9F%B4%ED%91%B8%EB%A5%B4%EC%A7%80%EC%98%A4%EC%8B%9C%ED%8B%B0" target="_blank" rel="noopener" aria-label="1호점 네이버 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 1 on Naver Map (new tab)" data-en="Naver Map<span aria-hidden='true'>↗</span>">네이버 지도<span aria-hidden="true">↗</span></a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%97%AD%EC%82%BC%EB%8F%99%20825-20" target="_blank" rel="noopener" aria-label="1호점 Google 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 1 on Google Maps (new tab)">Google Maps<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </article>
 
       <article class="stay reveal">
         <div class="stay__media">
           <span class="stay__tag" data-en="Stay 2">2호점</span>
-          <img class="stay__img" id="img-stay-2" src="./assets/stays/yangjae/stay-01.jpg" alt="2호점 객실 — 입구에서 본 퀸 침대 두 개와 붙박이장, 책상" data-en-alt="Stay 2 room — two queen beds, built-in wardrobe and desk, seen from the entry" width="1600" height="1200">
+          <img class="stay__img" id="img-stay-2" src="./assets/stays/yangjae/stay-01.jpg" alt="2호점 객실 — 입구에서 본 퀸 침대 두 개와 붙박이장, 책상" data-en-alt="Stay 2 room — two queen beds, built-in wardrobe and desk, seen from the entry" width="1600" height="1200" tabindex="0" role="button" aria-label="2호점 사진 크게 보기" data-en-aria-label="View Stay 2 photos larger">
+          <span class="stay__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span>
         </div>
         <div class="stay__thumbs" role="group" aria-label="2호점 사진 선택" data-en-aria-label="Stay 2 photos">
           <button class="stay__thumb is-active" data-target="#img-stay-2" data-src="./assets/stays/yangjae/stay-01.jpg" aria-label="2호점 사진 1 — 입구에서 본 퀸 침대 두 개와 붙박이장" data-en-aria-label="Stay 2 photo 1 — two queen beds and built-in wardrobe from the entry" aria-pressed="true"><img src="./assets/stays/yangjae/stay-01.jpg" alt="" loading="lazy"></button>
@@ -188,16 +222,37 @@
         <h3 class="stay__name" data-en="Halla Vivaldi Studio 193">한라비발디스튜디오193</h3>
         <p class="stay__loc" data-en="Yangjae Station Exit 2 · 3 min walk">양재역 2번 출구 도보 3분</p>
         <p class="stay__desc" data-en="Three minutes from Yangjae Station Exit 2. Two queen beds sleep up to four. The window runs the length of the room and keeps the sun for hours.">양재역 2번 출구에서 3분. 퀸 침대 두 개로 최대 네 명까지 머뭅니다. 창이 길게 이어진, 해가 오래 남는 방입니다.</p>
+        <dl class="stay__specs">
+          <div class="stay__spec">
+            <dt data-en="Guests · Beds">인원 · 침대</dt>
+            <dd data-en="Up to 4 guests · 2 Queen beds">최대 4인 · 퀸 침대 2개</dd>
+          </div>
+          <div class="stay__spec">
+            <dt data-en="Check-in · Out">체크인 · 아웃</dt>
+            <dd>15:00 / 11:00</dd>
+          </div>
+          <div class="stay__spec">
+            <dt data-en="Parking">주차</dt>
+            <dd data-en="Paid parking available">유료 주차 가능</dd>
+          </div>
+        </dl>
         <ul class="stay__feats">
           <li data-en="Near the station">역세권</li><li data-en="Fully furnished">풀옵션</li><li data-en="Short stays">단기임대</li>
         </ul>
-        <a class="stay__link" href="https://33m2.co.kr/room/detail/130553" target="_blank" rel="noopener" data-en="Book on 33m2<span>↗</span>">33m2에서 예약하기<span>↗</span></a>
+        <div class="stay__actions">
+          <a class="stay__link" href="https://33m2.co.kr/room/detail/130553" target="_blank" rel="noopener" data-en="Book on 33m2<span>↗</span>">33m2에서 예약하기<span>↗</span></a>
+          <div class="stay__maps">
+            <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EB%8F%99%201363-25%20%ED%95%9C%EB%9D%BC%EB%B9%84%EB%B0%9C%EB%94%94%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4193" target="_blank" rel="noopener" aria-label="2호점 네이버 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 2 on Naver Map (new tab)" data-en="Naver Map<span aria-hidden='true'>↗</span>">네이버 지도<span aria-hidden="true">↗</span></a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EB%8F%99%201363-25" target="_blank" rel="noopener" aria-label="2호점 Google 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 2 on Google Maps (new tab)">Google Maps<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </article>
 
       <article class="stay reveal">
         <div class="stay__media">
           <span class="stay__tag" data-en="Stay 3">3호점</span>
-          <img class="stay__img" id="img-stay-3" src="./assets/stays/seocho/stay-01.jpg" alt="3호점 객실 — 정돈된 침대 두 개와 스탠드, 창가" data-en-alt="Stay 3 room — two made beds, a lamp and the window" width="1600" height="1200">
+          <img class="stay__img" id="img-stay-3" src="./assets/stays/seocho/stay-01.jpg" alt="3호점 객실 — 정돈된 침대 두 개와 스탠드, 창가" data-en-alt="Stay 3 room — two made beds, a lamp and the window" width="1600" height="1200" tabindex="0" role="button" aria-label="3호점 사진 크게 보기" data-en-aria-label="View Stay 3 photos larger">
+          <span class="stay__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span>
         </div>
         <div class="stay__thumbs" role="group" aria-label="3호점 사진 선택" data-en-aria-label="Stay 3 photos">
           <button class="stay__thumb is-active" data-target="#img-stay-3" data-src="./assets/stays/seocho/stay-01.jpg" aria-label="3호점 사진 1 — 정돈된 침대 두 개와 스탠드" data-en-aria-label="Stay 3 photo 1 — two made beds and a lamp" aria-pressed="true"><img src="./assets/stays/seocho/stay-01.jpg" alt="" loading="lazy"></button>
@@ -210,10 +265,30 @@
         <h3 class="stay__name" data-en="Seocho Daewoo Dioville">서초대우디오빌</h3>
         <p class="stay__loc" data-en="Yangjae Station Exit 1 · 5 min walk">양재역 1번 출구 도보 5분</p>
         <p class="stay__desc" data-en="Five minutes from Yangjae Station Exit 1. One queen bed, one single, a desk at the window and a bar table. Three people, without feeling cramped.">양재역 1번 출구에서 5분. 퀸 침대 하나와 싱글 침대 하나, 창가 책상과 바 테이블. 셋이 머물러도 좁아지지 않습니다.</p>
+        <dl class="stay__specs">
+          <div class="stay__spec">
+            <dt data-en="Guests · Beds">인원 · 침대</dt>
+            <dd data-en="Up to 3 guests · 1 Queen + 1 Single">최대 3인 · 퀸 1 + 싱글 1</dd>
+          </div>
+          <div class="stay__spec">
+            <dt data-en="Check-in · Out">체크인 · 아웃</dt>
+            <dd>15:00 / 11:00</dd>
+          </div>
+          <div class="stay__spec">
+            <dt data-en="Parking">주차</dt>
+            <dd data-en="Day 1 in building · Monthly next door (Seoun-ro 13)">첫날 건물 내 · 장기 옆 건물 중앙로얄(서운로 13)</dd>
+          </div>
+        </dl>
         <ul class="stay__feats">
           <li data-en="Near the station">역세권</li><li data-en="Fully furnished">풀옵션</li><li data-en="Short stays">단기임대</li>
         </ul>
-        <a class="stay__link" href="https://33m2.co.kr/room/detail/138867" target="_blank" rel="noopener" data-en="Book on 33m2<span>↗</span>">33m2에서 예약하기<span>↗</span></a>
+        <div class="stay__actions">
+          <a class="stay__link" href="https://33m2.co.kr/room/detail/138867" target="_blank" rel="noopener" data-en="Book on 33m2<span>↗</span>">33m2에서 예약하기<span>↗</span></a>
+          <div class="stay__maps">
+            <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EB%8F%99%201355-17%20%EC%84%9C%EC%B4%88%EB%8C%80%EC%9A%B0%EB%94%94%EC%98%A4%EB%B9%8C" target="_blank" rel="noopener" aria-label="3호점 네이버 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 3 on Naver Map (new tab)" data-en="Naver Map<span aria-hidden='true'>↗</span>">네이버 지도<span aria-hidden="true">↗</span></a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EB%8F%99%201355-17" target="_blank" rel="noopener" aria-label="3호점 Google 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 3 on Google Maps (new tab)">Google Maps<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </article>
 
     </div>
@@ -307,6 +382,7 @@
         <div class="contact__links">
           <a class="contact__tel" href="tel:+821030563433">+82 10-3056-3433</a>
           <a href="mailto:libertyleestay@gmail.com">libertyleestay@gmail.com</a>
+          <a href="https://www.instagram.com/leeberty.lee/" target="_blank" rel="noopener" aria-label="인스타그램 @leeberty.lee (새 창)" data-en-aria-label="Instagram @leeberty.lee (new tab)">Instagram · @leeberty.lee</a>
         </div>
       </div>
 
@@ -332,6 +408,7 @@
     </div>
     <div class="footer__links">
       <a href="https://blog.libertylee.co.kr/" target="_blank" rel="noopener">JOURNAL / BLOG</a>
+      <a href="https://www.instagram.com/leeberty.lee/" target="_blank" rel="noopener" aria-label="인스타그램 @leeberty.lee (새 창)" data-en-aria-label="Instagram @leeberty.lee (new tab)">INSTAGRAM @leeberty.lee</a>
       <a href="#contact" data-en="Book on 33m2">33m2 예약·문의</a>
       <a href="tel:+821030563433">+82 10-3056-3433</a>
       <a href="mailto:libertyleestay@gmail.com">libertyleestay@gmail.com</a>
@@ -350,6 +427,27 @@
   <span class="bgm__label" id="bgmLabel">Sound</span>
 </button>
 
-<script src="./assets/main.js?v=20261218c"></script>
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="객실 사진 보기" data-en-aria-label="Room photo viewer" aria-hidden="true">
+  <div class="lightbox__top">
+    <span class="lightbox__count" id="lightboxCount" aria-live="polite">1 / 6</span>
+    <span class="lightbox__title" id="lightboxTitle"></span>
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="사진 닫기" data-en-aria-label="Close photo viewer">
+      <span></span><span></span>
+    </button>
+  </div>
+  <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button" aria-label="이전 사진" data-en-aria-label="Previous photo">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 4 L7 12 L15 20"/></svg>
+  </button>
+  <figure class="lightbox__figure">
+    <img class="lightbox__img" id="lightboxImg" alt="">
+    <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="다음 사진" data-en-aria-label="Next photo">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4 L17 12 L9 20"/></svg>
+  </button>
+</div>
+
+<script src="./assets/main.js?v=20261218f"></script>
 </body>
 </html>

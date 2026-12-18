@@ -153,6 +153,227 @@
     });
   });
 
+  /* ---------- stay photo lightbox ---------- */
+  var lightbox = document.getElementById('lightbox');
+  if (lightbox) {
+    var lbImg = document.getElementById('lightboxImg');
+    var lbCaption = document.getElementById('lightboxCaption');
+    var lbCount = document.getElementById('lightboxCount');
+    var lbTitle = document.getElementById('lightboxTitle');
+    var lbClose = document.getElementById('lightboxClose');
+    var lbPrev = document.getElementById('lightboxPrev');
+    var lbNext = document.getElementById('lightboxNext');
+    var lbOpen = false;
+    var lbGallery = null;
+    var lbIndex = 0;
+    var lbLastFocus = null;
+    var lbReq = 0;
+
+    /* the thumbnails' aria-label carries the photo caption in the current language */
+    var captionOf = function (btn) {
+      var label = btn ? (btn.getAttribute('aria-label') || '') : '';
+      var sep = label.indexOf(' — ');
+      return (sep > -1 ? label.slice(sep + 3) : label).trim();
+    };
+
+    var lbTitleText = function () {
+      if (!lbGallery) return '';
+      var tag = lbGallery.tagEl ? lbGallery.tagEl.textContent.trim() : '';
+      var name = lbGallery.nameEl ? lbGallery.nameEl.textContent.trim() : '';
+      return tag && name ? tag + ' · ' + name : (tag || name);
+    };
+
+    var applyLbPhoto = function () {
+      if (!lbGallery) return;
+      var photos = lbGallery.photos;
+      var photo = photos[lbIndex];
+      if (!photo) return;
+      var total = photos.length;
+
+      lbCount.textContent = (lbIndex + 1) + ' / ' + total;
+      lbImg.alt = photo.btn.getAttribute('aria-label') || '';
+      lbCaption.textContent = captionOf(photo.btn);
+      lbTitle.textContent = lbTitleText();
+
+      var req = ++lbReq;
+      var show = function () {
+        if (req !== lbReq || lbGallery === null) return;
+        lbImg.src = photo.src;
+        lbImg.classList.remove('is-loading');
+      };
+
+      if (lbImg.getAttribute('src') === photo.src) {
+        show();
+      } else {
+        lbImg.classList.add('is-loading');
+        var pre = new Image();
+        pre.onload = show;
+        pre.onerror = show;
+        pre.src = photo.src;
+      }
+
+      /* warm the neighbouring photos so the next step is instant */
+      var next = photos[(lbIndex + 1) % total];
+      var prev = photos[(lbIndex - 1 + total) % total];
+      if (next && next !== photo) (new Image()).src = next.src;
+      if (prev && prev !== photo && prev !== next) (new Image()).src = prev.src;
+    };
+
+    var syncCard = function (gallery, index) {
+      if (!gallery) return;
+      var photo = gallery.photos[index];
+      if (!photo) return;
+      for (var i = 0; i < gallery.thumbs.length; i++) {
+        var on = gallery.thumbs[i] === photo.btn;
+        gallery.thumbs[i].classList.toggle('is-active', on);
+        gallery.thumbs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      if (gallery.mainImg.getAttribute('src') !== photo.src) {
+        var mainImg = gallery.mainImg;
+        mainImg.style.opacity = '0';
+        var im = new Image();
+        im.onload = function () {
+          mainImg.src = photo.src;
+          mainImg.style.opacity = '';
+        };
+        im.src = photo.src;
+      }
+    };
+
+    var openLb = function (gallery, index, trigger) {
+      lbGallery = gallery;
+      lbIndex = index;
+      lbLastFocus = trigger || null;
+      lbOpen = true;
+      applyLbPhoto();
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (lbClose && lbClose.focus) {
+        try { lbClose.focus({ preventScroll: true }); } catch (e) { lbClose.focus(); }
+      }
+    };
+
+    var closeLb = function () {
+      if (!lbOpen) return;
+      lbOpen = false;
+      syncCard(lbGallery, lbIndex);
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      if (!menu || !menu.classList.contains('is-open')) document.body.style.overflow = '';
+      var back = lbLastFocus;
+      lbGallery = null;
+      lbLastFocus = null;
+      if (back && back.focus) {
+        try { back.focus({ preventScroll: true }); } catch (e) {}
+      }
+    };
+
+    var stepLb = function (delta) {
+      if (!lbOpen || !lbGallery) return;
+      var total = lbGallery.photos.length;
+      if (!total) return;
+      lbIndex = (lbIndex + delta + total) % total;
+      applyLbPhoto();
+    };
+
+    /* bottom map links and the 33m2 link stay outside; the main photo opens the viewer */
+    Array.prototype.forEach.call(document.querySelectorAll('.stay__media'), function (media) {
+      var mainImg = media.querySelector('.stay__img');
+      var article = media.parentNode;
+      var thumbsBox = article ? article.querySelector('.stay__thumbs') : null;
+      if (!mainImg || !thumbsBox) return;
+      var thumbs = Array.prototype.slice.call(thumbsBox.querySelectorAll('.stay__thumb'));
+      if (!thumbs.length) return;
+
+      var gallery = {
+        mainImg: mainImg,
+        thumbs: thumbs,
+        photos: thumbs.map(function (btn) {
+          return { src: btn.getAttribute('data-src'), btn: btn };
+        }),
+        tagEl: article.querySelector('.stay__tag'),
+        nameEl: article.querySelector('.stay__name')
+      };
+
+      mainImg.classList.add('is-zoomable');
+
+      var triggerOpen = function (e) {
+        if (e) e.preventDefault();
+        var idx = 0;
+        for (var i = 0; i < gallery.thumbs.length; i++) {
+          if (gallery.thumbs[i].classList.contains('is-active')) { idx = i; break; }
+        }
+        openLb(gallery, idx, mainImg);
+      };
+
+      mainImg.addEventListener('click', triggerOpen);
+      mainImg.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') triggerOpen(e);
+      });
+    });
+
+    lbClose.addEventListener('click', closeLb);
+    lbPrev.addEventListener('click', function () { stepLb(-1); });
+    lbNext.addEventListener('click', function () { stepLb(1); });
+
+    /* clicking the dark backdrop (not the photo or controls) closes the viewer */
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLb();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (!lbOpen) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeLb();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepLb(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepLb(1);
+      } else if (e.key === 'Tab') {
+        var ring = [lbClose, lbPrev, lbNext];
+        var at = ring.indexOf(document.activeElement);
+        e.preventDefault();
+        if (at === -1) ring[0].focus();
+        else ring[(at + (e.shiftKey ? -1 : 1) + ring.length) % ring.length].focus();
+      }
+    });
+
+    /* swipe left / right on touch screens */
+    var lbTouchX = null, lbTouchY = null, lbTouchT = 0;
+    lightbox.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { lbTouchX = null; return; }
+      lbTouchX = e.touches[0].clientX;
+      lbTouchY = e.touches[0].clientY;
+      lbTouchT = Date.now();
+    }, { passive: true });
+    lightbox.addEventListener('touchend', function (e) {
+      if (lbTouchX === null) return;
+      var tch = e.changedTouches[0];
+      var dx = tch.clientX - lbTouchX;
+      var dy = tch.clientY - lbTouchY;
+      var ms = Date.now() - lbTouchT;
+      lbTouchX = null;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.25 && ms < 900) {
+        stepLb(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    /* keep the open viewer's caption and title in the chosen language */
+    langHooks.push(function () {
+      if (lbOpen && lbGallery) {
+        var photo = lbGallery.photos[lbIndex];
+        if (!photo) return;
+        lbImg.alt = photo.btn.getAttribute('aria-label') || '';
+        lbCaption.textContent = captionOf(photo.btn);
+        lbTitle.textContent = lbTitleText();
+      }
+    });
+  }
+
   /* ---------- brand · 04 host note accordion ---------- */
   var accBtn = document.getElementById('brandAccBtn');
   var accPanel = document.getElementById('brandAccPanel');
@@ -415,6 +636,38 @@
         heroSec.classList.remove('is-film');
         heroSec.classList.remove('is-title');
       });
+    }
+  }
+
+  /* ---------- opening intro curtain ---------- */
+  var intro = document.getElementById('intro');
+  if (intro) {
+    var introReduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dropIntro = function () {
+      if (intro && intro.parentNode) intro.parentNode.removeChild(intro);
+      intro = null;
+    };
+
+    if (introReduce) {
+      dropIntro();
+    } else {
+      var introLeaving = false;
+      var leaveIntro = function () {
+        if (!intro || introLeaving) return;
+        introLeaving = true;
+        intro.classList.add('is-leaving');
+        var done = false;
+        var finish = function () {
+          if (done) return;
+          done = true;
+          dropIntro();
+        };
+        intro.addEventListener('transitionend', function (e) {
+          if (e.target === intro && e.propertyName === 'opacity') finish();
+        });
+        window.setTimeout(finish, 1100);
+      };
+      window.setTimeout(leaveIntro, 1200);
     }
   }
 
