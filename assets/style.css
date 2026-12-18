@@ -1199,11 +1199,7 @@ html:not(.js) .intro { display: none; }
   color: var(--muted);
 }
 
-.footer__rooms span + span::before {
-  content: "·";
-  margin: 0 .5em;
-  color: rgba(107, 98, 89, .55);
-}
+.footer__rooms span { display: block; }
 
 .footer__links {
   display: flex;
@@ -1483,8 +1479,6 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 
   .footer__inner { grid-template-columns: 1fr; gap: 22px; }
   .footer__links { flex-direction: row; flex-wrap: wrap; gap: 10px 20px; }
-  .footer__rooms span { display: block; }
-  .footer__rooms span + span::before { content: none; }
 }
 
 @media (max-width: 400px) {
