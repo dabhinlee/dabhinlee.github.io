@@ -754,6 +754,51 @@
     }
   }
 
+  /* ---------- GA4 click & interaction tracking ---------- */
+  var track = function (name, params) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, params || {});
+    }
+  };
+
+  document.addEventListener('click', function (e) {
+    var link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (link) {
+      var href = link.getAttribute('href') || '';
+      if (href.indexOf('33m2.co.kr/room/detail/130610') !== -1) {
+        track('book_33m2_click', { stay: '1_gangnam', link_url: href });
+      } else if (href.indexOf('33m2.co.kr/room/detail/130553') !== -1) {
+        track('book_33m2_click', { stay: '2_yangjae', link_url: href });
+      } else if (href.indexOf('33m2.co.kr/room/detail/138867') !== -1) {
+        track('book_33m2_click', { stay: '3_seocho', link_url: href });
+      } else if (href.indexOf('tel:') === 0) {
+        track('contact_click', { method: 'tel' });
+      } else if (href.indexOf('mailto:') === 0) {
+        track('contact_click', { method: 'email' });
+      } else if (href.indexOf('instagram.com') !== -1) {
+        track('contact_click', { method: 'instagram' });
+      } else if (href.indexOf('blog.libertylee.co.kr') !== -1) {
+        track('contact_click', { method: 'blog' });
+      }
+    }
+
+    var stayImg = e.target && e.target.closest ? e.target.closest('.stay__img, .stay__thumb') : null;
+    if (stayImg) {
+      var id = stayImg.id || stayImg.getAttribute('data-target') || '';
+      var stayNum = id.indexOf('stay-1') !== -1 ? '1_gangnam'
+        : id.indexOf('stay-2') !== -1 ? '2_yangjae'
+        : id.indexOf('stay-3') !== -1 ? '3_seocho' : 'unknown';
+      track('stay_photo_click', { stay: stayNum });
+    }
+  });
+
+  var bgmToggleBtn = document.getElementById('bgmToggle');
+  if (bgmToggleBtn) {
+    bgmToggleBtn.addEventListener('click', function () {
+      track('bgm_toggle', { pressed: bgmToggleBtn.getAttribute('aria-pressed') });
+    });
+  }
+
   /* ---------- first paint with the chosen language ---------- */
   applyLang(currentLang, false);
 })();
