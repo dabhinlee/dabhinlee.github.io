@@ -615,6 +615,27 @@
     langHooks.push(function () {
       setBgmState(bgmBox.classList.contains('is-on'));
     });
+
+    /* first-touch autoplay: start Liberty Lee 1 smoothly on the visitor's first gesture */
+    var autoDone = false;
+    var stopAutoWatch = function () {
+      document.removeEventListener('touchend', onFirstGesture, true);
+      document.removeEventListener('click', onFirstGesture, true);
+      document.removeEventListener('keydown', onFirstGesture, true);
+    };
+    var onFirstGesture = function (e) {
+      if (autoDone) return;
+      autoDone = true;
+      stopAutoWatch();
+      if (bgmBox.contains(e.target)) return;
+      if (bgm.paused) {
+        if (bgmIdx < 0 || !bgm.getAttribute('src')) loadTrack(0);
+        playCurrent();
+      }
+    };
+    document.addEventListener('touchend', onFirstGesture, true);
+    document.addEventListener('click', onFirstGesture, true);
+    document.addEventListener('keydown', onFirstGesture, true);
   }
 
   /* ---------- hero film sequence : rain hero -> LIBERTY LEE title -> 1·2·3호점 film -> loop ---------- */
