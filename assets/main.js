@@ -446,18 +446,16 @@
     Array.prototype.forEach.call(items, function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- ambient bgm (3 tracks, random, no back-to-back repeat) ---------- */
+  /* ---------- ambient bgm (single track: Kina - Can We Kiss Forever?, 0:50–1:34) ---------- */
   var bgm = document.getElementById('ll-bgm');
   var bgmBtn = document.getElementById('bgmToggle');
   var bgmLabel = document.getElementById('bgmLabel');
 
   if (bgm && bgmBtn) {
     var BGM_VOL = 0.4;
-    var BGM_VER = '20261217f';
+    var BGM_VER = '20261219a';
     var BGM_TRACKS = [
-      './assets/bgm-1.mp3?v=' + BGM_VER,
-      './assets/bgm-2.mp3?v=' + BGM_VER,
-      './assets/bgm-3.mp3?v=' + BGM_VER
+      './assets/bgm-can-we-kiss-forever.mp3?v=' + BGM_VER
     ];
     var lastTrack = -1;
     var errorRetries = 0;
