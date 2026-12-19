@@ -460,8 +460,8 @@
     var BGM_VER = '20261219e';
     var BGM_TRACKS = [
       { src: './assets/bgm-can-we-kiss-forever.mp3?v=' + BGM_VER },
-      { src: './assets/bgm-1.mp3?v=' + BGM_VER },
-      { src: './assets/bgm-melodic-future.mp3?v=' + BGM_VER }
+      { src: './assets/bgm-melodic-future.mp3?v=' + BGM_VER },
+      { src: './assets/bgm-1.mp3?v=' + BGM_VER }
     ];
     var bgmIdx = -1;          /* -1 = nothing picked yet, so the first play starts at track 1 */
     var bgmOpen = false;
