@@ -446,16 +446,15 @@
     Array.prototype.forEach.call(items, function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- ambient bgm (2 tracks alternating: 칠 하우스 → Can We Kiss Forever? 1:30 edit, never same twice) ---------- */
+  /* ---------- ambient bgm (single track: Can We Kiss Forever? 1:30 edit, loops) ---------- */
   var bgm = document.getElementById('ll-bgm');
   var bgmBtn = document.getElementById('bgmToggle');
   var bgmLabel = document.getElementById('bgmLabel');
 
   if (bgm && bgmBtn) {
     var BGM_VOL = 0.4;
-    var BGM_VER = '20261219c';
+    var BGM_VER = '20261219d';
     var BGM_TRACKS = [
-      './assets/bgm-1.mp3?v=' + BGM_VER,
       './assets/bgm-can-we-kiss-forever.mp3?v=' + BGM_VER
     ];
     var lastTrack = -1;
