@@ -1,0 +1,24 @@
+{
+  "name": "리버티리 (LIBERTY LEE)",
+  "short_name": "LIBERTY LEE",
+  "description": "서울 강남·양재·서초 프라이빗 스테이 · Stay like home.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1C1917",
+  "theme_color": "#1C1917",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
