@@ -69,7 +69,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+KR:wght@200;300;400;500&family=Noto+Serif+KR:wght@200;300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/style.css?v=20261219b">
+<link rel="stylesheet" href="./assets/style.css?v=20261219c">
 </head>
 <body>
 
@@ -444,13 +444,37 @@
 
 <audio id="ll-bgm" preload="none"></audio>
 
-<button class="bgm" id="bgmToggle" type="button" aria-pressed="false" aria-label="배경음악 켜기">
-  <span class="bgm__mark" aria-hidden="true">
-    <span class="bgm__note">♪</span>
-    <span class="bgm__bars"><i></i><i></i><i></i></span>
-  </span>
-  <span class="bgm__label" id="bgmLabel">Sound</span>
-</button>
+<div class="bgm" id="bgm">
+  <button class="bgm__toggle" id="bgmToggle" type="button" aria-pressed="false" aria-label="배경음악 켜기">
+    <span class="bgm__mark" aria-hidden="true">
+      <span class="bgm__note">♪</span>
+      <span class="bgm__bars"><i></i><i></i><i></i></span>
+    </span>
+    <span class="bgm__label" id="bgmLabel">사운드</span>
+  </button>
+  <span class="bgm__sep" aria-hidden="true"></span>
+  <button class="bgm__list" id="bgmListBtn" type="button" aria-label="플레이리스트 열기" data-en-aria-label="Open playlist" title="플레이리스트" data-en-title="Playlist" aria-expanded="false" aria-controls="bgmPop">
+    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+  </button>
+  <div class="bgm__pop" id="bgmPop" role="group" aria-label="배경음악 플레이리스트" data-en-aria-label="Background music playlist" aria-hidden="true">
+    <p class="bgm__pop-head" data-en="Playlist">플레이리스트</p>
+    <button class="bgm__track" type="button" aria-pressed="false" data-bgm-idx="0">
+      <span class="bgm__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="bgm__track-name">Can We Kiss Forever?</span>
+      <span class="bgm__track-dur">1:30</span>
+    </button>
+    <button class="bgm__track" type="button" aria-pressed="false" data-bgm-idx="1">
+      <span class="bgm__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="bgm__track-name" data-en="Chill House">칠 하우스</span>
+      <span class="bgm__track-dur">1:31</span>
+    </button>
+    <button class="bgm__track" type="button" aria-pressed="false" data-bgm-idx="2">
+      <span class="bgm__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="bgm__track-name" data-en="Melodic Future Bass">멜로딕 퓨처베이스</span>
+      <span class="bgm__track-dur">1:57</span>
+    </button>
+  </div>
+</div>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="객실 사진 보기" data-en-aria-label="Room photo viewer" aria-hidden="true">
@@ -473,6 +497,6 @@
   </button>
 </div>
 
-<script src="./assets/main.js?v=20261219f"></script>
+<script src="./assets/main.js?v=20261219g"></script>
 </body>
 </html>
