@@ -1857,7 +1857,7 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .bgm__track.is-playing .bgm__eq i { animation: none; transform: scaleY(.7); }
 }
 
-/* ---------- language toggle (KR | EN) ---------- */
+/* ---------- language toggle (KR | EN | 简 | 繁 | FR | ES) ---------- */
 
 .lang {
   display: inline-flex;
@@ -1907,17 +1907,70 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   color: rgba(251, 248, 243, .8);
 }
 
-/* narrow tablets — keep the header row on one line with the toggle added */
+/* narrow tablets & mobile — keep the header row clean with a compact dropdown */
+@media (max-width: 960px) {
+  .lang {
+    position: relative;
+    margin-left: auto;
+  }
+  .lang:not(.lang--menu) .lang__sep,
+  .lang:not(.lang--menu) .lang__btn:not(.is-active) {
+    display: none;
+  }
+  .lang:not(.lang--menu) .lang__btn.is-active {
+    padding: 5px 14px 3px 2px;
+    position: relative;
+  }
+  .lang:not(.lang--menu) .lang__btn.is-active::after {
+    content: "";
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    margin-top: -3px;
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    transform: rotate(45deg);
+    opacity: .75;
+  }
+  .lang:not(.lang--menu).is-open .lang__btn.is-active::after {
+    transform: rotate(-135deg);
+    margin-top: -1px;
+  }
+  .lang:not(.lang--menu).is-open {
+    flex-direction: column;
+    align-items: stretch;
+    background: rgba(28, 25, 23, .96);
+    color: #FBF8F3;
+    padding: 6px 10px;
+    border-radius: 6px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .25);
+    gap: 4px;
+    position: absolute;
+    right: 60px;
+    top: 14px;
+    z-index: 40;
+  }
+  .lang:not(.lang--menu).is-open .lang__btn {
+    display: block;
+    text-align: center;
+    padding: 6px 8px;
+  }
+  .lang:not(.lang--menu).is-open .lang__btn.is-active::after {
+    display: none;
+  }
+  .nav__burger { margin-left: 14px; }
+}
+
 @media (max-width: 900px) and (min-width: 761px) {
   .nav { gap: 14px; }
   .nav__links { gap: 14px; }
   .nav__links a { font-size: 10px; letter-spacing: .14em; }
   .nav__cta { margin-left: 10px; padding: 8px 12px; font-size: 10px; letter-spacing: .12em; }
-  .lang { margin-left: 12px; }
 }
 
 @media (max-width: 760px) {
-  .lang { margin-left: auto; }
   .nav__burger { margin-left: 15px; }
   .nav .lang { font-size: 10.5px; }
 }
@@ -1926,53 +1979,139 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .nav__logo { font-size: 14px; letter-spacing: .16em; }
   .nav__burger { margin-left: 8px; width: 28px; }
   .nav .lang { font-size: 10px; letter-spacing: .12em; }
-  .lang__sep { padding: 0 5px; }
 }
 
-/* ---------- english typesetting ---------- */
+/* ---------- chinese typesetting (SC / TC) ---------- */
+
+html[data-lang="zh-cn"] {
+  --sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+}
+
+html[data-lang="zh-tw"] {
+  --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+}
+
+html[data-lang="zh-cn"] .section__title,
+html[data-lang="zh-tw"] .section__title,
+html[data-lang="zh-cn"] .brand__statement,
+html[data-lang="zh-tw"] .brand__statement,
+html[data-lang="zh-cn"] .contact__title,
+html[data-lang="zh-tw"] .contact__title {
+  font-family: var(--serif);
+  letter-spacing: .01em;
+}
+
+html[data-lang="zh-cn"] .lead,
+html[data-lang="zh-tw"] .lead,
+html[data-lang="zh-cn"] .stay__desc,
+html[data-lang="zh-tw"] .stay__desc,
+html[data-lang="zh-cn"] .brand__right p,
+html[data-lang="zh-tw"] .brand__right p,
+html[data-lang="zh-cn"] .brand__acc-body p,
+html[data-lang="zh-tw"] .brand__acc-body p,
+html[data-lang="zh-cn"] .stays__note,
+html[data-lang="zh-tw"] .stays__note,
+html[data-lang="zh-cn"] .journal-coming__line,
+html[data-lang="zh-tw"] .journal-coming__line {
+  word-break: normal;
+  line-break: strict;
+}
+
+html[data-lang="zh-cn"] .stay__spec,
+html[data-lang="zh-tw"] .stay__spec { grid-template-columns: 92px minmax(0, 1fr); }
+
+/* ---------- latin typesetting (EN / FR / ES) ---------- */
 
 html[data-lang="en"] .section__title,
+html[data-lang="fr"] .section__title,
+html[data-lang="es"] .section__title,
 html[data-lang="en"] .brand__statement,
-html[data-lang="en"] .contact__title {
+html[data-lang="fr"] .brand__statement,
+html[data-lang="es"] .brand__statement,
+html[data-lang="en"] .contact__title,
+html[data-lang="fr"] .contact__title,
+html[data-lang="es"] .contact__title {
   font-family: var(--serif);
   letter-spacing: 0;
 }
 
-html[data-lang="en"] .section__title { line-height: 1.16; }
-html[data-lang="en"] .brand__statement { line-height: 1.26; }
-html[data-lang="en"] .contact__title { line-height: 1.3; }
+html[data-lang="en"] .section__title,
+html[data-lang="fr"] .section__title,
+html[data-lang="es"] .section__title { line-height: 1.16; }
+html[data-lang="en"] .brand__statement,
+html[data-lang="fr"] .brand__statement,
+html[data-lang="es"] .brand__statement { line-height: 1.26; }
+html[data-lang="en"] .contact__title,
+html[data-lang="fr"] .contact__title,
+html[data-lang="es"] .contact__title { line-height: 1.3; }
 
-html[data-lang="en"] .lead {
+html[data-lang="en"] .lead,
+html[data-lang="fr"] .lead,
+html[data-lang="es"] .lead {
   letter-spacing: .005em;
   line-height: 1.85;
   word-break: normal;
 }
 
 html[data-lang="en"] .stay__desc,
+html[data-lang="fr"] .stay__desc,
+html[data-lang="es"] .stay__desc,
 html[data-lang="en"] .brand__right p,
+html[data-lang="fr"] .brand__right p,
+html[data-lang="es"] .brand__right p,
 html[data-lang="en"] .brand__acc-body p,
+html[data-lang="fr"] .brand__acc-body p,
+html[data-lang="es"] .brand__acc-body p,
 html[data-lang="en"] .stays__note,
-html[data-lang="en"] .journal-coming__line {
+html[data-lang="fr"] .stays__note,
+html[data-lang="es"] .stays__note,
+html[data-lang="en"] .journal-coming__line,
+html[data-lang="fr"] .journal-coming__line,
+html[data-lang="es"] .journal-coming__line {
   word-break: normal;
   overflow-wrap: break-word;
 }
 
-html[data-lang="en"] .stay__feats li { letter-spacing: .1em; }
+html[data-lang="en"] .stay__feats li,
+html[data-lang="fr"] .stay__feats li,
+html[data-lang="es"] .stay__feats li { letter-spacing: .1em; }
 
-html[data-lang="en"] .brand__acc { letter-spacing: .06em; }
+html[data-lang="en"] .brand__acc,
+html[data-lang="fr"] .brand__acc,
+html[data-lang="es"] .brand__acc { letter-spacing: .06em; }
 
-html[data-lang="en"] .brand__list { max-width: 460px; }
+html[data-lang="en"] .brand__list,
+html[data-lang="fr"] .brand__list,
+html[data-lang="es"] .brand__list { max-width: 460px; }
 
-html[data-lang="en"] .brand__acc-body p {
+html[data-lang="en"] .brand__acc-body p,
+html[data-lang="fr"] .brand__acc-body p,
+html[data-lang="es"] .brand__acc-body p {
   line-height: 1.88;
   letter-spacing: 0;
 }
 
-html[data-lang="en"] .stay__name { letter-spacing: 0; }
+html[data-lang="en"] .stay__name,
+html[data-lang="fr"] .stay__name,
+html[data-lang="es"] .stay__name { letter-spacing: 0; }
 
-html[data-lang="en"] .stay__spec { grid-template-columns: 98px minmax(0, 1fr); }
-html[data-lang="en"] .stay__spec dt { letter-spacing: .07em; }
-html[data-lang="en"] .stay__spec dd { letter-spacing: 0; }
-html[data-lang="en"] .stay__maps a { letter-spacing: .05em; }
-html[data-lang="en"] .stay__link { letter-spacing: .12em; }
-html[data-lang="en"] .lightbox__caption { letter-spacing: .01em; word-break: normal; }
+html[data-lang="en"] .stay__spec,
+html[data-lang="fr"] .stay__spec,
+html[data-lang="es"] .stay__spec { grid-template-columns: 108px minmax(0, 1fr); }
+html[data-lang="en"] .stay__spec dt,
+html[data-lang="fr"] .stay__spec dt,
+html[data-lang="es"] .stay__spec dt { letter-spacing: .07em; }
+html[data-lang="en"] .stay__spec dd,
+html[data-lang="fr"] .stay__spec dd,
+html[data-lang="es"] .stay__spec dd { letter-spacing: 0; }
+html[data-lang="en"] .stay__maps a,
+html[data-lang="fr"] .stay__maps a,
+html[data-lang="es"] .stay__maps a { letter-spacing: .05em; }
+html[data-lang="en"] .stay__link,
+html[data-lang="fr"] .stay__link,
+html[data-lang="es"] .stay__link { letter-spacing: .12em; }
+html[data-lang="en"] .lightbox__caption,
+html[data-lang="fr"] .lightbox__caption,
+html[data-lang="es"] .lightbox__caption { letter-spacing: .01em; word-break: normal; }

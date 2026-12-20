@@ -3,52 +3,81 @@
 
   document.documentElement.classList.add('js');
 
-  /* ---------- language : KR / EN ---------- */
+  /* ---------- language : KR / EN / 简 / 繁 / FR / ES ---------- */
   var root = document.documentElement;
   var LANG_KEY = 'll-lang';
   var langHooks = [];
 
+  var normalizeLang = function (v) {
+    if (!v) return null;
+    var s = String(v).toLowerCase();
+    if (s === 'ko' || s === 'en' || s === 'zh-cn' || s === 'zh-tw' || s === 'fr' || s === 'es') return s;
+    if (s === 'zh' || s === 'cn' || s === 'zh-hans' || s === 'sc') return 'zh-cn';
+    if (s === 'tw' || s === 'zh-hant' || s === 'tc') return 'zh-tw';
+    if (s === 'fr-fr') return 'fr';
+    if (s === 'es-es') return 'es';
+    return null;
+  };
+
+  var htmlLangOf = function (lang) {
+    if (lang === 'en') return 'en';
+    if (lang === 'zh-cn') return 'zh-Hans';
+    if (lang === 'zh-tw') return 'zh-Hant';
+    if (lang === 'fr') return 'fr';
+    if (lang === 'es') return 'es';
+    return 'ko';
+  };
+
   var urlLang = function () {
     try {
-      var p = new URLSearchParams(window.location.search).get('lang');
-      return (p === 'en' || p === 'ko') ? p : null;
+      return normalizeLang(new URLSearchParams(window.location.search).get('lang'));
     } catch (e) { return null; }
   };
 
   var storedLang = function () {
     try {
-      var s = localStorage.getItem(LANG_KEY);
-      return (s === 'en' || s === 'ko') ? s : null;
+      return normalizeLang(localStorage.getItem(LANG_KEY));
     } catch (e) { return null; }
   };
 
   var currentLang = (function () {
-    var marked = root.getAttribute('data-lang');
-    if (marked === 'en' || marked === 'ko') return marked;
+    var marked = normalizeLang(root.getAttribute('data-lang'));
+    if (marked) return marked;
     return urlLang() || storedLang() || 'ko';
   })();
 
-  var t = function (ko, en) { return currentLang === 'en' ? en : ko; };
+  var t = function (ko, en, zhCn, zhTw, fr, es) {
+    if (currentLang === 'en') return en;
+    if (currentLang === 'zh-cn') return zhCn || en;
+    if (currentLang === 'zh-tw') return zhTw || zhCn || en;
+    if (currentLang === 'fr') return fr || en;
+    if (currentLang === 'es') return es || en;
+    return ko;
+  };
 
-  var EN_ATTRS = ['alt', 'aria-label', 'title', 'content'];
+  var I18N_ATTRS = ['alt', 'aria-label', 'title', 'content'];
 
   var swapText = function (lang) {
     var nodes = document.querySelectorAll('[data-en]');
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
       if (el.__koHTML === undefined) el.__koHTML = el.innerHTML;
-      var markup = lang === 'en' ? el.getAttribute('data-en') : el.__koHTML;
+      var markup = lang === 'ko'
+        ? el.__koHTML
+        : (el.getAttribute('data-' + lang) || el.getAttribute('data-en') || el.__koHTML);
       if (el.innerHTML !== markup) el.innerHTML = markup;
     }
 
-    for (var a = 0; a < EN_ATTRS.length; a++) {
-      var attr = EN_ATTRS[a];
+    for (var a = 0; a < I18N_ATTRS.length; a++) {
+      var attr = I18N_ATTRS[a];
       var list = document.querySelectorAll('[data-en-' + attr + ']');
       for (var j = 0; j < list.length; j++) {
         var node = list[j];
         if (!node.__koAttrs) node.__koAttrs = {};
         if (node.__koAttrs[attr] === undefined) node.__koAttrs[attr] = node.getAttribute(attr) || '';
-        var value = lang === 'en' ? node.getAttribute('data-en-' + attr) : node.__koAttrs[attr];
+        var value = lang === 'ko'
+          ? node.__koAttrs[attr]
+          : (node.getAttribute('data-' + lang + '-' + attr) || node.getAttribute('data-en-' + attr) || node.__koAttrs[attr]);
         if (value) node.setAttribute(attr, value);
         else node.removeAttribute(attr);
       }
@@ -68,7 +97,7 @@
   var applyLang = function (lang, writeUrl) {
     currentLang = lang;
     swapText(lang);
-    root.setAttribute('lang', lang === 'en' ? 'en' : 'ko');
+    root.setAttribute('lang', htmlLangOf(lang));
     root.setAttribute('data-lang', lang);
     syncLangButtons(lang);
 
@@ -85,12 +114,25 @@
     for (var i = 0; i < langHooks.length; i++) langHooks[i](lang);
   };
 
+  var navLangGroup = document.querySelector('#nav .lang');
   Array.prototype.forEach.call(document.querySelectorAll('[data-lang-btn]'), function (btn) {
-    btn.addEventListener('click', function () {
+    btn.addEventListener('click', function (e) {
       var lang = btn.getAttribute('data-lang-btn');
+      var inNav = navLangGroup && navLangGroup.contains(btn);
+      if (inNav && window.innerWidth <= 960 && !navLangGroup.classList.contains('is-open')) {
+        e.stopPropagation();
+        navLangGroup.classList.add('is-open');
+        return;
+      }
+      if (navLangGroup) navLangGroup.classList.remove('is-open');
       if (lang && lang !== currentLang) applyLang(lang, true);
     });
   });
+  if (navLangGroup) {
+    document.addEventListener('click', function (e) {
+      if (!navLangGroup.contains(e.target)) navLangGroup.classList.remove('is-open');
+    });
+  }
 
   /* ---------- nav state ---------- */
   var nav = document.getElementById('nav');
@@ -504,9 +546,11 @@
       bgmBox.classList.toggle('is-on', on);
       bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
       bgmBtn.setAttribute('aria-label', on
-        ? t('배경음악 끄기', 'Turn off background music')
-        : t('배경음악 켜기', 'Turn on background music'));
-      if (bgmLabel) bgmLabel.textContent = on ? t('재생 중', 'Playing') : t('사운드', 'Sound');
+        ? t('배경음악 끄기', 'Turn off background music', '关闭背景音乐', '關閉背景音樂', 'Couper la musique', 'Silenciar la música')
+        : t('배경음악 켜기', 'Turn on background music', '开启背景音乐', '開啟背景音樂', 'Activer la musique', 'Activar la música'));
+      if (bgmLabel) bgmLabel.textContent = on
+        ? t('재생 중', 'Playing', '播放中', '播放中', 'Lecture', 'Sonando')
+        : t('사운드', 'Sound', '声音', '聲音', 'Son', 'Sonido');
       syncPlaylist();
     };
 

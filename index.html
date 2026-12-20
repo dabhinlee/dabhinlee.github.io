@@ -18,17 +18,28 @@
 (function () {
   try {
     document.documentElement.classList.add('js');
-    var q = new URLSearchParams(location.search).get('lang');
+    var norm = function (v) {
+      if (!v) return null;
+      var s = String(v).toLowerCase();
+      if (s === 'ko' || s === 'en' || s === 'zh-cn' || s === 'zh-tw' || s === 'fr' || s === 'es') return s;
+      if (s === 'zh' || s === 'cn' || s === 'zh-hans' || s === 'sc') return 'zh-cn';
+      if (s === 'tw' || s === 'zh-hant' || s === 'tc') return 'zh-tw';
+      if (s === 'fr-fr') return 'fr';
+      if (s === 'es-es') return 'es';
+      return null;
+    };
+    var q = norm(new URLSearchParams(location.search).get('lang'));
     var saved = null;
-    try { saved = localStorage.getItem('ll-lang'); } catch (e) {}
-    var lang = (q === 'en' || q === 'ko') ? q : (saved === 'en' ? 'en' : 'ko');
+    try { saved = norm(localStorage.getItem('ll-lang')); } catch (e) {}
+    var lang = q || saved || 'ko';
+    var htmlLang = lang === 'en' ? 'en' : (lang === 'zh-cn' ? 'zh-Hans' : (lang === 'zh-tw' ? 'zh-Hant' : (lang === 'fr' ? 'fr' : (lang === 'es' ? 'es' : 'ko'))));
     var root = document.documentElement;
     root.setAttribute('data-lang', lang);
-    root.setAttribute('lang', lang);
+    root.setAttribute('lang', htmlLang);
   } catch (e) {}
 })();
 </script>
-<meta name="description" content="리버티리 — 강남역·역삼, 양재역·서초, 세 개의 프라이빗 스테이. Stay like home." data-en-content="LIBERTY LEE — three private stays in Gangnam, Yangjae and Seocho, Seoul. Stay like home.">
+<meta name="description" content="리버티리 — 강남역·역삼, 양재역·서초, 세 개의 프라이빗 스테이. Stay like home." data-en-content="LIBERTY LEE — three private stays in Gangnam, Yangjae and Seocho, Seoul. Stay like home." data-fr-content="LIBERTY LEE — trois séjours privés à Gangnam, Yangjae et Seocho, Séoul. Stay like home." data-es-content="LIBERTY LEE — tres estancias privadas en Gangnam, Yangjae y Seocho, Seúl. Stay like home." data-zh-cn-content="LIBERTY LEE — 首尔江南站·驿三、良才站·瑞草，三处私密都市居所。Stay like home." data-zh-tw-content="LIBERTY LEE — 首爾江南站·驛三、良才站·瑞草，三處私密都市居所。Stay like home.">
 <meta name="theme-color" content="#1C1917">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -38,7 +49,7 @@
 <meta name="google-site-verification" content="w-flGzJWgibMeNeyQT2tkdQObVyVm5ptFKwMWSfcY-4" />
 <meta name="naver-site-verification" content="c9f3cd1808364358c9a7b34450f366d85faeb07c" />
 <meta property="og:title" content="리버티리 (LIBERTY LEE) · SEOUL PRIVATE STAY">
-<meta property="og:description" content="강남역 · 역삼, 양재역 · 서초 | 도심 속 프라이빗 스테이" data-en-content="Gangnam · Yeoksam, Yangjae · Seocho | Private stays in the city">
+<meta property="og:description" content="강남역 · 역삼, 양재역 · 서초 | 도심 속 프라이빗 스테이" data-en-content="Gangnam · Yeoksam, Yangjae · Seocho | Private stays in the city" data-fr-content="Gangnam · Yeoksam, Yangjae · Seocho | Séjours privés en ville" data-es-content="Gangnam · Yeoksam, Yangjae · Seocho | Estancias privadas en la ciudad" data-zh-cn-content="江南站 · 驿三、良才站 · 瑞草 | 都市中的私密居所" data-zh-tw-content="江南站 · 驛三、良才站 · 瑞草 | 都市中的私密居所">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://libertylee.co.kr/">
 <meta property="og:image" content="https://libertylee.co.kr/assets/hero-poster.jpg">
@@ -81,8 +92,8 @@
 <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png?v=20261217g">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+KR:wght@200;300;400;500&family=Noto+Serif+KR:wght@200;300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/style.css?v=20261219c">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+KR:wght@200;300;400;500&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+KR:wght@200;300;400&family=Noto+Serif+SC:wght@300;400&family=Noto+Serif+TC:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/style.css?v=20261220b">
 </head>
 <body>
 
@@ -98,26 +109,38 @@
 </div>
 
 <div class="menu" id="menu" aria-hidden="true">
-  <button class="menu__close" id="menuClose" aria-label="메뉴 닫기" data-en-aria-label="Close menu"><span></span><span></span></button>
-  <nav class="menu__nav" aria-label="모바일 메뉴" data-en-aria-label="Mobile menu">
-    <a href="#stays">STAYS <em data-en="Three rooms">세 개의 방</em></a>
-    <a href="#brand">BRAND <em data-en="Our story">브랜드 이야기</em></a>
-    <a href="#journal">JOURNAL <em data-en="Notes">기록</em></a>
-    <a href="#contact">CONTACT <em data-en="Enquiries">문의</em></a>
+  <button class="menu__close" id="menuClose" aria-label="메뉴 닫기" data-en-aria-label="Close menu" data-fr-aria-label="Fermer le menu" data-es-aria-label="Cerrar menú" data-zh-cn-aria-label="关闭菜单" data-zh-tw-aria-label="關閉選單"><span></span><span></span></button>
+  <nav class="menu__nav" aria-label="모바일 메뉴" data-en-aria-label="Mobile menu" data-fr-aria-label="Menu mobile" data-es-aria-label="Menú móvil" data-zh-cn-aria-label="移动端菜单" data-zh-tw-aria-label="行動版選單">
+    <a href="#stays">STAYS <em data-en="Three rooms" data-fr="Trois chambres" data-es="Tres alojamientos" data-zh-cn="三间居所" data-zh-tw="三間居所">세 개의 방</em></a>
+    <a href="#brand">BRAND <em data-en="Our story" data-fr="Notre histoire" data-es="Nuestra historia" data-zh-cn="品牌故事" data-zh-tw="品牌故事">브랜드 이야기</em></a>
+    <a href="#journal">JOURNAL <em data-en="Notes" data-fr="Notes" data-es="Notas" data-zh-cn="日常随笔" data-zh-tw="日常隨筆">기록</em></a>
+    <a href="#contact">CONTACT <em data-en="Enquiries" data-fr="Demandes" data-es="Consultas" data-zh-cn="预订咨询" data-zh-tw="預訂諮詢">문의</em></a>
   </nav>
   <div class="menu__foot">
-    <a href="#contact" data-en="Book or enquire on 33m2">33m2에서 예약·문의하기</a>
+    <a href="#contact" data-en="Book or enquire on 33m2" data-fr="Réserver ou demander sur 33m2" data-es="Reservar o consultar en 33m2" data-zh-cn="前往 33m2 预订·咨询" data-zh-tw="前往 33m2 預訂·諮詢">33m2에서 예약·문의하기</a>
     <span>SEOUL PRIVATE STAY</span>
-    <div class="lang lang--menu" role="group" aria-label="언어" data-en-aria-label="Language">
+    <div class="lang lang--menu" role="group" aria-label="언어" data-en-aria-label="Language" data-fr-aria-label="Langue" data-es-aria-label="Idioma" data-zh-cn-aria-label="语言" data-zh-tw-aria-label="語言">
       <button class="lang__btn is-active" type="button" data-lang-btn="ko" lang="ko" aria-pressed="true">KR</button>
       <span class="lang__sep" aria-hidden="true">|</span>
       <button class="lang__btn" type="button" data-lang-btn="en" lang="en" aria-pressed="false">EN</button>
+      <span class="lang__sep" aria-hidden="true">|</span>
+      <button class="lang__btn" type="button" data-lang-btn="zh-cn" lang="zh-Hans" aria-pressed="false">简</button>
+      <span class="lang__sep" aria-hidden="true">|</span>
+      <button class="lang__btn" type="button" data-lang-btn="zh-tw" lang="zh-Hant" aria-pressed="false">繁</button>
+    <span class="lang__sep" aria-hidden="true">|</span>
+    <button class="lang__btn" type="button" data-lang-btn="fr" lang="fr" aria-pressed="false">FR</button>
+    <span class="lang__sep" aria-hidden="true">|</span>
+    <button class="lang__btn" type="button" data-lang-btn="es" lang="es" aria-pressed="false">ES</button>
+      <span class="lang__sep" aria-hidden="true">|</span>
+      <button class="lang__btn" type="button" data-lang-btn="fr" lang="fr" aria-pressed="false">FR</button>
+      <span class="lang__sep" aria-hidden="true">|</span>
+      <button class="lang__btn" type="button" data-lang-btn="es" lang="es" aria-pressed="false">ES</button>
     </div>
   </div>
 </div>
 
 <header class="nav" id="nav">
-  <a class="nav__logo" href="#top" aria-label="LIBERTY LEE 홈" data-en-aria-label="LIBERTY LEE home">
+  <a class="nav__logo" href="#top" aria-label="LIBERTY LEE 홈" data-en-aria-label="LIBERTY LEE home" data-fr-aria-label="Accueil LIBERTY LEE" data-es-aria-label="Inicio LIBERTY LEE" data-zh-cn-aria-label="LIBERTY LEE 首页" data-zh-tw-aria-label="LIBERTY LEE 首頁">
     <svg class="brand-mark nav__mark" viewBox="1.42 5.65 29.04 19.89" width="44" height="30" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
       <path d="M 3.372 25.037 L 28.334 25.037 M 8.023 15.205 L 8.023 25.037 M 23.742 15.205 L 23.742 25.037 M 10.378 25.037 L 10.378 20.003 M 10.378 20.003 A 5.563 5.563 0 0 1 21.505 20.003 M 21.505 20.003 L 21.505 25.037 M 1.923 15.029 A 21.159 21.159 0 0 1 29.960 15.029 M 9.451 8.258 A 11.035 11.035 0 0 1 22.431 8.258 M 15.941 6.904 L 15.941 9.730"/>
     </svg>
@@ -126,19 +149,23 @@
       <span class="nav__sub">SEOUL PRIVATE STAY</span>
     </span>
   </a>
-  <nav class="nav__links" aria-label="주요 메뉴" data-en-aria-label="Main menu">
+  <nav class="nav__links" aria-label="주요 메뉴" data-en-aria-label="Main menu" data-fr-aria-label="Menu principal" data-es-aria-label="Menú principal" data-zh-cn-aria-label="主菜单" data-zh-tw-aria-label="主選單">
     <a href="#stays">STAYS</a>
     <a href="#brand">BRAND</a>
     <a href="#journal">JOURNAL</a>
     <a href="#contact">CONTACT</a>
   </nav>
-  <div class="lang" role="group" aria-label="언어" data-en-aria-label="Language">
+  <div class="lang" role="group" aria-label="언어" data-en-aria-label="Language" data-fr-aria-label="Langue" data-es-aria-label="Idioma" data-zh-cn-aria-label="语言" data-zh-tw-aria-label="語言">
     <button class="lang__btn is-active" type="button" data-lang-btn="ko" lang="ko" aria-pressed="true">KR</button>
     <span class="lang__sep" aria-hidden="true">|</span>
     <button class="lang__btn" type="button" data-lang-btn="en" lang="en" aria-pressed="false">EN</button>
+    <span class="lang__sep" aria-hidden="true">|</span>
+    <button class="lang__btn" type="button" data-lang-btn="zh-cn" lang="zh-Hans" aria-pressed="false">简</button>
+    <span class="lang__sep" aria-hidden="true">|</span>
+    <button class="lang__btn" type="button" data-lang-btn="zh-tw" lang="zh-Hant" aria-pressed="false">繁</button>
   </div>
-  <a class="nav__cta" href="#contact" data-en="Book a stay">예약 문의</a>
-  <button class="nav__burger" id="burger" aria-label="메뉴 열기" data-en-aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+  <a class="nav__cta" href="#contact" data-en="Book a stay" data-fr="Réserver" data-es="Reservar" data-zh-cn="预订咨询" data-zh-tw="預訂諮詢">예약 문의</a>
+  <button class="nav__burger" id="burger" aria-label="메뉴 열기" data-en-aria-label="Open menu" data-fr-aria-label="Ouvrir le menu" data-es-aria-label="Abrir menú" data-zh-cn-aria-label="打开菜单" data-zh-tw-aria-label="開啟選單" aria-expanded="false" aria-controls="menu">
     <span></span><span></span>
   </button>
 </header>
@@ -157,7 +184,7 @@
     <div class="hero__inner">
       <p class="eyebrow eyebrow--light">LIBERTY LEE · SEOUL PRIVATE STAY</p>
       <h1 class="hero__title">Stay like home</h1>
-      <p class="hero__sub" data-en="Gangnam · Yeoksam, Yangjae · Seocho <span class='hero__bar'>|</span> Private stays in the city">강남역 · 역삼, 양재역 · 서초 <span class="hero__bar">|</span> 도심 속 프라이빗 스테이</p>
+      <p class="hero__sub" data-en="Gangnam · Yeoksam, Yangjae · Seocho <span class='hero__bar'>|</span> Private stays in the city" data-fr="Gangnam · Yeoksam, Yangjae · Seocho <span class='hero__bar'>|</span> Séjours privés en ville" data-es="Gangnam · Yeoksam, Yangjae · Seocho <span class='hero__bar'>|</span> Estancias privadas en la ciudad" data-zh-cn="江南站 · 驿三、良才站 · 瑞草 <span class='hero__bar'>|</span> 都市中的私密居所" data-zh-tw="江南站 · 驛三、良才站 · 瑞草 <span class='hero__bar'>|</span> 都市中的私密居所">강남역 · 역삼, 양재역 · 서초 <span class="hero__bar">|</span> 도심 속 프라이빗 스테이</p>
     </div>
     <div class="hero__bottom">
       <span>SEOUL, KOREA</span>
@@ -169,137 +196,137 @@
   <section class="section section--stays" id="stays">
     <div class="section__head reveal">
       <p class="eyebrow">01 — STAYS</p>
-      <h2 class="section__title" data-en="Three rooms, one standard">세 개의 방, 같은 기준</h2>
-      <p class="lead" data-en="Gangnam and Yangjae, Seocho. All three sit inside the city, a short walk from the station. The same hands clean and care for each one.">강남과 양재, 서초. 세 곳 모두 역에서 걸어서 닿는 도심 안에 있습니다. 청소와 정비는 같은 손이 봅니다.</p>
+      <h2 class="section__title" data-en="Three rooms, one standard" data-fr="Trois lieux, une même exigence" data-es="Tres espacios, un mismo estándar" data-zh-cn="三间居所，同一标准" data-zh-tw="三間居所，同一標準">세 개의 방, 같은 기준</h2>
+      <p class="lead" data-en="Gangnam and Yangjae, Seocho. All three sit inside the city, a short walk from the station. The same hands clean and care for each one." data-fr="Gangnam, Yangjae et Seocho. Tous trois sont situés au cœur de la ville, à quelques pas du métro. Chaque logement est entretenu et préparé par la même hôte." data-es="Gangnam, Yangjae y Seocho. Los tres están en el corazón de la ciudad, a pocos minutos a pie del metro. La misma anfitriona limpia y cuida cada espacio." data-zh-cn="江南、良才与瑞草。三处皆位于地铁步行可达的都市中心，清洁与维护均由同一位房东亲自打理。" data-zh-tw="江南、良才與瑞草。三處皆位於地鐵步行可達的都市中心，清潔與維護均由同一位房東親自打理。">강남과 양재, 서초. 세 곳 모두 역에서 걸어서 닿는 도심 안에 있습니다. 청소와 정비는 같은 손이 봅니다.</p>
     </div>
 
     <div class="stays">
 
       <article class="stay reveal">
         <div class="stay__media">
-          <span class="stay__tag" data-en="Stay 1">1호점</span>
-          <img class="stay__img" id="img-stay-1" src="./assets/stays/gangnam/stay-01.jpg" alt="1호점 침실 — 낮 창가, 정돈된 침대와 창밖 강남 도심 뷰" data-en-alt="Stay 1 bedroom — daylight at the window, a made bed, the Gangnam skyline beyond" width="1600" height="1200" tabindex="0" role="button" aria-label="1호점 사진 크게 보기" data-en-aria-label="View Stay 1 photos larger">
+          <span class="stay__tag" data-en="Stay 1" data-fr="Séjour 1" data-es="Estancia 1" data-zh-cn="1号店" data-zh-tw="1號店">1호점</span>
+          <img class="stay__img" id="img-stay-1" src="./assets/stays/gangnam/stay-01.jpg" alt="1호점 침실 — 낮 창가, 정돈된 침대와 창밖 강남 도심 뷰" data-en-alt="Stay 1 bedroom — daylight at the window, a made bed, the Gangnam skyline beyond" data-fr-alt="Chambre Séjour 1 — lumière du jour à la fenêtre, lit fait et vue sur Gangnam" data-es-alt="Dormitorio Estancia 1 — luz de día en la ventana, cama hecha y vistas a Gangnam" data-zh-cn-alt="1号店卧室 — 白天窗边、整理妥当的床铺与窗外江南都市景观" data-zh-tw-alt="1號店臥室 — 白天窗邊、整理妥當的床鋪與窗外江南都市景觀" width="1600" height="1200" tabindex="0" role="button" aria-label="1호점 사진 크게 보기" data-en-aria-label="View Stay 1 photos larger" data-fr-aria-label="Agrandir les photos du Séjour 1" data-es-aria-label="Ampliar fotos de la Estancia 1" data-zh-cn-aria-label="查看大图 — 1号店照片" data-zh-tw-aria-label="查看大圖 — 1號店照片">
           <span class="stay__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span>
         </div>
-        <div class="stay__thumbs" role="group" aria-label="1호점 사진 선택" data-en-aria-label="Stay 1 photos">
-          <button class="stay__thumb is-active" data-target="#img-stay-1" data-src="./assets/stays/gangnam/stay-01.jpg" aria-label="1호점 사진 1 — 낮 창가, 정돈된 침대와 창밖 도심 뷰" data-en-aria-label="Stay 1 photo 1 — window light, made bed, city view" aria-pressed="true"><img src="./assets/stays/gangnam/stay-01.jpg" alt="" loading="lazy"></button>
-          <button class="stay__thumb" data-target="#img-stay-1" data-src="./assets/stays/gangnam/stay-02.jpg" aria-label="1호점 사진 2 — 침대와 협탁 스탠드, 뒤편 주방과 드럼세탁기" data-en-aria-label="Stay 1 photo 2 — bed and bedside lamp, kitchen and washer behind" aria-pressed="false"><img src="./assets/stays/gangnam/stay-02.jpg" alt="" loading="lazy"></button>
-          <button class="stay__thumb" data-target="#img-stay-1" data-src="./assets/stays/gangnam/stay-03.jpg?v=20261220c" aria-label="1호점 사진 3 — 주방 싱크대와 드럼세탁기, 현관문과 책상" data-en-aria-label="Stay 1 photo 3 — kitchen sink and washer, entry door and desk" aria-pressed="false"><img src="./assets/stays/gangnam/stay-03.jpg?v=20261220c" alt="" loading="lazy"></button>
-          <button class="stay__thumb" data-target="#img-stay-1" data-src="./assets/stays/gangnam/stay-04.jpg" aria-label="1호점 사진 4 — 침대 헤드와 베개, 협탁 스탠드 클로즈업" data-en-aria-label="Stay 1 photo 4 — headboard, pillows and bedside lamp, close up" aria-pressed="false"><img src="./assets/stays/gangnam/stay-04.jpg" alt="" loading="lazy"></button>
-          <button class="stay__thumb" data-target="#img-stay-1" data-src="./assets/stays/gangnam/stay-05.jpg" aria-label="1호점 사진 5 — 밤의 객실, 침대와 TV와 창가 커튼" data-en-aria-label="Stay 1 photo 5 — the room at night, bed, TV and curtains" aria-pressed="false"><img src="./assets/stays/gangnam/stay-05.jpg" alt="" loading="lazy"></button>
-          <button class="stay__thumb" data-target="#img-stay-1" data-src="./assets/stays/gangnam/stay-06.jpg" aria-label="1호점 사진 6 — 현관 복도에서 본 객실, 흰 수납장과 책상" data-en-aria-label="Stay 1 photo 6 — the room from the entry hall, white cabinet and desk" aria-pressed="false"><img src="./assets/stays/gangnam/stay-06.jpg" alt="" loading="lazy"></button>
+        <div class="stay__thumbs" role="group" aria-label="1호점 사진 선택" data-en-aria-label="Stay 1 photos" data-fr-aria-label="Photos du Séjour 1" data-es-aria-label="Fotos de la Estancia 1" data-zh-cn-aria-label="1号店照片选择" data-zh-tw-aria-label="1號店照片選擇">
+          <button class="stay__thumb is-active" data-target="#img-stay-1" data-src="./assets/stays/gangnam/stay-01.jpg" aria-label="1호점 사진 1 — 낮 창가, 정돈된 침대와 창밖 도심 뷰" data-en-aria-label="Stay 1 photo 1 — window light, made bed, city view" data-fr-aria-label="Séjour 1 photo 1 — lumière de la fenêtre, lit fait, vue sur la ville" data-es-aria-label="Estancia 1 foto 1 — luz de ventana, cama hecha, vista urbana" data-zh-cn-aria-label="1号店照片 1 — 窗边日光、整洁床铺与都市景观" data-zh-tw-aria-label="1號店照片 1 — 窗邊日光、整潔床鋪與都市景觀" aria-pressed="true"><img src="./assets/stays/gangnam/stay-01.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-1" data-src="./assets/stays/gangnam/stay-02.jpg" aria-label="1호점 사진 2 — 침대와 협탁 스탠드, 뒤편 주방과 드럼세탁기" data-en-aria-label="Stay 1 photo 2 — bed and bedside lamp, kitchen and washer behind" data-fr-aria-label="Séjour 1 photo 2 — lit et lampe de chevet, cuisine et lave-linge à l'arrière" data-es-aria-label="Estancia 1 foto 2 — cama y lámpara de noche, cocina y lavadora detrás" data-zh-cn-aria-label="1号店照片 2 — 床铺与床头灯，后方为厨房与滚筒洗衣机" data-zh-tw-aria-label="1號店照片 2 — 床鋪與床頭燈，後方為廚房與滾筒洗衣機" aria-pressed="false"><img src="./assets/stays/gangnam/stay-02.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-1" data-src="./assets/stays/gangnam/stay-03.jpg?v=20261220c" aria-label="1호점 사진 3 — 주방 싱크대와 드럼세탁기, 현관문과 책상" data-en-aria-label="Stay 1 photo 3 — kitchen sink and washer, entry door and desk" data-fr-aria-label="Séjour 1 photo 3 — évier et lave-linge, porte d'entrée et bureau" data-es-aria-label="Estancia 1 foto 3 — fregadero y lavadora, entrada y escritorio" data-zh-cn-aria-label="1号店照片 3 — 厨房水槽与洗衣机、玄关门与书桌" data-zh-tw-aria-label="1號店照片 3 — 廚房水槽與洗衣機、玄關門與書桌" aria-pressed="false"><img src="./assets/stays/gangnam/stay-03.jpg?v=20261220c" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-1" data-src="./assets/stays/gangnam/stay-04.jpg" aria-label="1호점 사진 4 — 침대 헤드와 베개, 협탁 스탠드 클로즈업" data-en-aria-label="Stay 1 photo 4 — headboard, pillows and bedside lamp, close up" data-fr-aria-label="Séjour 1 photo 4 — tête de lit, oreillers et lampe de chevet en gros plan" data-es-aria-label="Estancia 1 foto 4 — cabecero, almohadas y lámpara de noche de cerca" data-zh-cn-aria-label="1号店照片 4 — 床头、枕头与床头台灯近景" data-zh-tw-aria-label="1號店照片 4 — 床頭、枕頭與床頭檯燈近景" aria-pressed="false"><img src="./assets/stays/gangnam/stay-04.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-1" data-src="./assets/stays/gangnam/stay-05.jpg" aria-label="1호점 사진 5 — 밤의 객실, 침대와 TV와 창가 커튼" data-en-aria-label="Stay 1 photo 5 — the room at night, bed, TV and curtains" data-fr-aria-label="Séjour 1 photo 5 — la chambre de nuit, lit, télévision et rideaux" data-es-aria-label="Estancia 1 foto 5 — la habitación de noche, cama, TV y cortinas" data-zh-cn-aria-label="1号店照片 5 — 夜晚的客房、床铺、电视与窗帘" data-zh-tw-aria-label="1號店照片 5 — 夜晚的客房、床鋪、電視與窗簾" aria-pressed="false"><img src="./assets/stays/gangnam/stay-05.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-1" data-src="./assets/stays/gangnam/stay-06.jpg" aria-label="1호점 사진 6 — 현관 복도에서 본 객실, 흰 수납장과 책상" data-en-aria-label="Stay 1 photo 6 — the room from the entry hall, white cabinet and desk" data-fr-aria-label="Séjour 1 photo 6 — vue depuis l'entrée, armoire blanche et bureau" data-es-aria-label="Estancia 1 foto 6 — vista desde la entrada, armario blanco y escritorio" data-zh-cn-aria-label="1号店照片 6 — 从玄关走廊望向客房，白色收纳柜与书桌" data-zh-tw-aria-label="1號店照片 6 — 從玄關走廊望向客房，白色收納櫃與書桌" aria-pressed="false"><img src="./assets/stays/gangnam/stay-06.jpg" alt="" loading="lazy"></button>
         </div>
-        <h3 class="stay__name" data-en="Gangnam Central Prugio City">강남센트럴푸르지오시티</h3>
-        <p class="stay__loc" data-en="Gangnam Station Exit 1 · 1 min walk">강남역 1번 출구 도보 1분</p>
-        <p class="stay__desc" data-en="One minute from Gangnam Station Exit 1. A bed, a desk at the window, a small kitchen and a washer, all kept in one room. A short path in, even on a late arrival.">강남역 1번 출구에서 1분. 침대와 창가 책상, 간단한 주방과 세탁기를 한 방에 정리했습니다. 늦게 도착하는 날에도 동선이 짧습니다.</p>
+        <h3 class="stay__name" data-en="Gangnam Central Prugio City" data-fr="Gangnam Central Prugio City" data-es="Gangnam Central Prugio City" data-zh-cn="江南中央Prugio City" data-zh-tw="江南中央Prugio City">강남센트럴푸르지오시티</h3>
+        <p class="stay__loc" data-en="Gangnam Station Exit 1 · 1 min walk" data-fr="Station Gangnam sortie 1 · 1 min à pied" data-es="Estación Gangnam salida 1 · 1 min a pie" data-zh-cn="江南站 1号出口 步行1分钟" data-zh-tw="江南站 1號出口 步行1分鐘">강남역 1번 출구 도보 1분</p>
+        <p class="stay__desc" data-en="One minute from Gangnam Station Exit 1. A bed, a desk at the window, a small kitchen and a washer, all kept in one room. A short path in, even on a late arrival." data-fr="À une minute de la sortie 1 de Gangnam. Un lit, un bureau près de la fenêtre, une kitchenette et un lave-linge réunis dans un studio soigné, pratique même en arrivée tardive." data-es="A un minuto de la salida 1 de Gangnam. Cama, escritorio junto a la ventana, cocina compacta y lavadora en un estudio cuidado, cómodo incluso al llegar tarde." data-zh-cn="距江南站1号出口仅1分钟步程。床铺、窗边书桌、简易厨房与洗衣机一应俱全，即使深夜抵达，也能轻松安顿。" data-zh-tw="距江南站1號出口僅1分鐘步程。床鋪、窗邊書桌、簡易廚房與洗衣機一應俱全，即使深夜抵達，也能輕鬆安頓。">강남역 1번 출구에서 1분. 침대와 창가 책상, 간단한 주방과 세탁기를 한 방에 정리했습니다. 늦게 도착하는 날에도 동선이 짧습니다.</p>
         <dl class="stay__specs">
           <div class="stay__spec">
-            <dt data-en="Guests · Beds">인원 · 침대</dt>
-            <dd data-en="Up to 2 guests · 1 Queen bed">최대 2인 · 퀸 침대 1개</dd>
+            <dt data-en="Guests · Beds" data-fr="Voyageurs · Lits" data-es="Huéspedes · Camas" data-zh-cn="人数 · 床型" data-zh-tw="人數 · 床型">인원 · 침대</dt>
+            <dd data-en="Up to 2 guests · 1 Queen bed" data-fr="Jusqu'à 2 pers. · 1 lit Queen" data-es="Hasta 2 pers. · 1 cama Queen" data-zh-cn="最多2人 · 1张大床" data-zh-tw="最多2人 · 1張雙人大床">최대 2인 · 퀸 침대 1개</dd>
           </div>
           <div class="stay__spec">
-            <dt data-en="Check-in · Out">체크인 · 아웃</dt>
+            <dt data-en="Check-in · Out" data-fr="Arrivée · Départ" data-es="Entrada · Salida" data-zh-cn="入住 · 退房" data-zh-tw="入住 · 退房">체크인 · 아웃</dt>
             <dd>15:00 / 11:00</dd>
           </div>
           <div class="stay__spec">
-            <dt data-en="Parking">주차</dt>
-            <dd data-en="Paid parking available">유료 주차 가능</dd>
+            <dt data-en="Parking" data-fr="Parking" data-es="Aparcamiento" data-zh-cn="停车" data-zh-tw="停車">주차</dt>
+            <dd data-en="Paid parking available" data-fr="Parking payant sur place" data-es="Parking de pago disponible" data-zh-cn="提供收费停车" data-zh-tw="提供收費停車">유료 주차 가능</dd>
           </div>
         </dl>
         <ul class="stay__feats">
-          <li data-en="Near the station">역세권</li><li data-en="Fully furnished">풀옵션</li><li data-en="Short stays">단기임대</li>
+          <li data-en="Near the station" data-fr="Proche métro" data-es="Cerca del metro" data-zh-cn="近地铁站" data-zh-tw="近地鐵站">역세권</li><li data-en="Fully furnished" data-fr="Tout équipé" data-es="Totalmente equipado" data-zh-cn="设施齐全" data-zh-tw="設施齊全">풀옵션</li><li data-en="Short stays" data-fr="Court séjour" data-es="Estancia corta" data-zh-cn="短租公寓" data-zh-tw="短租公寓">단기임대</li>
         </ul>
         <div class="stay__actions">
-          <a class="stay__link" href="https://33m2.co.kr/room/detail/130610" target="_blank" rel="noopener" data-en="Book on 33m2<span>↗</span>">33m2에서 예약하기<span>↗</span></a>
+          <a class="stay__link" href="https://33m2.co.kr/room/detail/130610" target="_blank" rel="noopener" data-en="Book on 33m2<span>↗</span>" data-fr="Réserver sur 33m2<span>↗</span>" data-es="Reservar en 33m2<span>↗</span>" data-zh-cn="在 33m2 预订<span>↗</span>" data-zh-tw="在 33m2 預訂<span>↗</span>">33m2에서 예약하기<span>↗</span></a>
           <div class="stay__maps">
-            <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%97%AD%EC%82%BC%EB%8F%99%20825-20%20%EA%B0%95%EB%82%A8%EC%97%AD%EC%84%BC%ED%8A%B8%EB%9F%B4%ED%91%B8%EB%A5%B4%EC%A7%80%EC%98%A4%EC%8B%9C%ED%8B%B0" target="_blank" rel="noopener" aria-label="1호점 네이버 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 1 on Naver Map (new tab)" data-en="Naver Map<span aria-hidden='true'>↗</span>">네이버 지도<span aria-hidden="true">↗</span></a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%97%AD%EC%82%BC%EB%8F%99%20825-20" target="_blank" rel="noopener" aria-label="1호점 Google 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 1 on Google Maps (new tab)">Google Maps<span aria-hidden="true">↗</span></a>
+            <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%97%AD%EC%82%BC%EB%8F%99%20825-20%20%EA%B0%95%EB%82%A8%EC%97%AD%EC%84%BC%ED%8A%B8%EB%9F%B4%ED%91%B8%EB%A5%B4%EC%A7%80%EC%98%A4%EC%8B%9C%ED%8B%B0" target="_blank" rel="noopener" aria-label="1호점 네이버 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 1 on Naver Map (new tab)" data-fr-aria-label="Ouvrir Séjour 1 sur Naver Map (nouvel onglet)" data-es-aria-label="Abrir Estancia 1 en Naver Map (nueva pestaña)" data-zh-cn-aria-label="在 Naver 地图查看 1号店（新窗口）" data-zh-tw-aria-label="在 Naver 地圖查看 1號店（新視窗）" data-en="Naver Map<span aria-hidden='true'>↗</span>" data-fr="Naver Map<span aria-hidden='true'>↗</span>" data-es="Naver Map<span aria-hidden='true'>↗</span>" data-zh-cn="Naver 地图<span aria-hidden='true'>↗</span>" data-zh-tw="Naver 地圖<span aria-hidden='true'>↗</span>">네이버 지도<span aria-hidden="true">↗</span></a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%97%AD%EC%82%BC%EB%8F%99%20825-20" target="_blank" rel="noopener" aria-label="1호점 Google 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 1 on Google Maps (new tab)" data-fr-aria-label="Ouvrir Séjour 1 sur Google Maps (nouvel onglet)" data-es-aria-label="Abrir Estancia 1 en Google Maps (nueva pestaña)" data-zh-cn-aria-label="在 Google Maps 查看 1号店（新窗口）" data-zh-tw-aria-label="在 Google Maps 查看 1號店（新視窗）">Google Maps<span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
 
       <article class="stay reveal">
         <div class="stay__media">
-          <span class="stay__tag" data-en="Stay 2">2호점</span>
-          <img class="stay__img" id="img-stay-2" src="./assets/stays/yangjae/stay-01.jpg" alt="2호점 객실 — 입구에서 본 퀸 침대 두 개와 붙박이장, 책상" data-en-alt="Stay 2 room — two queen beds, built-in wardrobe and desk, seen from the entry" width="1600" height="1200" tabindex="0" role="button" aria-label="2호점 사진 크게 보기" data-en-aria-label="View Stay 2 photos larger">
+          <span class="stay__tag" data-en="Stay 2" data-fr="Séjour 2" data-es="Estancia 2" data-zh-cn="2号店" data-zh-tw="2號店">2호점</span>
+          <img class="stay__img" id="img-stay-2" src="./assets/stays/yangjae/stay-01.jpg" alt="2호점 객실 — 입구에서 본 퀸 침대 두 개와 붙박이장, 책상" data-en-alt="Stay 2 room — two queen beds, built-in wardrobe and desk, seen from the entry" data-fr-alt="Chambre Séjour 2 — deux lits Queen, placard intégré et bureau vus de l'entrée" data-es-alt="Habitación Estancia 2 — dos camas Queen, armario empotrado y escritorio desde la entrada" data-zh-cn-alt="2号店客房 — 从入口望向两张大床、嵌入式衣柜与书桌" data-zh-tw-alt="2號店客房 — 從入口望向兩張雙人大床、嵌入式衣櫃與書桌" width="1600" height="1200" tabindex="0" role="button" aria-label="2호점 사진 크게 보기" data-en-aria-label="View Stay 2 photos larger" data-fr-aria-label="Agrandir les photos du Séjour 2" data-es-aria-label="Ampliar fotos de la Estancia 2" data-zh-cn-aria-label="查看大图 — 2号店照片" data-zh-tw-aria-label="查看大圖 — 2號店照片">
           <span class="stay__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span>
         </div>
-        <div class="stay__thumbs" role="group" aria-label="2호점 사진 선택" data-en-aria-label="Stay 2 photos">
-          <button class="stay__thumb is-active" data-target="#img-stay-2" data-src="./assets/stays/yangjae/stay-01.jpg" aria-label="2호점 사진 1 — 입구에서 본 퀸 침대 두 개와 붙박이장" data-en-aria-label="Stay 2 photo 1 — two queen beds and built-in wardrobe from the entry" aria-pressed="true"><img src="./assets/stays/yangjae/stay-01.jpg" alt="" loading="lazy"></button>
-          <button class="stay__thumb" data-target="#img-stay-2" data-src="./assets/stays/yangjae/stay-02.jpg" aria-label="2호점 사진 2 — 퀸 침대 두 개와 벽면 TV, 책상" data-en-aria-label="Stay 2 photo 2 — two queen beds, wall TV and desk" aria-pressed="false"><img src="./assets/stays/yangjae/stay-02.jpg" alt="" loading="lazy"></button>
-          <button class="stay__thumb" data-target="#img-stay-2" data-src="./assets/stays/yangjae/stay-03.jpg" aria-label="2호점 사진 3 — 천장까지 넓게 담은 객실과 창문" data-en-aria-label="Stay 2 photo 3 — the room to the ceiling, with its windows" aria-pressed="false"><img src="./assets/stays/yangjae/stay-03.jpg" alt="" loading="lazy"></button>
-          <button class="stay__thumb" data-target="#img-stay-2" data-src="./assets/stays/yangjae/stay-04.jpg" aria-label="2호점 사진 4 — 침대와 벽면 TV, 삼각대 플로어 스탠드" data-en-aria-label="Stay 2 photo 4 — beds, wall TV and tripod floor lamp" aria-pressed="false"><img src="./assets/stays/yangjae/stay-04.jpg" alt="" loading="lazy"></button>
-          <button class="stay__thumb" data-target="#img-stay-2" data-src="./assets/stays/yangjae/stay-05.jpg" aria-label="2호점 사진 5 — 책상과 거울, 서랍 수납" data-en-aria-label="Stay 2 photo 5 — desk, mirror and drawers" aria-pressed="false"><img src="./assets/stays/yangjae/stay-05.jpg" alt="" loading="lazy"></button>
-          <button class="stay__thumb" data-target="#img-stay-2" data-src="./assets/stays/yangjae/stay-06.jpg" aria-label="2호점 사진 6 — 퀸 침대 두 개와 창문, 커튼" data-en-aria-label="Stay 2 photo 6 — two queen beds, windows and curtains" aria-pressed="false"><img src="./assets/stays/yangjae/stay-06.jpg" alt="" loading="lazy"></button>
+        <div class="stay__thumbs" role="group" aria-label="2호점 사진 선택" data-en-aria-label="Stay 2 photos" data-fr-aria-label="Photos du Séjour 2" data-es-aria-label="Fotos de la Estancia 2" data-zh-cn-aria-label="2号店照片选择" data-zh-tw-aria-label="2號店照片選擇">
+          <button class="stay__thumb is-active" data-target="#img-stay-2" data-src="./assets/stays/yangjae/stay-01.jpg" aria-label="2호점 사진 1 — 입구에서 본 퀸 침대 두 개와 붙박이장" data-en-aria-label="Stay 2 photo 1 — two queen beds and built-in wardrobe from the entry" data-fr-aria-label="Séjour 2 photo 1 — deux lits Queen et placard intégré depuis l'entrée" data-es-aria-label="Estancia 2 foto 1 — dos camas Queen y armario empotrado desde la entrada" data-zh-cn-aria-label="2号店照片 1 — 从入口望向两张大床与嵌入式衣柜" data-zh-tw-aria-label="2號店照片 1 — 從入口望向兩張雙人大床與嵌入式衣櫃" aria-pressed="true"><img src="./assets/stays/yangjae/stay-01.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-2" data-src="./assets/stays/yangjae/stay-02.jpg" aria-label="2호점 사진 2 — 퀸 침대 두 개와 벽면 TV, 책상" data-en-aria-label="Stay 2 photo 2 — two queen beds, wall TV and desk" data-fr-aria-label="Séjour 2 photo 2 — deux lits Queen, télévision murale et bureau" data-es-aria-label="Estancia 2 foto 2 — dos camas Queen, TV de pared y escritorio" data-zh-cn-aria-label="2号店照片 2 — 两张大床、壁挂电视与书桌" data-zh-tw-aria-label="2號店照片 2 — 兩張雙人大床、壁掛電視與書桌" aria-pressed="false"><img src="./assets/stays/yangjae/stay-02.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-2" data-src="./assets/stays/yangjae/stay-03.jpg" aria-label="2호점 사진 3 — 천장까지 넓게 담은 객실과 창문" data-en-aria-label="Stay 2 photo 3 — the room to the ceiling, with its windows" data-fr-aria-label="Séjour 2 photo 3 — la pièce jusqu'au plafond avec ses grandes fenêtres" data-es-aria-label="Estancia 2 foto 3 — la habitación hasta el techo con sus ventanales" data-zh-cn-aria-label="2号店照片 3 — 挑高开阔的客房与整面窗户" data-zh-tw-aria-label="2號店照片 3 — 挑高開闊的客房與整面窗戶" aria-pressed="false"><img src="./assets/stays/yangjae/stay-03.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-2" data-src="./assets/stays/yangjae/stay-04.jpg" aria-label="2호점 사진 4 — 침대와 벽면 TV, 삼각대 플로어 스탠드" data-en-aria-label="Stay 2 photo 4 — beds, wall TV and tripod floor lamp" data-fr-aria-label="Séjour 2 photo 4 — lits, télévision murale et lampadaire trépied" data-es-aria-label="Estancia 2 foto 4 — camas, TV de pared y lámpara de pie trípode" data-zh-cn-aria-label="2号店照片 4 — 床铺、壁挂电视与三脚落地灯" data-zh-tw-aria-label="2號店照片 4 — 床鋪、壁掛電視與三腳落地燈" aria-pressed="false"><img src="./assets/stays/yangjae/stay-04.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-2" data-src="./assets/stays/yangjae/stay-05.jpg" aria-label="2호점 사진 5 — 책상과 거울, 서랍 수납" data-en-aria-label="Stay 2 photo 5 — desk, mirror and drawers" data-fr-aria-label="Séjour 2 photo 5 — bureau, miroir et tiroirs de rangement" data-es-aria-label="Estancia 2 foto 5 — escritorio, espejo y cajones" data-zh-cn-aria-label="2号店照片 5 — 书桌、镜子与抽屉收纳" data-zh-tw-aria-label="2號店照片 5 — 書桌、鏡子與抽屜收納" aria-pressed="false"><img src="./assets/stays/yangjae/stay-05.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-2" data-src="./assets/stays/yangjae/stay-06.jpg" aria-label="2호점 사진 6 — 퀸 침대 두 개와 창문, 커튼" data-en-aria-label="Stay 2 photo 6 — two queen beds, windows and curtains" data-fr-aria-label="Séjour 2 photo 6 — deux lits Queen, fenêtres et rideaux" data-es-aria-label="Estancia 2 foto 6 — dos camas Queen, ventanas y cortinas" data-zh-cn-aria-label="2号店照片 6 — 两张大床、窗户与窗帘" data-zh-tw-aria-label="2號店照片 6 — 兩張雙人大床、窗戶與窗簾" aria-pressed="false"><img src="./assets/stays/yangjae/stay-06.jpg" alt="" loading="lazy"></button>
         </div>
-        <h3 class="stay__name" data-en="Halla Vivaldi Studio 193">한라비발디스튜디오193</h3>
-        <p class="stay__loc" data-en="Yangjae Station Exit 2 · 3 min walk">양재역 2번 출구 도보 3분</p>
-        <p class="stay__desc" data-en="Three minutes from Yangjae Station Exit 2. Two queen beds sleep up to four. The window runs the length of the room and keeps the sun for hours.">양재역 2번 출구에서 3분. 퀸 침대 두 개로 최대 네 명까지 머뭅니다. 창이 길게 이어진, 해가 오래 남는 방입니다.</p>
+        <h3 class="stay__name" data-en="Halla Vivaldi Studio 193" data-fr="Halla Vivaldi Studio 193" data-es="Halla Vivaldi Studio 193" data-zh-cn="汉拿Vivaldi Studio 193" data-zh-tw="漢拿Vivaldi Studio 193">한라비발디스튜디오193</h3>
+        <p class="stay__loc" data-en="Yangjae Station Exit 2 · 3 min walk" data-fr="Station Yangjae sortie 2 · 3 min à pied" data-es="Estación Yangjae salida 2 · 3 min a pie" data-zh-cn="良才站 2号出口 步行3分钟" data-zh-tw="良才站 2號出口 步行3分鐘">양재역 2번 출구 도보 3분</p>
+        <p class="stay__desc" data-en="Three minutes from Yangjae Station Exit 2. Two queen beds sleep up to four. The window runs the length of the room and keeps the sun for hours." data-fr="À trois minutes de la sortie 2 de Yangjae. Deux lits Queen accueillent jusqu'à quatre personnes. La baie vitrée longe toute la pièce et garde la lumière du jour." data-es="A tres minutos de la salida 2 de Yangjae. Dos camas Queen alojan hasta cuatro personas. El ventanal recorre la estancia y conserva la luz natural durante horas." data-zh-cn="距良才站2号出口步行3分钟。配备两张大床，最多可入住4人。整面长窗采光充沛，阳光久久停留。" data-zh-tw="距良才站2號出口步行3分鐘。配備兩張雙人大床，最多可入住4人。整面長窗採光充沛，陽光久久停留。">양재역 2번 출구에서 3분. 퀸 침대 두 개로 최대 네 명까지 머뭅니다. 창이 길게 이어진, 해가 오래 남는 방입니다.</p>
         <dl class="stay__specs">
           <div class="stay__spec">
-            <dt data-en="Guests · Beds">인원 · 침대</dt>
-            <dd data-en="Up to 4 guests · 2 Queen beds">최대 4인 · 퀸 침대 2개</dd>
+            <dt data-en="Guests · Beds" data-fr="Voyageurs · Lits" data-es="Huéspedes · Camas" data-zh-cn="人数 · 床型" data-zh-tw="人數 · 床型">인원 · 침대</dt>
+            <dd data-en="Up to 4 guests · 2 Queen beds" data-fr="Jusqu'à 4 pers. · 2 lits Queen" data-es="Hasta 4 pers. · 2 camas Queen" data-zh-cn="最多4人 · 2张大床" data-zh-tw="最多4人 · 2張雙人大床">최대 4인 · 퀸 침대 2개</dd>
           </div>
           <div class="stay__spec">
-            <dt data-en="Check-in · Out">체크인 · 아웃</dt>
+            <dt data-en="Check-in · Out" data-fr="Arrivée · Départ" data-es="Entrada · Salida" data-zh-cn="入住 · 退房" data-zh-tw="入住 · 退房">체크인 · 아웃</dt>
             <dd>15:00 / 11:00</dd>
           </div>
           <div class="stay__spec">
-            <dt data-en="Parking">주차</dt>
-            <dd data-en="Paid parking available">유료 주차 가능</dd>
+            <dt data-en="Parking" data-fr="Parking" data-es="Aparcamiento" data-zh-cn="停车" data-zh-tw="停車">주차</dt>
+            <dd data-en="Paid parking available" data-fr="Parking payant sur place" data-es="Parking de pago disponible" data-zh-cn="提供收费停车" data-zh-tw="提供收費停車">유료 주차 가능</dd>
           </div>
         </dl>
         <ul class="stay__feats">
-          <li data-en="Near the station">역세권</li><li data-en="Fully furnished">풀옵션</li><li data-en="Short stays">단기임대</li>
+          <li data-en="Near the station" data-fr="Proche métro" data-es="Cerca del metro" data-zh-cn="近地铁站" data-zh-tw="近地鐵站">역세권</li><li data-en="Fully furnished" data-fr="Tout équipé" data-es="Totalmente equipado" data-zh-cn="设施齐全" data-zh-tw="設施齊全">풀옵션</li><li data-en="Short stays" data-fr="Court séjour" data-es="Estancia corta" data-zh-cn="短租公寓" data-zh-tw="短租公寓">단기임대</li>
         </ul>
         <div class="stay__actions">
-          <a class="stay__link" href="https://33m2.co.kr/room/detail/130553" target="_blank" rel="noopener" data-en="Book on 33m2<span>↗</span>">33m2에서 예약하기<span>↗</span></a>
+          <a class="stay__link" href="https://33m2.co.kr/room/detail/130553" target="_blank" rel="noopener" data-en="Book on 33m2<span>↗</span>" data-fr="Réserver sur 33m2<span>↗</span>" data-es="Reservar en 33m2<span>↗</span>" data-zh-cn="在 33m2 预订<span>↗</span>" data-zh-tw="在 33m2 預訂<span>↗</span>">33m2에서 예약하기<span>↗</span></a>
           <div class="stay__maps">
-            <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EB%8F%99%201363-25%20%ED%95%9C%EB%9D%BC%EB%B9%84%EB%B0%9C%EB%94%94%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4193" target="_blank" rel="noopener" aria-label="2호점 네이버 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 2 on Naver Map (new tab)" data-en="Naver Map<span aria-hidden='true'>↗</span>">네이버 지도<span aria-hidden="true">↗</span></a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EB%8F%99%201363-25" target="_blank" rel="noopener" aria-label="2호점 Google 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 2 on Google Maps (new tab)">Google Maps<span aria-hidden="true">↗</span></a>
+            <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EB%8F%99%201363-25%20%ED%95%9C%EB%9D%BC%EB%B9%84%EB%B0%9C%EB%94%94%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4193" target="_blank" rel="noopener" aria-label="2호점 네이버 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 2 on Naver Map (new tab)" data-fr-aria-label="Ouvrir Séjour 2 sur Naver Map (nouvel onglet)" data-es-aria-label="Abrir Estancia 2 en Naver Map (nueva pestaña)" data-zh-cn-aria-label="在 Naver 地图查看 2号店（新窗口）" data-zh-tw-aria-label="在 Naver 地圖查看 2號店（新視窗）" data-en="Naver Map<span aria-hidden='true'>↗</span>" data-fr="Naver Map<span aria-hidden='true'>↗</span>" data-es="Naver Map<span aria-hidden='true'>↗</span>" data-zh-cn="Naver 地图<span aria-hidden='true'>↗</span>" data-zh-tw="Naver 地圖<span aria-hidden='true'>↗</span>">네이버 지도<span aria-hidden="true">↗</span></a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EB%8F%99%201363-25" target="_blank" rel="noopener" aria-label="2호점 Google 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 2 on Google Maps (new tab)" data-fr-aria-label="Ouvrir Séjour 2 sur Google Maps (nouvel onglet)" data-es-aria-label="Abrir Estancia 2 en Google Maps (nueva pestaña)" data-zh-cn-aria-label="在 Google Maps 查看 2号店（新窗口）" data-zh-tw-aria-label="在 Google Maps 查看 2號店（新視窗）">Google Maps<span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
 
       <article class="stay reveal">
         <div class="stay__media">
-          <span class="stay__tag" data-en="Stay 3">3호점</span>
-          <img class="stay__img" id="img-stay-3" src="./assets/stays/seocho/stay-01.jpg" alt="3호점 객실 — 정돈된 침대 두 개와 스탠드, 창가" data-en-alt="Stay 3 room — two made beds, a lamp and the window" width="1600" height="1200" tabindex="0" role="button" aria-label="3호점 사진 크게 보기" data-en-aria-label="View Stay 3 photos larger">
+          <span class="stay__tag" data-en="Stay 3" data-fr="Séjour 3" data-es="Estancia 3" data-zh-cn="3号店" data-zh-tw="3號店">3호점</span>
+          <img class="stay__img" id="img-stay-3" src="./assets/stays/seocho/stay-01.jpg" alt="3호점 객실 — 정돈된 침대 두 개와 스탠드, 창가" data-en-alt="Stay 3 room — two made beds, a lamp and the window" data-fr-alt="Chambre Séjour 3 — deux lits faits, un lampadaire et la fenêtre" data-es-alt="Habitación Estancia 3 — dos camas hechas, una lámpara y la ventana" data-zh-cn-alt="3号店客房 — 整理妥当的两张床、落地灯与窗边" data-zh-tw-alt="3號店客房 — 整理妥當的兩張床、落地燈與窗邊" width="1600" height="1200" tabindex="0" role="button" aria-label="3호점 사진 크게 보기" data-en-aria-label="View Stay 3 photos larger" data-fr-aria-label="Agrandir les photos du Séjour 3" data-es-aria-label="Ampliar fotos de la Estancia 3" data-zh-cn-aria-label="查看大图 — 3号店照片" data-zh-tw-aria-label="查看大圖 — 3號店照片">
           <span class="stay__zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></span>
         </div>
-        <div class="stay__thumbs" role="group" aria-label="3호점 사진 선택" data-en-aria-label="Stay 3 photos">
-          <button class="stay__thumb is-active" data-target="#img-stay-3" data-src="./assets/stays/seocho/stay-01.jpg" aria-label="3호점 사진 1 — 정돈된 침대 두 개와 스탠드" data-en-aria-label="Stay 3 photo 1 — two made beds and a lamp" aria-pressed="true"><img src="./assets/stays/seocho/stay-01.jpg" alt="" loading="lazy"></button>
-          <button class="stay__thumb" data-target="#img-stay-3" data-src="./assets/stays/seocho/stay-02.jpg" aria-label="3호점 사진 2 — 흰 침대 두 개와 커튼, 플로어 스탠드" data-en-aria-label="Stay 3 photo 2 — two white beds, curtains and floor lamp" aria-pressed="false"><img src="./assets/stays/seocho/stay-02.jpg" alt="" loading="lazy"></button>
-          <button class="stay__thumb" data-target="#img-stay-3" data-src="./assets/stays/seocho/stay-03.jpg" aria-label="3호점 사진 3 — 천장까지 넓게 담은 객실 전체, 침대 두 개와 창가" data-en-aria-label="Stay 3 photo 3 — the whole room to the ceiling, beds and window" aria-pressed="false"><img src="./assets/stays/seocho/stay-03.jpg" alt="" loading="lazy"></button>
-          <button class="stay__thumb" data-target="#img-stay-3" data-src="./assets/stays/seocho/stay-04.jpg" aria-label="3호점 사진 4 — 침대와 붙박이장, 아일랜드 테이블과 주방" data-en-aria-label="Stay 3 photo 4 — beds, wardrobe, island table and kitchen" aria-pressed="false"><img src="./assets/stays/seocho/stay-04.jpg" alt="" loading="lazy"></button>
-          <button class="stay__thumb" data-target="#img-stay-3" data-src="./assets/stays/seocho/stay-05.jpg" aria-label="3호점 사진 5 — 침대와 창문, 협탁 스탠드와 세탁기" data-en-aria-label="Stay 3 photo 5 — bed and window, bedside lamp and washer" aria-pressed="false"><img src="./assets/stays/seocho/stay-05.jpg" alt="" loading="lazy"></button>
-          <button class="stay__thumb" data-target="#img-stay-3" data-src="./assets/stays/seocho/stay-06.jpg" aria-label="3호점 사진 6 — 주방 상부장의 식기와 머그컵, 와인잔" data-en-aria-label="Stay 3 photo 6 — plates, mugs and wine glasses in the upper cabinets" aria-pressed="false"><img src="./assets/stays/seocho/stay-06.jpg" alt="" loading="lazy"></button>
+        <div class="stay__thumbs" role="group" aria-label="3호점 사진 선택" data-en-aria-label="Stay 3 photos" data-fr-aria-label="Photos du Séjour 3" data-es-aria-label="Fotos de la Estancia 3" data-zh-cn-aria-label="3号店照片选择" data-zh-tw-aria-label="3號店照片選擇">
+          <button class="stay__thumb is-active" data-target="#img-stay-3" data-src="./assets/stays/seocho/stay-01.jpg" aria-label="3호점 사진 1 — 정돈된 침대 두 개와 스탠드" data-en-aria-label="Stay 3 photo 1 — two made beds and a lamp" data-fr-aria-label="Séjour 3 photo 1 — deux lits faits et un lampadaire" data-es-aria-label="Estancia 3 foto 1 — dos camas hechas y una lámpara" data-zh-cn-aria-label="3号店照片 1 — 整洁的两张床与落地灯" data-zh-tw-aria-label="3號店照片 1 — 整潔的兩張床與落地燈" aria-pressed="true"><img src="./assets/stays/seocho/stay-01.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-3" data-src="./assets/stays/seocho/stay-02.jpg" aria-label="3호점 사진 2 — 흰 침대 두 개와 커튼, 플로어 스탠드" data-en-aria-label="Stay 3 photo 2 — two white beds, curtains and floor lamp" data-fr-aria-label="Séjour 3 photo 2 — deux lits blancs, rideaux et lampadaire" data-es-aria-label="Estancia 3 foto 2 — dos camas blancas, cortinas y lámpara de pie" data-zh-cn-aria-label="3号店照片 2 — 两张白色床铺、窗帘与落地灯" data-zh-tw-aria-label="3號店照片 2 — 兩張白色床鋪、窗簾與落地燈" aria-pressed="false"><img src="./assets/stays/seocho/stay-02.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-3" data-src="./assets/stays/seocho/stay-03.jpg" aria-label="3호점 사진 3 — 천장까지 넓게 담은 객실 전체, 침대 두 개와 창가" data-en-aria-label="Stay 3 photo 3 — the whole room to the ceiling, beds and window" data-fr-aria-label="Séjour 3 photo 3 — vue d'ensemble de la pièce, lits et fenêtre" data-es-aria-label="Estancia 3 foto 3 — vista completa de la habitación, camas y ventana" data-zh-cn-aria-label="3号店照片 3 — 客房全景、两张床与窗边" data-zh-tw-aria-label="3號店照片 3 — 客房全景、兩張床與窗邊" aria-pressed="false"><img src="./assets/stays/seocho/stay-03.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-3" data-src="./assets/stays/seocho/stay-04.jpg" aria-label="3호점 사진 4 — 침대와 붙박이장, 아일랜드 테이블과 주방" data-en-aria-label="Stay 3 photo 4 — beds, wardrobe, island table and kitchen" data-fr-aria-label="Séjour 3 photo 4 — lits, armoire, table îlot et cuisine" data-es-aria-label="Estancia 3 foto 4 — camas, armario, mesa barra y cocina" data-zh-cn-aria-label="3号店照片 4 — 床铺、嵌入式衣柜、吧台餐桌与厨房" data-zh-tw-aria-label="3號店照片 4 — 床鋪、嵌入式衣櫃、吧台餐桌與廚房" aria-pressed="false"><img src="./assets/stays/seocho/stay-04.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-3" data-src="./assets/stays/seocho/stay-05.jpg" aria-label="3호점 사진 5 — 침대와 창문, 협탁 스탠드와 세탁기" data-en-aria-label="Stay 3 photo 5 — bed and window, bedside lamp and washer" data-fr-aria-label="Séjour 3 photo 5 — lit et fenêtre, lampe de chevet et lave-linge" data-es-aria-label="Estancia 3 foto 5 — cama y ventana, lámpara de noche y lavadora" data-zh-cn-aria-label="3号店照片 5 — 床铺与窗户、床头灯与洗衣机" data-zh-tw-aria-label="3號店照片 5 — 床鋪與窗戶、床頭燈與洗衣機" aria-pressed="false"><img src="./assets/stays/seocho/stay-05.jpg" alt="" loading="lazy"></button>
+          <button class="stay__thumb" data-target="#img-stay-3" data-src="./assets/stays/seocho/stay-06.jpg" aria-label="3호점 사진 6 — 주방 상부장의 식기와 머그컵, 와인잔" data-en-aria-label="Stay 3 photo 6 — plates, mugs and wine glasses in the upper cabinets" data-fr-aria-label="Séjour 3 photo 6 — assiettes, tasses et verres à vin dans les placards hauts" data-es-aria-label="Estancia 3 foto 6 — platos, tazas y copas de vino en los armarios superiores" data-zh-cn-aria-label="3号店照片 6 — 厨房吊柜里的餐具、马克杯与红酒杯" data-zh-tw-aria-label="3號店照片 6 — 廚房吊櫃裡的餐具、馬克杯與紅酒杯" aria-pressed="false"><img src="./assets/stays/seocho/stay-06.jpg" alt="" loading="lazy"></button>
         </div>
-        <h3 class="stay__name" data-en="Seocho Daewoo Dioville">서초대우디오빌</h3>
-        <p class="stay__loc" data-en="Yangjae Station Exit 1 · 5 min walk">양재역 1번 출구 도보 5분</p>
-        <p class="stay__desc" data-en="Five minutes from Yangjae Station Exit 1. One queen bed, one single, a desk at the window and a bar table. Three people, without feeling cramped.">양재역 1번 출구에서 5분. 퀸 침대 하나와 싱글 침대 하나, 창가 책상과 바 테이블. 셋이 머물러도 좁아지지 않습니다.</p>
+        <h3 class="stay__name" data-en="Seocho Daewoo Dioville" data-fr="Seocho Daewoo Dioville" data-es="Seocho Daewoo Dioville" data-zh-cn="瑞草大宇Dioville" data-zh-tw="瑞草大宇Dioville">서초대우디오빌</h3>
+        <p class="stay__loc" data-en="Yangjae Station Exit 1 · 5 min walk" data-fr="Station Yangjae sortie 1 · 5 min à pied" data-es="Estación Yangjae salida 1 · 5 min a pie" data-zh-cn="良才站 1号出口 步行5分钟" data-zh-tw="良才站 1號出口 步行5分鐘">양재역 1번 출구 도보 5분</p>
+        <p class="stay__desc" data-en="Five minutes from Yangjae Station Exit 1. One queen bed, one single, a desk at the window and a bar table. Three people, without feeling cramped." data-fr="À cinq minutes de la sortie 1 de Yangjae. Un lit Queen, un lit simple, un bureau devant la fenêtre et une table bar. Trois personnes s'y sentent à l'aise." data-es="A cinco minutos de la salida 1 de Yangjae. Una cama Queen, una individual, escritorio junto a la ventana y mesa barra. Espacio cómodo para tres personas." data-zh-cn="距良才站1号出口步行5分钟。配备一张大床与一张单人床、窗边书桌及吧台餐桌，三人同住依然宽敞从容。" data-zh-tw="距良才站1號出口步行5分鐘。配備一張雙人大床與一張單人床、窗邊書桌及吧台餐桌，三人同住依然寬敞從容。">양재역 1번 출구에서 5분. 퀸 침대 하나와 싱글 침대 하나, 창가 책상과 바 테이블. 셋이 머물러도 좁아지지 않습니다.</p>
         <dl class="stay__specs">
           <div class="stay__spec">
-            <dt data-en="Guests · Beds">인원 · 침대</dt>
-            <dd data-en="Up to 3 guests · 1 Queen + 1 Single">최대 3인 · 퀸 1 + 싱글 1</dd>
+            <dt data-en="Guests · Beds" data-fr="Voyageurs · Lits" data-es="Huéspedes · Camas" data-zh-cn="人数 · 床型" data-zh-tw="人數 · 床型">인원 · 침대</dt>
+            <dd data-en="Up to 3 guests · 1 Queen + 1 Single" data-fr="Jusqu'à 3 pers. · 1 Queen + 1 Simple" data-es="Hasta 3 pers. · 1 Queen + 1 Individual" data-zh-cn="最多3人 · 1大床 + 1单人床" data-zh-tw="最多3人 · 1雙人床 + 1單人床">최대 3인 · 퀸 1 + 싱글 1</dd>
           </div>
           <div class="stay__spec">
-            <dt data-en="Check-in · Out">체크인 · 아웃</dt>
+            <dt data-en="Check-in · Out" data-fr="Arrivée · Départ" data-es="Entrada · Salida" data-zh-cn="入住 · 退房" data-zh-tw="入住 · 退房">체크인 · 아웃</dt>
             <dd>15:00 / 11:00</dd>
           </div>
           <div class="stay__spec">
-            <dt data-en="Parking">주차</dt>
-            <dd data-en="Paid parking available">유료 주차 가능</dd>
+            <dt data-en="Parking" data-fr="Parking" data-es="Aparcamiento" data-zh-cn="停车" data-zh-tw="停車">주차</dt>
+            <dd data-en="Paid parking available" data-fr="Parking payant sur place" data-es="Parking de pago disponible" data-zh-cn="提供收费停车" data-zh-tw="提供收費停車">유료 주차 가능</dd>
           </div>
         </dl>
         <ul class="stay__feats">
-          <li data-en="Near the station">역세권</li><li data-en="Fully furnished">풀옵션</li><li data-en="Short stays">단기임대</li>
+          <li data-en="Near the station" data-fr="Proche métro" data-es="Cerca del metro" data-zh-cn="近地铁站" data-zh-tw="近地鐵站">역세권</li><li data-en="Fully furnished" data-fr="Tout équipé" data-es="Totalmente equipado" data-zh-cn="设施齐全" data-zh-tw="設施齊全">풀옵션</li><li data-en="Short stays" data-fr="Court séjour" data-es="Estancia corta" data-zh-cn="短租公寓" data-zh-tw="短租公寓">단기임대</li>
         </ul>
         <div class="stay__actions">
-          <a class="stay__link" href="https://33m2.co.kr/room/detail/138867" target="_blank" rel="noopener" data-en="Book on 33m2<span>↗</span>">33m2에서 예약하기<span>↗</span></a>
+          <a class="stay__link" href="https://33m2.co.kr/room/detail/138867" target="_blank" rel="noopener" data-en="Book on 33m2<span>↗</span>" data-fr="Réserver sur 33m2<span>↗</span>" data-es="Reservar en 33m2<span>↗</span>" data-zh-cn="在 33m2 预订<span>↗</span>" data-zh-tw="在 33m2 預訂<span>↗</span>">33m2에서 예약하기<span>↗</span></a>
           <div class="stay__maps">
-            <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EB%8F%99%201355-17%20%EC%84%9C%EC%B4%88%EB%8C%80%EC%9A%B0%EB%94%94%EC%98%A4%EB%B9%8C" target="_blank" rel="noopener" aria-label="3호점 네이버 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 3 on Naver Map (new tab)" data-en="Naver Map<span aria-hidden='true'>↗</span>">네이버 지도<span aria-hidden="true">↗</span></a>
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EB%8F%99%201355-17" target="_blank" rel="noopener" aria-label="3호점 Google 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 3 on Google Maps (new tab)">Google Maps<span aria-hidden="true">↗</span></a>
+            <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EB%8F%99%201355-17%20%EC%84%9C%EC%B4%88%EB%8C%80%EC%9A%B0%EB%94%94%EC%98%A4%EB%B9%8C" target="_blank" rel="noopener" aria-label="3호점 네이버 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 3 on Naver Map (new tab)" data-fr-aria-label="Ouvrir Séjour 3 sur Naver Map (nouvel onglet)" data-es-aria-label="Abrir Estancia 3 en Naver Map (nueva pestaña)" data-zh-cn-aria-label="在 Naver 地图查看 3号店（新窗口）" data-zh-tw-aria-label="在 Naver 地圖查看 3號店（新視窗）" data-en="Naver Map<span aria-hidden='true'>↗</span>" data-fr="Naver Map<span aria-hidden='true'>↗</span>" data-es="Naver Map<span aria-hidden='true'>↗</span>" data-zh-cn="Naver 地图<span aria-hidden='true'>↗</span>" data-zh-tw="Naver 地圖<span aria-hidden='true'>↗</span>">네이버 지도<span aria-hidden="true">↗</span></a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EB%8F%99%201355-17" target="_blank" rel="noopener" aria-label="3호점 Google 지도에서 보기 (새 창)" data-en-aria-label="Open Stay 3 on Google Maps (new tab)" data-fr-aria-label="Ouvrir Séjour 3 sur Google Maps (nouvel onglet)" data-es-aria-label="Abrir Estancia 3 en Google Maps (nueva pestaña)" data-zh-cn-aria-label="在 Google Maps 查看 3号店（新窗口）" data-zh-tw-aria-label="在 Google Maps 查看 3號店（新視窗）">Google Maps<span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
@@ -311,20 +338,20 @@
 
       <article class="stay stay--upcoming reveal">
         <div class="stay__media">
-          <img class="stay__img" src="./assets/stays/upcoming/gwanghwamun.jpg" alt="광화문 이순신 동상과 경복궁 전경" data-en-alt="Admiral Yi statue at Gwanghwamun, Gyeongbokgung behind" width="1152" height="864" loading="lazy">
+          <img class="stay__img" src="./assets/stays/upcoming/gwanghwamun.jpg" alt="광화문 이순신 동상과 경복궁 전경" data-en-alt="Admiral Yi statue at Gwanghwamun, Gyeongbokgung behind" data-fr-alt="Statue de l'amiral Yi à Gwanghwamun, avec Gyeongbokgung en arrière-plan" data-es-alt="Estatua del almirante Yi en Gwanghwamun, con Gyeongbokgung al fondo" data-zh-cn-alt="光化门李舜臣将军铜像与景福宫全景" data-zh-tw-alt="光化門李舜臣將軍銅像與景福宮全景" width="1152" height="864" loading="lazy">
         </div>
         <div class="stay__body">
-          <p class="stay__soon-badge" data-en="Stay 4 · COMING SOON">4호점 · COMING SOON</p>
-          <h3 class="stay__name" data-en="Gwanghwamun">광화문</h3>
-          <p class="stay__loc" data-en="Gwanghwamun, Jongno-gu">종로구 광화문 일대</p>
-          <p class="stay__desc" data-en="A fourth private stay, beside Gwanghwamun Square and Gyeongbokgung.">광화문광장과 경복궁 곁, 네 번째 프라이빗 스테이를 준비하고 있습니다.</p>
-          <p class="stay__soon" data-en="Opening soon">오픈 예정</p>
+          <p class="stay__soon-badge" data-en="Stay 4 · COMING SOON" data-fr="Séjour 4 · COMING SOON" data-es="Estancia 4 · COMING SOON" data-zh-cn="4号店 · COMING SOON" data-zh-tw="4號店 · COMING SOON">4호점 · COMING SOON</p>
+          <h3 class="stay__name" data-en="Gwanghwamun" data-fr="Gwanghwamun" data-es="Gwanghwamun" data-zh-cn="光化门" data-zh-tw="光化門">광화문</h3>
+          <p class="stay__loc" data-en="Gwanghwamun, Jongno-gu" data-fr="Gwanghwamun, Jongno-gu" data-es="Gwanghwamun, Jongno-gu" data-zh-cn="钟路区 光化门一带" data-zh-tw="鐘路區 光化門一帶">종로구 광화문 일대</p>
+          <p class="stay__desc" data-en="A fourth private stay, beside Gwanghwamun Square and Gyeongbokgung." data-fr="Un quatrième séjour privé, tout près de la place Gwanghwamun et du palais Gyeongbokgung." data-es="Una cuarta estancia privada, junto a la plaza de Gwanghwamun y el palacio Gyeongbokgung." data-zh-cn="紧邻光化门广场与景福宫，第四处私密居所正在筹备中。" data-zh-tw="緊鄰光化門廣場與景福宮，第四處私密居所正在籌備中。">광화문광장과 경복궁 곁, 네 번째 프라이빗 스테이를 준비하고 있습니다.</p>
+          <p class="stay__soon" data-en="Opening soon" data-fr="Ouverture prochaine" data-es="Próxima apertura" data-zh-cn="即将开业" data-zh-tw="即將開幕">오픈 예정</p>
         </div>
       </article>
 
     </div>
 
-    <p class="stays__note reveal" data-en="All bookings and payments go through 33m2. Dates and rates are on each stay's page.">모든 객실은 삼삼엠투(33m2)에서 계약과 결제가 진행됩니다. 날짜와 요금은 각 호점 링크에서 확인하실 수 있습니다.</p>
+    <p class="stays__note reveal" data-en="All bookings and payments go through 33m2. Dates and rates are on each stay's page." data-fr="Toutes les réservations et paiements s'effectuent via 33m2. Les disponibilités et tarifs figurent sur la page de chaque séjour." data-es="Todas las reservas y pagos se realizan a través de 33m2. Las fechas y tarifas figuran en la página de cada alojamiento." data-zh-cn="所有签约与付款均通过 33m2 平台进行，可订日期与价格请点击各门店链接查看。" data-zh-tw="所有簽約與付款均透過 33m2 平台進行，可訂日期與價格請點擊各門市連結查看。">모든 객실은 삼삼엠투(33m2)에서 계약과 결제가 진행됩니다. 날짜와 요금은 각 호점 링크에서 확인하실 수 있습니다.</p>
   </section>
 
   <!-- BRAND -->
@@ -332,44 +359,44 @@
     <div class="brand">
       <div class="brand__left reveal">
         <p class="eyebrow eyebrow--light">02 — BRAND</p>
-        <h2 class="brand__statement" data-en="A place to keep your own rhythm,<br>Liberty.">온전히 내 리듬대로 머무는 곳,<br>Liberty.</h2>
+        <h2 class="brand__statement" data-en="A place to keep your own rhythm,<br>Liberty." data-fr="Un lieu pour vivre à son propre rythme,<br>Liberty." data-es="Un lugar para seguir tu propio ritmo,<br>Liberty." data-zh-cn="完全按自己节奏停留的地方，<br>Liberty." data-zh-tw="完全按自己節奏停留的地方，<br>Liberty.">온전히 내 리듬대로 머무는 곳,<br>Liberty.</h2>
         <ul class="brand__list">
-          <li><span>01</span><span class="brand__label" data-en="Managed in person">직접 관리</span></li>
-          <li><span>02</span><span class="brand__label" data-en="In the city">도심 안의 위치</span></li>
-          <li><span>03</span><span class="brand__label" data-en="Short contracts">단기 계약</span></li>
+          <li><span>01</span><span class="brand__label" data-en="Managed in person" data-fr="Gestion directe" data-es="Gestión directa" data-zh-cn="亲自管理" data-zh-tw="親自管理">직접 관리</span></li>
+          <li><span>02</span><span class="brand__label" data-en="In the city" data-fr="Au cœur de la ville" data-es="En el centro urbano" data-zh-cn="位于都市中心" data-zh-tw="位於都市中心">도심 안의 위치</span></li>
+          <li><span>03</span><span class="brand__label" data-en="Short contracts" data-fr="Contrats courts" data-es="Contratos cortos" data-zh-cn="短期租约" data-zh-tw="短期租約">단기 계약</span></li>
           <li class="brand__li--acc">
-            <button class="brand__acc" id="brandAccBtn" type="button" aria-expanded="false" aria-controls="brandAccPanel" data-en="<span class='brand__acc-num' aria-hidden='true'>04</span>A note from the host<span class='brand__acc-icon' aria-hidden='true'></span>">
+            <button class="brand__acc" id="brandAccBtn" type="button" aria-expanded="false" aria-controls="brandAccPanel" data-en="<span class='brand__acc-num' aria-hidden='true'>04</span>A note from the host<span class='brand__acc-icon' aria-hidden='true'></span>" data-fr="<span class='brand__acc-num' aria-hidden='true'>04</span>Un mot de l'hôte<span class='brand__acc-icon' aria-hidden='true'></span>" data-es="<span class='brand__acc-num' aria-hidden='true'>04</span>Unas palabras de la anfitriona<span class='brand__acc-icon' aria-hidden='true'></span>" data-zh-cn="<span class='brand__acc-num' aria-hidden='true'>04</span>房东的话<span class='brand__acc-icon' aria-hidden='true'></span>" data-zh-tw="<span class='brand__acc-num' aria-hidden='true'>04</span>房東的話<span class='brand__acc-icon' aria-hidden='true'></span>">
               <span class="brand__acc-num" aria-hidden="true">04</span>호스트의 말<span class="brand__acc-icon" aria-hidden="true"></span>
             </button>
             <div class="brand__acc-panel" id="brandAccPanel" role="region" aria-labelledby="brandAccBtn">
               <div class="brand__acc-body">
-                <p data-en="I'm the host who runs all three Liberty Lee spaces myself.">Liberty Lee의 세 공간을 직접 운영하는 호스트입니다.</p>
-                <p data-en="What I most welcome is anything you tell me honestly — how the room felt when you first walked in, the temperature and small discomforts through your stay, what you would have changed.">방에 처음 들어섰을 때의 느낌, 머무는 동안의 온도와 불편함, 더 개선했으면 하는 점까지 솔직하게 들려주시는 이야기를 가장 반깁니다.</p>
-                <p data-en="I won't miss even the smallest detail, and I'll look after everything so you can rest at ease throughout your stay.">작은 불편함도 놓치지 않고, 머무시는 동안 온전히 편히 쉬다 가실 수 있도록 끝까지 챙기겠습니다.</p>
+                <p data-en="I'm the host who runs all three Liberty Lee spaces myself." data-fr="Je suis l'hôte qui gère personnellement les trois espaces Liberty Lee." data-es="Soy la anfitriona que gestiona personalmente los tres espacios de Liberty Lee." data-zh-cn="我是亲自运营 Liberty Lee 三处空间的房东。" data-zh-tw="我是親自營運 Liberty Lee 三處空間的房東。">Liberty Lee의 세 공간을 직접 운영하는 호스트입니다.</p>
+                <p data-en="What I most welcome is anything you tell me honestly — how the room felt when you first walked in, the temperature and small discomforts through your stay, what you would have changed." data-fr="Ce que j'apprécie le plus, ce sont vos retours sincères : votre première impression en entrant, la température, les petits désagréments ou ce que vous aimeriez voir amélioré." data-es="Lo que más valoro es que me cuentes con sinceridad cómo sentiste la habitación al llegar, la temperatura, cualquier pequeña molestia o lo que mejorarías." data-zh-cn="我最欢迎的，是您坦诚地告诉我真实的感受——初入房间时的印象、入住期间的温度与细微不便，以及希望改善的地方。" data-zh-tw="我最歡迎的，是您坦誠地告訴我真實的感受——初入房間時的印象、入住期間的溫度與細微不便，以及希望改善的地方。">방에 처음 들어섰을 때의 느낌, 머무는 동안의 온도와 불편함, 더 개선했으면 하는 점까지 솔직하게 들려주시는 이야기를 가장 반깁니다.</p>
+                <p data-en="I won't miss even the smallest detail, and I'll look after everything so you can rest at ease throughout your stay." data-fr="Je veille à ne laisser passer aucun détail et m'occupe de tout pour que vous puissiez vous reposer sereinement tout au long de votre séjour." data-es="No paso por alto ningún detalle y me ocupo de todo para que puedas descansar con total tranquilidad durante tu estancia." data-zh-cn="我不会忽略任何微小的细节，只希望您在停留期间能安心自在、好好休息。" data-zh-tw="我不會忽略任何微小的細節，只希望您在停留期間能安心自在、好好休息。">작은 불편함도 놓치지 않고, 머무시는 동안 온전히 편히 쉬다 가실 수 있도록 끝까지 챙기겠습니다.</p>
               </div>
             </div>
           </li>
           <li class="brand__li--acc">
-            <button class="brand__acc" id="faqAccBtn" type="button" aria-expanded="false" aria-controls="faqAccPanel" data-en="<span class='brand__acc-num' aria-hidden='true'>05</span>Frequently asked questions<span class='brand__acc-icon' aria-hidden='true'></span>">
+            <button class="brand__acc" id="faqAccBtn" type="button" aria-expanded="false" aria-controls="faqAccPanel" data-en="<span class='brand__acc-num' aria-hidden='true'>05</span>Frequently asked questions<span class='brand__acc-icon' aria-hidden='true'></span>" data-fr="<span class='brand__acc-num' aria-hidden='true'>05</span>Questions fréquentes<span class='brand__acc-icon' aria-hidden='true'></span>" data-es="<span class='brand__acc-num' aria-hidden='true'>05</span>Preguntas frecuentes<span class='brand__acc-icon' aria-hidden='true'></span>" data-zh-cn="<span class='brand__acc-num' aria-hidden='true'>05</span>常见问题<span class='brand__acc-icon' aria-hidden='true'></span>" data-zh-tw="<span class='brand__acc-num' aria-hidden='true'>05</span>常見問題<span class='brand__acc-icon' aria-hidden='true'></span>">
               <span class="brand__acc-num" aria-hidden="true">05</span>자주 묻는 질문<span class="brand__acc-icon" aria-hidden="true"></span>
             </button>
             <div class="brand__acc-panel" id="faqAccPanel" role="region" aria-labelledby="faqAccBtn">
               <div class="brand__acc-body brand__acc-body--faq">
                 <div class="brand__faq">
-                  <p class="brand__faq-q" data-en="Check-in &amp; Check-out · Luggage storage">체크인·체크아웃 &amp; 짐 보관</p>
-                  <p class="brand__faq-a" data-en="Check-in is at 15:00 and check-out is at 11:00. Early check-in may be arranged upon prior request; luggage storage at the building office is not available.">입실 15:00, 퇴실 11:00입니다. 사전 문의 시 가능 여부에 따라 시간 조율을 도와드리며, 건물 내 짐 보관은 지원되지 않습니다.</p>
+                  <p class="brand__faq-q" data-en="Check-in &amp; Check-out · Luggage storage" data-fr="Arrivée &amp; Départ · Consigne à bagages" data-es="Entrada y salida · Consigna de equipaje" data-zh-cn="入住·退房 &amp; 行李寄存" data-zh-tw="入住·退房 &amp; 行李寄放">체크인·체크아웃 &amp; 짐 보관</p>
+                  <p class="brand__faq-a" data-en="Check-in is at 15:00 and check-out is at 11:00. Early check-in may be arranged upon prior request; luggage storage at the building office is not available." data-fr="L'arrivée se fait à 15h00 et le départ à 11h00. Une arrivée anticipée peut être étudiée sur demande préalable ; aucune consigne n'est disponible à l'accueil de l'immeuble." data-es="La entrada es a las 15:00 y la salida a las 11:00. Se puede consultar la entrada anticipada con antelación; el edificio no dispone de consigna de equipaje." data-zh-cn="入住时间为 15:00，退房时间为 11:00。如有提前入住需求请提前联系沟通，大楼管理处暂不提供行李寄存服务。" data-zh-tw="入住時間為 15:00，退房時間為 11:00。如有提早入住需求請提前聯繫溝通，大樓管理處暫不提供行李寄放服務。">입실 15:00, 퇴실 11:00입니다. 사전 문의 시 가능 여부에 따라 시간 조율을 도와드리며, 건물 내 짐 보관은 지원되지 않습니다.</p>
                 </div>
                 <div class="brand__faq">
-                  <p class="brand__faq-q" data-en="Parking">주차 안내</p>
-                  <p class="brand__faq-a" data-en="Paid parking is available in all three buildings. Monthly parking options nearby can also be arranged for longer stays.">세 호점 모두 건물 내 유료 주차가 가능합니다. 장기 투숙 시 인근 월 주차 등록 등도 별도 안내해 드립니다.</p>
+                  <p class="brand__faq-q" data-en="Parking" data-fr="Parking" data-es="Aparcamiento" data-zh-cn="停车" data-zh-tw="停車">주차 안내</p>
+                  <p class="brand__faq-a" data-en="Paid parking is available in all three buildings. Monthly parking options nearby can also be arranged for longer stays." data-fr="Un parking payant est disponible dans chacun des trois immeubles. Des formules de stationnement mensuel à proximité peuvent aussi être proposées pour les longs séjours." data-es="Los tres edificios disponen de aparcamiento de pago. Para estancias largas también podemos orientarte con opciones mensuales cercanas." data-zh-cn="三处居所大楼内均提供收费停车。长期入住亦可为您另外介绍附近的包月停车方案。" data-zh-tw="三處居所大樓內均提供收費停車。長期入住亦可為您另外介紹附近的包月停車方案。">세 호점 모두 건물 내 유료 주차가 가능합니다. 장기 투숙 시 인근 월 주차 등록 등도 별도 안내해 드립니다.</p>
                 </div>
                 <div class="brand__faq">
-                  <p class="brand__faq-q" data-en="Laundry · Kitchen · Amenities">세탁·주방·비품</p>
-                  <p class="brand__faq-a" data-en="All rooms include a washer, kitchenware, and essential amenities for comfortable short- and mid-term stays.">전 객실 드럼세탁기, 기본 주방 조리도구 및 식기, 생활 어메니티가 구비되어 있어 단기·중기 체류에 불편함이 없습니다.</p>
+                  <p class="brand__faq-q" data-en="Laundry · Kitchen · Amenities" data-fr="Lave-linge · Cuisine · Équipements" data-es="Lavadora · Cocina · Equipamiento" data-zh-cn="洗衣·厨房·生活备品" data-zh-tw="洗衣·廚房·生活備品">세탁·주방·비품</p>
+                  <p class="brand__faq-a" data-en="All rooms include a washer, kitchenware, and essential amenities for comfortable short- and mid-term stays." data-fr="Tous les logements comprennent un lave-linge, le nécessaire de cuisine et les produits essentiels pour un séjour court ou moyen tout confort." data-es="Todos los alojamientos incluyen lavadora, menaje de cocina y artículos básicos para estancias cortas y medias cómodas." data-zh-cn="所有客房均配备滚筒洗衣机、基础厨具餐具及生活洗护备品，短住或中长期停留皆十分便利。" data-zh-tw="所有客房均配備滾筒洗衣機、基礎廚具餐具及生活洗護備品，短住或中長期停留皆十分便利。">전 객실 드럼세탁기, 기본 주방 조리도구 및 식기, 생활 어메니티가 구비되어 있어 단기·중기 체류에 불편함이 없습니다.</p>
                 </div>
                 <div class="brand__faq">
-                  <p class="brand__faq-q" data-en="Booking &amp; Payment">예약·결제</p>
-                  <p class="brand__faq-a" data-en="All bookings and payments are securely processed through 33m2.">모든 계약과 결제는 삼삼엠투(33m2)를 통해 안전하게 진행됩니다.</p>
+                  <p class="brand__faq-q" data-en="Booking &amp; Payment" data-fr="Réservation &amp; Paiement" data-es="Reserva y pago" data-zh-cn="预订·付款" data-zh-tw="預訂·付款">예약·결제</p>
+                  <p class="brand__faq-a" data-en="All bookings and payments are securely processed through 33m2." data-fr="Toutes les réservations et paiements sont traités en toute sécurité via la plateforme 33m2." data-es="Todas las reservas y pagos se gestionan de forma segura a través de 33m2." data-zh-cn="所有租约与付款均通过 33m2 平台安全办理。" data-zh-tw="所有租約與付款均透過 33m2 平台安全辦理。">모든 계약과 결제는 삼삼엠투(33m2)를 통해 안전하게 진행됩니다.</p>
                 </div>
               </div>
             </div>
@@ -377,9 +404,9 @@
         </ul>
       </div>
       <div class="brand__right reveal">
-        <p data-en="Liberty Lee keeps three rooms, all in my own hands. The booking enquiries, the check-in notes, the cleaning — the same person, every time.">Liberty Lee는 세 개의 방을 직접 관리합니다. 예약 문의도, 체크인 안내도, 청소도 같은 사람이 봅니다.</p>
-        <p data-en="The rooms are not large. Instead the light stays low, the bedding is straightened, and everything sits where you would look for it without having to ask.">방은 크지 않습니다. 대신 조명을 낮추고, 침구를 정돈하고, 물어보지 않아도 필요한 것이 어디 있는지 알 수 있게 둡니다.</p>
-        <p data-en="Close to the station, quiet at night, safe on your own. So that you can be entirely at liberty, one person — Lee — keeps those three things tended in the background, to the end.">역에서 가깝고, 밤에 조용하고, 혼자서도 안전한 것. 머무는 분이 온전히 자유로울(Liberty) 수 있도록, 뒤에서는 한 사람(Lee)이 그 세 가지를 끝까지 챙깁니다.</p>
+        <p data-en="Liberty Lee keeps three rooms, all in my own hands. The booking enquiries, the check-in notes, the cleaning — the same person, every time." data-fr="Liberty Lee réunit trois logements gérés directement par mes soins. Des demandes de réservation aux consignes d'arrivée jusqu'au ménage, c'est toujours la même personne." data-es="Liberty Lee reúne tres alojamientos gestionados por mí misma. Desde las consultas e indicaciones de llegada hasta la limpieza, siempre se encarga la misma persona." data-zh-cn="Liberty Lee 的三间居所均由我亲自打理。预订咨询、入住指引到清洁维护，始终由同一人负责。" data-zh-tw="Liberty Lee 的三間居所均由我親自打理。預訂諮詢、入住指引到清潔維護，始終由同一人負責。">Liberty Lee는 세 개의 방을 직접 관리합니다. 예약 문의도, 체크인 안내도, 청소도 같은 사람이 봅니다.</p>
+        <p data-en="The rooms are not large. Instead the light stays low, the bedding is straightened, and everything sits where you would look for it without having to ask." data-fr="Les espaces ne sont pas immenses. Mais la lumière reste douce, le linge impeccable, et chaque chose se trouve naturellement là où vous la cherchez." data-es="Los espacios no son enormes. A cambio, la luz es cálida, la ropa de cama está impecable y todo está donde lo buscarías sin tener que preguntar." data-zh-cn="房间不大，但我们调暗了柔和的灯光，整理好平整的床品，让您无需询问便能找到所需的一切。" data-zh-tw="房間不大，但我們調暗了柔和的燈光，整理好平整的床品，讓您無需詢問便能找到所需的一切。">방은 크지 않습니다. 대신 조명을 낮추고, 침구를 정돈하고, 물어보지 않아도 필요한 것이 어디 있는지 알 수 있게 둡니다.</p>
+        <p data-en="Close to the station, quiet at night, safe on your own. So that you can be entirely at liberty, one person — Lee — keeps those three things tended in the background, to the end." data-fr="Proche du métro, calme la nuit, sûr même en voyageant seul. Pour que vous restiez pleinement libre (Liberty), une personne — Lee — veille discrètement sur ces trois essentiels." data-es="Cerca del metro, tranquilo de noche y seguro incluso viajando solo. Para que disfrutes con total libertad (Liberty), una persona — Lee — cuida estos tres pilares hasta el final." data-zh-cn="离地铁站近、夜晚安静、独居也安心。为了让入住的您完全自由（Liberty），幕后由一个人（Lee）将这三件事坚持到底。" data-zh-tw="離地鐵站近、夜晚安靜、獨居也安心。為了讓入住的您完全自由（Liberty），幕後由一個人（Lee）將這三件事堅持到底。">역에서 가깝고, 밤에 조용하고, 혼자서도 안전한 것. 머무는 분이 온전히 자유로울(Liberty) 수 있도록, 뒤에서는 한 사람(Lee)이 그 세 가지를 끝까지 챙깁니다.</p>
         <p class="brand__sign">LIBERTY LEE <span>SEOUL</span></p>
       </div>
     </div>
@@ -389,14 +416,14 @@
   <section class="section section--journal" id="journal">
     <div class="section__head reveal">
       <p class="eyebrow">03 — JOURNAL</p>
-      <h2 class="section__title" data-en="Notes from outside the room">방 밖의 기록</h2>
-      <p class="lead" data-en="Room notes, tables around the neighbourhood, ordinary days in Seoul. It gathers slowly on the blog.">방 이야기와 동네의 식탁, 서울에서 보낸 평범한 날들. 블로그에 조금씩 쌓아 둡니다.</p>
+      <h2 class="section__title" data-en="Notes from outside the room" data-fr="Carnets hors les murs" data-es="Notas fuera de la habitación" data-zh-cn="房外的记录" data-zh-tw="房外的記錄">방 밖의 기록</h2>
+      <p class="lead" data-en="Room notes, tables around the neighbourhood, ordinary days in Seoul. It gathers slowly on the blog." data-fr="Récits des logements, tables du quartier, jours ordinaires à Séoul. Tout s'accumule doucement sur le blog." data-es="Historias de los alojamientos, mesas del barrio y días cotidianos en Seúl. Todo se reúne poco a poco en el blog." data-zh-cn="关于房间的点滴、街角的餐桌、首尔平凡的日常。都在博客里慢慢积累。" data-zh-tw="關於房間的點滴、街角的餐桌、首爾平凡的日常。都在部落格裡慢慢累積。">방 이야기와 동네의 식탁, 서울에서 보낸 평범한 날들. 블로그에 조금씩 쌓아 둡니다.</p>
     </div>
 
     <!-- 블로그 카드 3개는 준비 중 — COMING SOON 영역으로 대체 (2026-12-17) -->
     <div class="journal-coming reveal">
       <p class="journal-coming__label">COMING SOON</p>
-      <p class="journal-coming__line" data-en="Room notes and Seoul journals are on their way.">방 이야기와 서울의 기록을 준비하고 있습니다.</p>
+      <p class="journal-coming__line" data-en="Room notes and Seoul journals are on their way." data-fr="Les carnets sur les logements et Séoul arrivent bientôt." data-es="Las notas sobre los alojamientos y Seúl llegarán pronto." data-zh-cn="房间故事与首尔随笔正在筹备中。" data-zh-tw="房間故事與首爾隨筆正在籌備中。">방 이야기와 서울의 기록을 준비하고 있습니다.</p>
     </div>
   </section>
 
@@ -404,26 +431,26 @@
   <section class="section section--contact" id="contact">
     <div class="contact reveal">
       <p class="eyebrow">04 — CONTACT</p>
-      <h2 class="contact__title" data-en="Once your dates are set,<br>book on 33m2.">머물 날짜가 정해졌다면,<br>삼삼엠투(33m2)에서 예약해 주세요.</h2>
+      <h2 class="contact__title" data-en="Once your dates are set,<br>book on 33m2." data-fr="Une fois vos dates fixées,<br>réservez sur 33m2." data-es="Cuando tengas tus fechas claras,<br>reserva en 33m2." data-zh-cn="如果已确定停留的日期，<br>请前往 33m2 预订。" data-zh-tw="如果已確定停留的日期，<br>請前往 33m2 預訂。">머물 날짜가 정해졌다면,<br>삼삼엠투(33m2)에서 예약해 주세요.</h2>
 
       <div class="contact__book">
-        <p class="contact__book-label" data-en="Book or enquire on 33m2">삼삼엠투(33m2) 예약·문의</p>
+        <p class="contact__book-label" data-en="Book or enquire on 33m2" data-fr="Réserver ou demander sur 33m2" data-es="Reservar o consultar en 33m2" data-zh-cn="前往 33m2 预订·咨询" data-zh-tw="前往 33m2 預訂·諮詢">삼삼엠투(33m2) 예약·문의</p>
         <div class="contact__links">
-          <a href="https://33m2.co.kr/room/detail/130610" target="_blank" rel="noopener" data-en="Stay 1 · Gangnam — book or enquire on 33m2">1호점 · 강남 — 33m2에서 예약·문의하기</a>
-          <a href="https://33m2.co.kr/room/detail/130553" target="_blank" rel="noopener" data-en="Stay 2 · Yangjae — book or enquire on 33m2">2호점 · 양재 — 33m2에서 예약·문의하기</a>
-          <a href="https://33m2.co.kr/room/detail/138867" target="_blank" rel="noopener" data-en="Stay 3 · Seocho — book or enquire on 33m2">3호점 · 서초 — 33m2에서 예약·문의하기</a>
+          <a href="https://33m2.co.kr/room/detail/130610" target="_blank" rel="noopener" data-en="Stay 1 · Gangnam — book or enquire on 33m2" data-fr="Séjour 1 · Gangnam — réserver ou demander sur 33m2" data-es="Estancia 1 · Gangnam — reservar o consultar en 33m2" data-zh-cn="1号店 · 江南 — 在 33m2 预订·咨询" data-zh-tw="1號店 · 江南 — 在 33m2 預訂·諮詢">1호점 · 강남 — 33m2에서 예약·문의하기</a>
+          <a href="https://33m2.co.kr/room/detail/130553" target="_blank" rel="noopener" data-en="Stay 2 · Yangjae — book or enquire on 33m2" data-fr="Séjour 2 · Yangjae — réserver ou demander sur 33m2" data-es="Estancia 2 · Yangjae — reservar o consultar en 33m2" data-zh-cn="2号店 · 良才 — 在 33m2 预订·咨询" data-zh-tw="2號店 · 良才 — 在 33m2 預訂·諮詢">2호점 · 양재 — 33m2에서 예약·문의하기</a>
+          <a href="https://33m2.co.kr/room/detail/138867" target="_blank" rel="noopener" data-en="Stay 3 · Seocho — book or enquire on 33m2" data-fr="Séjour 3 · Seocho — réserver ou demander sur 33m2" data-es="Estancia 3 · Seocho — reservar o consultar en 33m2" data-zh-cn="3号店 · 瑞草 — 在 33m2 预订·咨询" data-zh-tw="3號店 · 瑞草 — 在 33m2 預訂·諮詢">3호점 · 서초 — 33m2에서 예약·문의하기</a>
         </div>
       </div>
       <div class="contact__direct">
-        <p class="contact__book-label" data-en="Reach me directly">직접 연락</p>
+        <p class="contact__book-label" data-en="Reach me directly" data-fr="Contact direct" data-es="Contacto directo" data-zh-cn="直接联系" data-zh-tw="直接聯繫">직접 연락</p>
         <div class="contact__links">
           <a class="contact__tel" href="tel:+821030563433">+82 10-3056-3433</a>
           <a href="mailto:libertyleestay@gmail.com">libertyleestay@gmail.com</a>
-          <a href="https://www.instagram.com/libertylee.co.kr/" target="_blank" rel="noopener" aria-label="인스타그램 @libertylee.co.kr (새 창)" data-en-aria-label="Instagram @libertylee.co.kr (new tab)">Instagram · @libertylee.co.kr</a>
+          <a href="https://www.instagram.com/libertylee.co.kr/" target="_blank" rel="noopener" aria-label="인스타그램 @libertylee.co.kr (새 창)" data-en-aria-label="Instagram @libertylee.co.kr (new tab)" data-fr-aria-label="Instagram @libertylee.co.kr (nouvel onglet)" data-es-aria-label="Instagram @libertylee.co.kr (nueva pestaña)" data-zh-cn-aria-label="Instagram @libertylee.co.kr（新窗口）" data-zh-tw-aria-label="Instagram @libertylee.co.kr（新視窗）">Instagram · @libertylee.co.kr</a>
         </div>
       </div>
 
-      <p class="contact__note" data-en="Bookings run through 33m2. For anything else, call or email me.">예약은 삼삼엠투(33m2)에서, 그 외 문의는 전화나 이메일로 주셔도 됩니다.</p>
+      <p class="contact__note" data-en="Bookings run through 33m2. For anything else, call or email me." data-fr="Les réservations passent par 33m2. Pour toute autre question, appelez-moi ou écrivez-moi." data-es="Las reservas se realizan por 33m2. Para cualquier otra consulta, llámame o escríbeme." data-zh-cn="预订请通过 33m2 进行，其他咨询欢迎来电或发送邮件。" data-zh-tw="預訂請透過 33m2 進行，其他諮詢歡迎來電或發送郵件。">예약은 삼삼엠투(33m2)에서, 그 외 문의는 전화나 이메일로 주셔도 됩니다.</p>
     </div>
   </section>
 </main>
@@ -440,12 +467,12 @@
       </div>
     </div>
     <div class="footer__meta">
-      <p class="footer__rooms"><span data-en="Gangnam Central Prugio City · 825-20 Yeoksam-dong, Gangnam-gu, Seoul">강남센트럴푸르지오시티 · 서울 강남구 역삼동 825-20</span><span data-en="Halla Vivaldi Studio 193 · 1363-25 Seocho-dong, Seocho-gu, Seoul">한라비발디스튜디오193 · 서울 서초구 서초동 1363-25</span><span data-en="Seocho Daewoo Dioville · 1355-17 Seocho-dong, Seocho-gu, Seoul">서초대우디오빌 · 서울 서초구 서초동 1355-17</span></p>
+      <p class="footer__rooms"><span data-en="Gangnam Central Prugio City · 825-20 Yeoksam-dong, Gangnam-gu, Seoul" data-fr="Gangnam Central Prugio City · 825-20 Yeoksam-dong, Gangnam-gu, Séoul" data-es="Gangnam Central Prugio City · 825-20 Yeoksam-dong, Gangnam-gu, Seúl" data-zh-cn="江南中央Prugio City · 首尔江南区驿三洞 825-20" data-zh-tw="江南中央Prugio City · 首爾江南區驛三洞 825-20">강남센트럴푸르지오시티 · 서울 강남구 역삼동 825-20</span><span data-en="Halla Vivaldi Studio 193 · 1363-25 Seocho-dong, Seocho-gu, Seoul" data-fr="Halla Vivaldi Studio 193 · 1363-25 Seocho-dong, Seocho-gu, Séoul" data-es="Halla Vivaldi Studio 193 · 1363-25 Seocho-dong, Seocho-gu, Seúl" data-zh-cn="汉拿Vivaldi Studio 193 · 首尔瑞草区瑞草洞 1363-25" data-zh-tw="漢拿Vivaldi Studio 193 · 首爾瑞草區瑞草洞 1363-25">한라비발디스튜디오193 · 서울 서초구 서초동 1363-25</span><span data-en="Seocho Daewoo Dioville · 1355-17 Seocho-dong, Seocho-gu, Seoul" data-fr="Seocho Daewoo Dioville · 1355-17 Seocho-dong, Seocho-gu, Séoul" data-es="Seocho Daewoo Dioville · 1355-17 Seocho-dong, Seocho-gu, Seúl" data-zh-cn="瑞草大宇Dioville · 首尔瑞草区瑞草洞 1355-17" data-zh-tw="瑞草大宇Dioville · 首爾瑞草區瑞草洞 1355-17">서초대우디오빌 · 서울 서초구 서초동 1355-17</span></p>
     </div>
     <div class="footer__links">
       <a href="https://blog.libertylee.co.kr/" target="_blank" rel="noopener">JOURNAL / BLOG</a>
-      <a href="https://www.instagram.com/libertylee.co.kr/" target="_blank" rel="noopener" aria-label="인스타그램 @libertylee.co.kr (새 창)" data-en-aria-label="Instagram @libertylee.co.kr (new tab)">INSTAGRAM @libertylee.co.kr</a>
-      <a href="#contact" data-en="Book on 33m2">33m2 예약·문의</a>
+      <a href="https://www.instagram.com/libertylee.co.kr/" target="_blank" rel="noopener" aria-label="인스타그램 @libertylee.co.kr (새 창)" data-en-aria-label="Instagram @libertylee.co.kr (new tab)" data-fr-aria-label="Instagram @libertylee.co.kr (nouvel onglet)" data-es-aria-label="Instagram @libertylee.co.kr (nueva pestaña)" data-zh-cn-aria-label="Instagram @libertylee.co.kr（新窗口）" data-zh-tw-aria-label="Instagram @libertylee.co.kr（新視窗）">INSTAGRAM @libertylee.co.kr</a>
+      <a href="#contact" data-en="Book on 33m2" data-fr="Réserver sur 33m2" data-es="Reservar en 33m2" data-zh-cn="33m2 预订·咨询" data-zh-tw="33m2 預訂·諮詢">33m2 예약·문의</a>
       <a href="tel:+821030563433">+82 10-3056-3433</a>
       <a href="mailto:libertyleestay@gmail.com">libertyleestay@gmail.com</a>
       <p class="footer__host">Host: Dabhin Lee</p>
@@ -465,11 +492,11 @@
     <span class="bgm__label" id="bgmLabel">사운드</span>
   </button>
   <span class="bgm__sep" aria-hidden="true"></span>
-  <button class="bgm__list" id="bgmListBtn" type="button" aria-label="플레이리스트 열기" data-en-aria-label="Open playlist" title="플레이리스트" data-en-title="Playlist" aria-expanded="false" aria-controls="bgmPop">
+  <button class="bgm__list" id="bgmListBtn" type="button" aria-label="플레이리스트 열기" data-en-aria-label="Open playlist" data-fr-aria-label="Ouvrir la playlist" data-es-aria-label="Abrir lista de reproducción" data-zh-cn-aria-label="打开播放列表" data-zh-tw-aria-label="開啟播放清單" title="플레이리스트" data-en-title="Playlist" data-fr-title="Playlist" data-es-title="Lista de reproducción" data-zh-cn-title="播放列表" data-zh-tw-title="播放清單" aria-expanded="false" aria-controls="bgmPop">
     <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
   </button>
-  <div class="bgm__pop" id="bgmPop" role="group" aria-label="배경음악 플레이리스트" data-en-aria-label="Background music playlist" aria-hidden="true">
-    <p class="bgm__pop-head" data-en="Playlist">플레이리스트</p>
+  <div class="bgm__pop" id="bgmPop" role="group" aria-label="배경음악 플레이리스트" data-en-aria-label="Background music playlist" data-fr-aria-label="Playlist musicale de fond" data-es-aria-label="Lista de música de fondo" data-zh-cn-aria-label="背景音乐播放列表" data-zh-tw-aria-label="背景音樂播放清單" aria-hidden="true">
+    <p class="bgm__pop-head" data-en="Playlist" data-fr="Playlist" data-es="Lista de reproducción" data-zh-cn="播放列表" data-zh-tw="播放清單">플레이리스트</p>
     <button class="bgm__track" type="button" aria-pressed="false" data-bgm-idx="0">
       <span class="bgm__eq" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="bgm__track-name">Liberty Lee 1</span>
@@ -489,26 +516,26 @@
 </div>
 
 <!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="객실 사진 보기" data-en-aria-label="Room photo viewer" aria-hidden="true">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="객실 사진 보기" data-en-aria-label="Room photo viewer" data-fr-aria-label="Visionneuse de photos" data-es-aria-label="Visor de fotos de la habitación" data-zh-cn-aria-label="查看客房照片" data-zh-tw-aria-label="查看客房照片" aria-hidden="true">
   <div class="lightbox__top">
     <span class="lightbox__count" id="lightboxCount" aria-live="polite">1 / 6</span>
     <span class="lightbox__title" id="lightboxTitle"></span>
-    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="사진 닫기" data-en-aria-label="Close photo viewer">
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="사진 닫기" data-en-aria-label="Close photo viewer" data-fr-aria-label="Fermer la visionneuse" data-es-aria-label="Cerrar visor de fotos" data-zh-cn-aria-label="关闭照片" data-zh-tw-aria-label="關閉照片">
       <span></span><span></span>
     </button>
   </div>
-  <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button" aria-label="이전 사진" data-en-aria-label="Previous photo">
+  <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button" aria-label="이전 사진" data-en-aria-label="Previous photo" data-fr-aria-label="Photo précédente" data-es-aria-label="Foto anterior" data-zh-cn-aria-label="上一张" data-zh-tw-aria-label="上一張">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 4 L7 12 L15 20"/></svg>
   </button>
   <figure class="lightbox__figure">
     <img class="lightbox__img" id="lightboxImg" alt="">
     <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
   </figure>
-  <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="다음 사진" data-en-aria-label="Next photo">
+  <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="다음 사진" data-en-aria-label="Next photo" data-fr-aria-label="Photo suivante" data-es-aria-label="Foto siguiente" data-zh-cn-aria-label="下一张" data-zh-tw-aria-label="下一張">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4 L17 12 L9 20"/></svg>
   </button>
 </div>
 
-<script src="./assets/main.js?v=20261220a"></script>
+<script src="./assets/main.js?v=20261220b"></script>
 </body>
 </html>
