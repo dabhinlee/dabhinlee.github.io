@@ -499,10 +499,10 @@
 
   if (bgm && bgmBox && bgmBtn) {
     var BGM_VOL = 0.4;
-    var BGM_TRACKS = [
-      { src: './assets/bgm-can-we-kiss-forever.mp3?v=20261223a' },     /* Liberty Lee 1 · Can We Kiss Forever? 0:44–2:20 */
-      { src: './assets/bgm-neuanfang.mp3?v=20261223b' }  /* Liberty Lee 2 · Neuanfang 0:00–1:59 */
-    ];
+    /* one continuous file so its native loop carries 1 -> 2 -> 1 even while the phone is locked:
+       Liberty Lee 1 (0:44–2:20 of Can We Kiss Forever?, 95.6s) then Liberty Lee 2 (Neuanfang 0:00–1:59, 119s) */
+    var BGM_SRC = './assets/bgm-libertylee-loop.mp3?v=20261223a';
+    var BGM_STARTS = [0, 95.6];
     var BGM_STORE = 'll-bgm-v1';
     var bgmIdx = -1;          /* -1 = nothing loaded yet, so the first play starts at track 1 */
     var bgmSaved = { idx: 0, on: true };
@@ -530,8 +530,8 @@
       } catch (e) {}
     };
 
-    bgm.loop = false;
-    bgm.removeAttribute('loop');
+    bgm.loop = true;
+    bgm.setAttribute('loop', '');
     bgm.volume = BGM_VOL;
 
     var fadeTo = function (target, ms, done) {
@@ -575,11 +575,20 @@
     };
 
     var loadTrack = function (idx) {
-      bgmIdx = ((idx % BGM_TRACKS.length) + BGM_TRACKS.length) % BGM_TRACKS.length;
+      bgmIdx = ((idx % BGM_STARTS.length) + BGM_STARTS.length) % BGM_STARTS.length;
       bgmSaved.idx = bgmIdx;
       bgm.volume = 0;
-      bgm.src = BGM_TRACKS[bgmIdx].src;
-      bgm.load();
+      if (bgm.getAttribute('src') !== BGM_SRC) {
+        bgm.src = BGM_SRC;
+        bgm.load();
+        var seekOnce = function () {
+          bgm.removeEventListener('loadedmetadata', seekOnce);
+          try { bgm.currentTime = BGM_STARTS[bgmIdx] || 0; } catch (e) {}
+        };
+        bgm.addEventListener('loadedmetadata', seekOnce);
+      } else {
+        try { bgm.currentTime = BGM_STARTS[bgmIdx] || 0; } catch (e) {}
+      }
       syncPlaylist();
     };
 
@@ -661,17 +670,22 @@
       });
     }
 
-    /* a finished track hands over to the next one, 1 -> 2 -> 1 */
-    bgm.addEventListener('ended', function () {
+    /* the file itself loops (1 -> 2 -> 1); keep the playlist highlight on the half that is playing */
+    bgm.addEventListener('timeupdate', function () {
       if (bgmIdx < 0) return;
-      playTrack(bgmIdx + 1);
+      var want = bgm.currentTime >= BGM_STARTS[1] ? 1 : 0;
+      if (want !== bgmIdx) {
+        bgmIdx = want;
+        bgmSaved.idx = want;
+        syncPlaylist();
+      }
     });
 
-    /* if a file fails to load, try the other track instead of going silent */
+    /* if the file fails to load, retry once before going quiet */
     bgm.addEventListener('error', function () {
-      if (!bgm.getAttribute('src') || errorRetries >= BGM_TRACKS.length - 1) return;
+      if (!bgm.getAttribute('src') || errorRetries >= 1) return;
       errorRetries += 1;
-      loadTrack(bgmIdx < 0 ? 0 : bgmIdx + 1);
+      bgm.load();
       playCurrent();
     });
 
