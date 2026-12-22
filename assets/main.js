@@ -568,7 +568,7 @@
     };
 
     var fmtBgmTime = function (sec) {
-      sec = Math.floor(sec || 0);
+      sec = Math.round(sec || 0);
       var mm = Math.floor(sec / 60);
       var ss = sec % 60;
       return mm + ':' + (ss < 10 ? '0' : '') + ss;
