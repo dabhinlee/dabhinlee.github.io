@@ -1549,7 +1549,7 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   .intro__inner { animation: none; }
 }
 
-/* ---------- ambient bgm : single sound toggle (Liberty Lee 1 · Can We Kiss Forever? 0:44–2:20) ---------- */
+/* ---------- ambient bgm : 2-track mini playlist (Liberty Lee 1 · Liberty Lee 2) ---------- */
 
 :root { --sound-clear: 116px; }
 
@@ -1590,14 +1590,14 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   box-shadow: 0 6px 22px rgba(28, 25, 23, .24);
 }
 
-/* the whole pill is one play / pause toggle */
+/* play / pause half of the pill */
 .bgm__toggle {
   display: inline-flex;
   align-items: center;
   gap: 9px;
   height: 100%;
-  padding: 0 15px;
-  border-radius: 999px;
+  padding: 0 11px 0 15px;
+  border-radius: 999px 0 0 999px;
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
@@ -1609,7 +1609,38 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 
 .bgm__toggle:active { transform: scale(.97); }
 
-.bgm__toggle:focus-visible {
+.bgm__sep {
+  display: block;
+  width: 1px;
+  height: 14px;
+  flex: none;
+  background: rgba(251, 248, 243, .2);
+  pointer-events: none;
+}
+
+/* playlist half: opens the mini list right above the pill */
+.bgm__list {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 100%;
+  padding: 0;
+  border-radius: 0 999px 999px 0;
+  color: rgba(251, 248, 243, .72);
+  transition: color .35s var(--ease), transform .35s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bgm__list:hover,
+.bgm.is-open .bgm__list { color: var(--ivory); }
+
+.bgm__list:active { transform: scale(.94); }
+
+.bgm__list svg { display: block; }
+
+.bgm__toggle:focus-visible,
+.bgm__list:focus-visible {
   outline: 1px solid rgba(251, 248, 243, .85);
   outline-offset: -3px;
 }
@@ -1669,12 +1700,134 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 .bgm.is-on .bgm__bars { opacity: 1; }
 .bgm.is-on .bgm__bars i { animation-play-state: running; }
 
+/* mini playlist popover, opens directly above the pill */
+.bgm__pop {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  width: min(252px, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid rgba(154, 123, 79, .42);
+  border-radius: 16px;
+  background: rgba(28, 25, 23, .92);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  color: rgba(251, 248, 243, .92);
+  font-size: 12.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.3;
+  box-shadow: 0 14px 38px rgba(28, 25, 23, .32);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity .28s var(--ease), transform .28s var(--ease), visibility 0s linear .28s;
+}
+
+.bgm.is-open .bgm__pop {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity .28s var(--ease), transform .28s var(--ease), visibility 0s;
+}
+
+.bgm__pop-head {
+  padding: 6px 10px 8px;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: rgba(251, 248, 243, .5);
+}
+
+.bgm__track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  color: rgba(251, 248, 243, .76);
+  font-size: 12.5px;
+  font-weight: 300;
+  letter-spacing: -.005em;
+  line-height: 1.3;
+  text-align: left;
+  transition: background .25s var(--ease), color .25s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bgm__track:hover {
+  background: rgba(251, 248, 243, .07);
+  color: var(--ivory);
+}
+
+.bgm__track:focus-visible {
+  outline: 1px solid rgba(251, 248, 243, .7);
+  outline-offset: -2px;
+}
+
+.bgm__track.is-current { color: var(--ivory); font-weight: 400; }
+
+.bgm__eq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 13px;
+  height: 12px;
+  flex: none;
+  color: var(--bronze);
+}
+
+.bgm__eq i {
+  display: block;
+  width: 2px;
+  height: 10px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: .4;
+  transform: scaleY(.45);
+  transform-origin: center;
+}
+
+.bgm__eq i:nth-child(2) { height: 12px; }
+.bgm__eq i:nth-child(3) { height: 8px; }
+
+.bgm__track.is-current .bgm__eq i { opacity: 1; }
+
+.bgm__track.is-playing .bgm__eq i {
+  animation: bgmBar 1.15s ease-in-out infinite;
+}
+.bgm__track.is-playing .bgm__eq i:nth-child(2) { animation-delay: .19s; }
+.bgm__track.is-playing .bgm__eq i:nth-child(3) { animation-delay: .38s; }
+
+.bgm__track-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bgm__track-dur {
+  flex: none;
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(251, 248, 243, .48);
+}
+
 /* keep the hero scroll cue clear of the floating sound pill */
 .hero__bottom { padding-right: var(--sound-clear); }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .bgm { background: rgba(28, 25, 23, .84); }
   .bgm.is-on { background: rgba(28, 25, 23, .9); }
+  .bgm__pop { background: #1C1917; }
 }
 
 @media (max-width: 1100px) {
@@ -1693,13 +1846,15 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
     font-size: 9px;
     letter-spacing: .24em;
   }
-  .bgm__toggle { gap: 8px; padding: 0 13px; }
+  .bgm__toggle { gap: 8px; padding: 0 9px 0 13px; }
+  .bgm__list { width: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bgm, .bgm__toggle { transition: none; }
+  .bgm, .bgm__toggle, .bgm__list, .bgm__pop, .bgm__track { transition: none; }
   .bgm__note, .bgm__bars { transition: none; }
   .bgm__bars i { animation: none; transform: scaleY(.7); }
+  .bgm__track.is-playing .bgm__eq i { animation: none; transform: scaleY(.7); }
 }
 
 /* ---------- language toggle (KR | EN | 简 | 繁 | FR | ES) ---------- */
