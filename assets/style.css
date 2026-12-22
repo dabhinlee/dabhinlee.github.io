@@ -1813,14 +1813,6 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   white-space: nowrap;
 }
 
-.bgm__track-dur {
-  flex: none;
-  font-size: 10.5px;
-  letter-spacing: .04em;
-  font-variant-numeric: tabular-nums;
-  color: rgba(251, 248, 243, .48);
-}
-
 /* keep the hero scroll cue clear of the floating sound pill */
 .hero__bottom { padding-right: var(--sound-clear); }
 
