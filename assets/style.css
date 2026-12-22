@@ -1743,6 +1743,7 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
 }
 
 .bgm__track {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1819,6 +1820,27 @@ html.js .reveal.is-in { opacity: 1; transform: none; }
   letter-spacing: .04em;
   font-variant-numeric: tabular-nums;
   color: rgba(251, 248, 243, .48);
+}
+
+.bgm__progress {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 5px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(251, 248, 243, .12);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bgm__progress i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--bronze);
+  transition: width .3s linear;
 }
 
 /* keep the hero scroll cue clear of the floating sound pill */
