@@ -493,18 +493,11 @@
   var bgmBox = document.getElementById('bgm');
   var bgmBtn = document.getElementById('bgmToggle');
   var bgmLabel = document.getElementById('bgmLabel');
-  var bgmListBtn = document.getElementById('bgmListBtn');
-  var bgmPop = document.getElementById('bgmPop');
-  var bgmRows = bgmPop ? bgmPop.querySelectorAll('[data-bgm-idx]') : [];
 
   if (bgm && bgmBox && bgmBtn) {
     var BGM_VOL = 0.4;
     var BGM_VER = '20261222a';
-    var BGM_TRACKS = [
-      { src: './assets/bgm-can-we-kiss-forever.mp3?v=' + BGM_VER }
-    ];
-    var bgmIdx = -1;          /* -1 = nothing picked yet, so the first play starts at track 1 */
-    var bgmOpen = false;
+    var BGM_SRC = './assets/bgm-can-we-kiss-forever.mp3?v=' + BGM_VER;
     var errorRetries = 0;
     var fadeTimer = null;
 
@@ -530,16 +523,6 @@
       }, 40);
     };
 
-    var syncPlaylist = function () {
-      var playing = !bgm.paused && bgmIdx >= 0;
-      for (var i = 0; i < bgmRows.length; i++) {
-        var on = i === bgmIdx;
-        bgmRows[i].classList.toggle('is-current', on);
-        bgmRows[i].classList.toggle('is-playing', on && playing);
-        bgmRows[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-      }
-    };
-
     var setBgmState = function (on) {
       bgmBox.classList.toggle('is-on', on);
       bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -549,18 +532,16 @@
       if (bgmLabel) bgmLabel.textContent = on
         ? t('재생 중', 'Playing', '播放中', '播放中', 'Lecture', 'Sonando')
         : t('사운드', 'Sound', '声音', '聲音', 'Son', 'Sonido');
-      syncPlaylist();
     };
 
-    var loadTrack = function (idx) {
-      bgmIdx = ((idx % BGM_TRACKS.length) + BGM_TRACKS.length) % BGM_TRACKS.length;
+    var loadTrack = function () {
       bgm.volume = 0;
-      bgm.src = BGM_TRACKS[bgmIdx].src;
+      bgm.src = BGM_SRC;
       bgm.load();
-      syncPlaylist();
     };
 
     var playCurrent = function () {
+      if (!bgm.getAttribute('src')) loadTrack();
       bgm.volume = 0;
       var req = bgm.play();
       if (req && typeof req.then === 'function') {
@@ -575,16 +556,9 @@
       }
     };
 
-    var playTrack = function (idx) {
-      errorRetries = 0;
-      loadTrack(idx);
-      playCurrent();
-    };
-
-    /* the play / pause side: first press starts track 1 unless a track was already picked */
+    /* one toggle: first press loads and fades in Liberty Lee 1, next press fades out and pauses */
     bgmBtn.addEventListener('click', function () {
       if (bgm.paused) {
-        if (bgmIdx < 0 || !bgm.getAttribute('src')) loadTrack(0);
         playCurrent();
       } else {
         fadeTo(0, 420, function () {
@@ -594,67 +568,26 @@
       }
     });
 
-    /* the list side opens the mini playlist right above the pill; outside click or Escape closes it */
-    var openList = function () {
-      bgmOpen = true;
-      bgmBox.classList.add('is-open');
-      if (bgmListBtn) bgmListBtn.setAttribute('aria-expanded', 'true');
-      if (bgmPop) bgmPop.setAttribute('aria-hidden', 'false');
-    };
-    var closeList = function () {
-      if (!bgmOpen) return;
-      bgmOpen = false;
-      bgmBox.classList.remove('is-open');
-      if (bgmListBtn) bgmListBtn.setAttribute('aria-expanded', 'false');
-      if (bgmPop) bgmPop.setAttribute('aria-hidden', 'true');
-    };
-
-    if (bgmListBtn && bgmPop) {
-      bgmListBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (bgmOpen) closeList(); else openList();
-      });
-
-      Array.prototype.forEach.call(bgmRows, function (row) {
-        row.addEventListener('click', function () {
-          var idx = parseInt(row.getAttribute('data-bgm-idx'), 10);
-          if (isNaN(idx)) return;
-          playTrack(idx);
-        });
-      });
-
-      document.addEventListener('click', function (e) {
-        if (bgmOpen && !bgmBox.contains(e.target)) closeList();
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (bgmOpen && (e.key === 'Escape' || e.key === 'Esc')) {
-          closeList();
-          bgmListBtn.focus();
-        }
-      });
-    }
-
-    /* single track: native loop repeats it seamlessly; if a browser ignores loop, restart it */
+    /* native loop repeats the single track seamlessly; if a browser ignores loop, restart it */
     bgm.addEventListener('ended', function () {
-      if (bgmIdx < 0) return;
-      playTrack(bgmIdx);
+      loadTrack();
+      playCurrent();
     });
 
     /* if the file fails to load, retry it once instead of going silent */
     bgm.addEventListener('error', function () {
       if (!bgm.getAttribute('src') || errorRetries >= 1) return;
       errorRetries += 1;
-      loadTrack(bgmIdx < 0 ? 0 : bgmIdx);
+      loadTrack();
       playCurrent();
     });
 
-    bgm.addEventListener('playing', function () { errorRetries = 0; syncPlaylist(); });
+    bgm.addEventListener('playing', function () { errorRetries = 0; });
     bgm.addEventListener('play', function () { setBgmState(true); });
     bgm.addEventListener('pause', function () { setBgmState(false); });
     setBgmState(false);
 
-    /* keep the toggle and playlist wording in the chosen language */
+    /* keep the toggle wording in the chosen language */
     langHooks.push(function () {
       setBgmState(bgmBox.classList.contains('is-on'));
     });
@@ -671,10 +604,7 @@
       autoDone = true;
       stopAutoWatch();
       if (bgmBox.contains(e.target)) return;
-      if (bgm.paused) {
-        if (bgmIdx < 0 || !bgm.getAttribute('src')) loadTrack(0);
-        playCurrent();
-      }
+      if (bgm.paused) playCurrent();
     };
     document.addEventListener('touchend', onFirstGesture, true);
     document.addEventListener('click', onFirstGesture, true);
