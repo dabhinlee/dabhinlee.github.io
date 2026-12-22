@@ -488,51 +488,21 @@
     Array.prototype.forEach.call(items, function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- ambient bgm : 2-track mini playlist (Liberty Lee 1 · Liberty Lee 2) ---------- */
+  /* ---------- ambient bgm : single track (Liberty Lee 1 · Can We Kiss Forever? 0:44–2:20) ---------- */
   var bgm = document.getElementById('ll-bgm');
   var bgmBox = document.getElementById('bgm');
   var bgmBtn = document.getElementById('bgmToggle');
   var bgmLabel = document.getElementById('bgmLabel');
-  var bgmListBtn = document.getElementById('bgmListBtn');
-  var bgmPop = document.getElementById('bgmPop');
-  var bgmRows = bgmPop ? bgmPop.querySelectorAll('[data-bgm-idx]') : [];
 
   if (bgm && bgmBox && bgmBtn) {
     var BGM_VOL = 0.4;
-    var BGM_TRACKS = [
-      { src: './assets/bgm-can-we-kiss-forever.mp3?v=20261222a' },     /* Liberty Lee 1 · Can We Kiss Forever? 0:44–2:20 */
-      { src: './assets/bgm-i-will-leave-a-light-on.mp3?v=20261222c' }  /* Liberty Lee 2 · I Will Leave a Light On 0:00–1:40 */
-    ];
-    var BGM_STORE = 'll-bgm-v1';
-    var bgmIdx = -1;          /* -1 = nothing loaded yet, so the first play starts at the remembered track */
-    var bgmSaved = { idx: 0, on: true };
-    var bgmOpen = false;
+    var BGM_VER = '20261222a';
+    var BGM_SRC = './assets/bgm-can-we-kiss-forever.mp3?v=' + BGM_VER;
     var errorRetries = 0;
     var fadeTimer = null;
 
-    /* remember the chosen track and whether sound was left on, so a reload picks up where it left off */
-    try {
-      var bgmRaw = window.localStorage.getItem(BGM_STORE);
-      if (bgmRaw) {
-        var bgmSt = JSON.parse(bgmRaw);
-        if (bgmSt && typeof bgmSt === 'object') {
-          if (typeof bgmSt.idx === 'number' && bgmSt.idx >= 0 && bgmSt.idx < BGM_TRACKS.length) bgmSaved.idx = bgmSt.idx;
-          if (bgmSt.on === false) bgmSaved.on = false;
-        }
-      }
-    } catch (e) {}
-
-    var saveBgm = function (on) {
-      try {
-        window.localStorage.setItem(BGM_STORE, JSON.stringify({
-          idx: bgmIdx >= 0 ? bgmIdx : bgmSaved.idx,
-          on: on
-        }));
-      } catch (e) {}
-    };
-
-    bgm.loop = false;
-    bgm.removeAttribute('loop');
+    bgm.loop = true;
+    bgm.setAttribute('loop', '');
     bgm.volume = BGM_VOL;
 
     var fadeTo = function (target, ms, done) {
@@ -553,16 +523,6 @@
       }, 40);
     };
 
-    var syncPlaylist = function () {
-      var playing = !bgm.paused && bgmIdx >= 0;
-      for (var i = 0; i < bgmRows.length; i++) {
-        var on = i === bgmIdx;
-        bgmRows[i].classList.toggle('is-current', on);
-        bgmRows[i].classList.toggle('is-playing', on && playing);
-        bgmRows[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-      }
-    };
-
     var setBgmState = function (on) {
       bgmBox.classList.toggle('is-on', on);
       bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -572,121 +532,67 @@
       if (bgmLabel) bgmLabel.textContent = on
         ? t('재생 중', 'Playing', '播放中', '播放中', 'Lecture', 'Sonando')
         : t('사운드', 'Sound', '声音', '聲音', 'Son', 'Sonido');
-      syncPlaylist();
     };
 
-    var loadTrack = function (idx) {
-      bgmIdx = ((idx % BGM_TRACKS.length) + BGM_TRACKS.length) % BGM_TRACKS.length;
-      bgmSaved.idx = bgmIdx;
+    var loadTrack = function () {
       bgm.volume = 0;
-      bgm.src = BGM_TRACKS[bgmIdx].src;
+      bgm.src = BGM_SRC;
       bgm.load();
-      syncPlaylist();
     };
 
     var playCurrent = function () {
+      if (!bgm.getAttribute('src')) loadTrack();
       bgm.volume = 0;
       var req = bgm.play();
       if (req && typeof req.then === 'function') {
         req.then(function () {
           fadeTo(BGM_VOL, 1600);
-          saveBgm(true);
         }).catch(function () {
           bgm.volume = BGM_VOL;
           setBgmState(false);
         });
       } else {
         fadeTo(BGM_VOL, 1600);
-        saveBgm(true);
       }
     };
 
-    var playTrack = function (idx) {
-      errorRetries = 0;
-      loadTrack(idx);
-      playCurrent();
-    };
-
-    /* the play / pause side: first press starts the remembered track (Liberty Lee 1 by default) */
+    /* one toggle: first press loads and fades in Liberty Lee 1, next press fades out and pauses */
     bgmBtn.addEventListener('click', function () {
       if (bgm.paused) {
-        if (bgmIdx < 0 || !bgm.getAttribute('src')) loadTrack(bgmSaved.idx);
         playCurrent();
       } else {
         fadeTo(0, 420, function () {
           bgm.pause();
           bgm.volume = BGM_VOL;
-          saveBgm(false);
         });
       }
     });
 
-    /* the list side opens the mini playlist right above the pill; outside click or Escape closes it */
-    var openList = function () {
-      bgmOpen = true;
-      bgmBox.classList.add('is-open');
-      if (bgmListBtn) bgmListBtn.setAttribute('aria-expanded', 'true');
-      if (bgmPop) bgmPop.setAttribute('aria-hidden', 'false');
-    };
-    var closeList = function () {
-      if (!bgmOpen) return;
-      bgmOpen = false;
-      bgmBox.classList.remove('is-open');
-      if (bgmListBtn) bgmListBtn.setAttribute('aria-expanded', 'false');
-      if (bgmPop) bgmPop.setAttribute('aria-hidden', 'true');
-    };
-
-    if (bgmListBtn && bgmPop) {
-      bgmListBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        if (bgmOpen) closeList(); else openList();
-      });
-
-      Array.prototype.forEach.call(bgmRows, function (row) {
-        row.addEventListener('click', function () {
-          var idx = parseInt(row.getAttribute('data-bgm-idx'), 10);
-          if (isNaN(idx)) return;
-          playTrack(idx);
-        });
-      });
-
-      document.addEventListener('click', function (e) {
-        if (bgmOpen && !bgmBox.contains(e.target)) closeList();
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (bgmOpen && (e.key === 'Escape' || e.key === 'Esc')) {
-          closeList();
-          bgmListBtn.focus();
-        }
-      });
-    }
-
-    /* a finished track hands over to the next one, 1 -> 2 -> 1 */
+    /* native loop repeats the single track seamlessly; if a browser ignores loop, restart it */
     bgm.addEventListener('ended', function () {
-      if (bgmIdx < 0) return;
-      playTrack(bgmIdx + 1);
-    });
-
-    /* if a file fails to load, try the other track instead of going silent */
-    bgm.addEventListener('error', function () {
-      if (!bgm.getAttribute('src') || errorRetries >= BGM_TRACKS.length - 1) return;
-      errorRetries += 1;
-      loadTrack(bgmIdx < 0 ? 0 : bgmIdx + 1);
+      loadTrack();
       playCurrent();
     });
 
-    bgm.addEventListener('playing', function () { errorRetries = 0; syncPlaylist(); });
+    /* if the file fails to load, retry it once instead of going silent */
+    bgm.addEventListener('error', function () {
+      if (!bgm.getAttribute('src') || errorRetries >= 1) return;
+      errorRetries += 1;
+      loadTrack();
+      playCurrent();
+    });
+
+    bgm.addEventListener('playing', function () { errorRetries = 0; });
     bgm.addEventListener('play', function () { setBgmState(true); });
     bgm.addEventListener('pause', function () { setBgmState(false); });
     setBgmState(false);
 
-    /* keep the toggle and playlist wording in the chosen language */
+    /* keep the toggle wording in the chosen language */
     langHooks.push(function () {
       setBgmState(bgmBox.classList.contains('is-on'));
     });
 
-    /* first-touch autoplay: start (or resume) smoothly on the visitor's first gesture */
+    /* first-touch autoplay: start Liberty Lee 1 smoothly on the visitor's first gesture */
     var autoDone = false;
     var stopAutoWatch = function () {
       document.removeEventListener('touchend', onFirstGesture, true);
@@ -698,16 +604,11 @@
       autoDone = true;
       stopAutoWatch();
       if (bgmBox.contains(e.target)) return;
-      if (bgm.paused) {
-        if (bgmIdx < 0 || !bgm.getAttribute('src')) loadTrack(bgmSaved.idx);
-        playCurrent();
-      }
+      if (bgm.paused) playCurrent();
     };
-    if (bgmSaved.on) {
-      document.addEventListener('touchend', onFirstGesture, true);
-      document.addEventListener('click', onFirstGesture, true);
-      document.addEventListener('keydown', onFirstGesture, true);
-    }
+    document.addEventListener('touchend', onFirstGesture, true);
+    document.addEventListener('click', onFirstGesture, true);
+    document.addEventListener('keydown', onFirstGesture, true);
   }
 
   /* ---------- hero film sequence : rain hero -> LIBERTY LEE title -> 1·2·3호점 film -> loop ---------- */
