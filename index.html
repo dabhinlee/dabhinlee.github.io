@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Google tag (gtag.js) -->
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get('notrack');
+    if (q === '1') localStorage.setItem('ll_notrack', '1');
+    if (q === '0') localStorage.removeItem('ll_notrack');
+    if (localStorage.getItem('ll_notrack') === '1') {
+      window['ga-disable-G-3B1B2L2MXD'] = true;
+    }
+  } catch (e) {}
+})();
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3B1B2L2MXD"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
