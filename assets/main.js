@@ -488,7 +488,7 @@
     Array.prototype.forEach.call(items, function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- ambient bgm : 3-track mini playlist (Can We Kiss Forever? · Chill House · Melodic Future Bass) ---------- */
+  /* ---------- ambient bgm : single track (Liberty Lee 1 · Can We Kiss Forever? 0:44–2:20) ---------- */
   var bgm = document.getElementById('ll-bgm');
   var bgmBox = document.getElementById('bgm');
   var bgmBtn = document.getElementById('bgmToggle');
@@ -499,19 +499,17 @@
 
   if (bgm && bgmBox && bgmBtn) {
     var BGM_VOL = 0.4;
-    var BGM_VER = '20261219e';
+    var BGM_VER = '20261222a';
     var BGM_TRACKS = [
-      { src: './assets/bgm-can-we-kiss-forever.mp3?v=' + BGM_VER },
-      { src: './assets/bgm-melodic-future.mp3?v=' + BGM_VER },
-      { src: './assets/bgm-1.mp3?v=' + BGM_VER }
+      { src: './assets/bgm-can-we-kiss-forever.mp3?v=' + BGM_VER }
     ];
     var bgmIdx = -1;          /* -1 = nothing picked yet, so the first play starts at track 1 */
     var bgmOpen = false;
     var errorRetries = 0;
     var fadeTimer = null;
 
-    bgm.loop = false;
-    bgm.removeAttribute('loop');
+    bgm.loop = true;
+    bgm.setAttribute('loop', '');
     bgm.volume = BGM_VOL;
 
     var fadeTo = function (target, ms, done) {
@@ -637,16 +635,17 @@
       });
     }
 
-    /* a finished track hands over to the next one in the list, 1 -> 2 -> 3 -> 1 */
+    /* single track: native loop repeats it seamlessly; if a browser ignores loop, restart it */
     bgm.addEventListener('ended', function () {
-      playTrack(bgmIdx + 1);
+      if (bgmIdx < 0) return;
+      playTrack(bgmIdx);
     });
 
-    /* if a file fails to load, try the next track instead of going silent */
+    /* if the file fails to load, retry it once instead of going silent */
     bgm.addEventListener('error', function () {
-      if (!bgm.getAttribute('src') || errorRetries >= BGM_TRACKS.length - 1) return;
+      if (!bgm.getAttribute('src') || errorRetries >= 1) return;
       errorRetries += 1;
-      loadTrack(bgmIdx + 1);
+      loadTrack(bgmIdx < 0 ? 0 : bgmIdx);
       playCurrent();
     });
 
