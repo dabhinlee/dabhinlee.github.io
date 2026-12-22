@@ -501,7 +501,7 @@
     var BGM_VOL = 0.4;
     var BGM_TRACKS = [
       { src: './assets/bgm-can-we-kiss-forever.mp3?v=20261222a' },     /* Liberty Lee 1 · Can We Kiss Forever? 0:44–2:20 */
-      { src: './assets/bgm-i-will-leave-a-light-on.mp3?v=20261222c' }  /* Liberty Lee 2 · I Will Leave a Light On 0:00–1:40 */
+      { src: './assets/bgm-neuanfang.mp3?v=20261223a' }  /* Liberty Lee 2 · Neuanfang 0:00–1:59 */
     ];
     var BGM_STORE = 'll-bgm-v1';
     var bgmIdx = -1;          /* -1 = nothing loaded yet, so the first play starts at the remembered track */
