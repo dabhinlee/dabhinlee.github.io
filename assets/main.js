@@ -504,19 +504,18 @@
       { src: './assets/bgm-neuanfang.mp3?v=20261223a' }  /* Liberty Lee 2 · Neuanfang 0:00–1:59 */
     ];
     var BGM_STORE = 'll-bgm-v1';
-    var bgmIdx = -1;          /* -1 = nothing loaded yet, so the first play starts at the remembered track */
+    var bgmIdx = -1;          /* -1 = nothing loaded yet, so the first play starts at track 1 */
     var bgmSaved = { idx: 0, on: true };
     var bgmOpen = false;
     var errorRetries = 0;
     var fadeTimer = null;
 
-    /* remember the chosen track and whether sound was left on, so a reload picks up where it left off */
+    /* always start from track 1 (Liberty Lee 1) on a fresh visit — only remember whether sound was left on */
     try {
       var bgmRaw = window.localStorage.getItem(BGM_STORE);
       if (bgmRaw) {
         var bgmSt = JSON.parse(bgmRaw);
         if (bgmSt && typeof bgmSt === 'object') {
-          if (typeof bgmSt.idx === 'number' && bgmSt.idx >= 0 && bgmSt.idx < BGM_TRACKS.length) bgmSaved.idx = bgmSt.idx;
           if (bgmSt.on === false) bgmSaved.on = false;
         }
       }
