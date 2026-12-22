@@ -496,11 +496,6 @@
   var bgmListBtn = document.getElementById('bgmListBtn');
   var bgmPop = document.getElementById('bgmPop');
   var bgmRows = bgmPop ? bgmPop.querySelectorAll('[data-bgm-idx]') : [];
-  var bgmDurs = [];
-  for (var d0 = 0; d0 < bgmRows.length; d0++) {
-    var dur0 = bgmRows[d0].querySelector('.bgm__track-dur');
-    bgmDurs.push(dur0 ? dur0.textContent : '');
-  }
 
   if (bgm && bgmBox && bgmBtn) {
     var BGM_VOL = 0.4;
@@ -567,23 +562,6 @@
       }
     };
 
-    var fmtBgmTime = function (sec) {
-      sec = Math.round(sec || 0);
-      var mm = Math.floor(sec / 60);
-      var ss = sec % 60;
-      return mm + ':' + (ss < 10 ? '0' : '') + ss;
-    };
-
-    /* show elapsed / total time on the row that is playing */
-    var syncProgress = function () {
-      var total = (bgm.duration && isFinite(bgm.duration)) ? bgm.duration : 0;
-      var pos = Math.min(bgm.currentTime || 0, total || 0);
-      for (var p = 0; p < bgmRows.length; p++) {
-        var dEl = bgmRows[p].querySelector('.bgm__track-dur');
-        if (dEl) dEl.textContent = (p === bgmIdx && total) ? (fmtBgmTime(pos) + ' / ' + fmtBgmTime(total)) : (bgmDurs[p] || '');
-      }
-    };
-
     var setBgmState = function (on) {
       bgmBox.classList.toggle('is-on', on);
       bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -603,7 +581,6 @@
       bgm.src = BGM_TRACKS[bgmIdx].src;
       bgm.load();
       syncPlaylist();
-      syncProgress();
     };
 
     var playCurrent = function () {
@@ -698,11 +675,7 @@
       playCurrent();
     });
 
-    bgm.addEventListener('playing', function () { errorRetries = 0; syncPlaylist(); syncProgress(); });
-    bgm.addEventListener('timeupdate', syncProgress);
-    bgm.addEventListener('loadedmetadata', syncProgress);
-    bgm.addEventListener('durationchange', syncProgress);
-    bgm.addEventListener('seeked', syncProgress);
+    bgm.addEventListener('playing', function () { errorRetries = 0; syncPlaylist(); });
     bgm.addEventListener('play', function () { setBgmState(true); });
     bgm.addEventListener('pause', function () { setBgmState(false); });
     setBgmState(false);
