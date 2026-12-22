@@ -574,15 +574,13 @@
       return mm + ':' + (ss < 10 ? '0' : '') + ss;
     };
 
-    /* show elapsed / total time and a thin progress bar on the row that is playing */
+    /* show elapsed / total time on the row that is playing */
     var syncProgress = function () {
       var total = (bgm.duration && isFinite(bgm.duration)) ? bgm.duration : 0;
       var pos = Math.min(bgm.currentTime || 0, total || 0);
       for (var p = 0; p < bgmRows.length; p++) {
         var dEl = bgmRows[p].querySelector('.bgm__track-dur');
-        var bEl = bgmRows[p].querySelector('.bgm__progress i');
         if (dEl) dEl.textContent = (p === bgmIdx && total) ? (fmtBgmTime(pos) + ' / ' + fmtBgmTime(total)) : (bgmDurs[p] || '');
-        if (bEl) bEl.style.width = (p === bgmIdx && total) ? (Math.max(0, Math.min(100, (pos / total) * 100)) + '%') : '0%';
       }
     };
 
