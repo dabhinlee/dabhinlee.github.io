@@ -488,7 +488,7 @@
     Array.prototype.forEach.call(items, function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- ambient bgm : 2-track mini playlist (Liberty Lee 1 · Liberty Lee 2) ---------- */
+  /* ---------- ambient bgm : 3-track mini playlist (Liberty Lee 1 · Liberty Lee 2 · Liberty Lee 3) ---------- */
   var bgm = document.getElementById('ll-bgm');
   var bgmBox = document.getElementById('bgm');
   var bgmBtn = document.getElementById('bgmToggle');
@@ -499,10 +499,11 @@
 
   if (bgm && bgmBox && bgmBtn) {
     var BGM_VOL = 0.4;
-    /* one continuous file so its native loop carries 1 -> 2 -> 1 even while the phone is locked:
-       Liberty Lee 1 (0:44–2:20 of Can We Kiss Forever?, 95.6s) then Liberty Lee 2 (Neuanfang 0:00–1:59, 119s) */
-    var BGM_SRC = './assets/bgm-libertylee-loop.mp3?v=20261223a';
-    var BGM_STARTS = [0, 95.6];
+    /* one continuous file so its native loop carries 1 -> 2 -> 3 -> 1 even while the phone is locked:
+       Liberty Lee 1 (0:44–2:20 of Can We Kiss Forever?, 95.6s) · Liberty Lee 2 (late-night R&B, 0:00–1:20, 80s) ·
+       Liberty Lee 3 (Neuanfang 0:00–1:59, 119s) */
+    var BGM_SRC = './assets/bgm-libertylee-loop.mp3?v=20261223b';
+    var BGM_STARTS = [0, 95.6, 175.6];
     var BGM_STORE = 'll-bgm-v1';
     var bgmIdx = -1;          /* -1 = nothing loaded yet, so the first play starts at track 1 */
     var bgmSaved = { idx: 0, on: true };
@@ -670,10 +671,13 @@
       });
     }
 
-    /* the file itself loops (1 -> 2 -> 1); keep the playlist highlight on the half that is playing */
+    /* the file itself loops (1 -> 2 -> 3 -> 1); keep the playlist highlight on the track that is playing */
     bgm.addEventListener('timeupdate', function () {
       if (bgmIdx < 0) return;
-      var want = bgm.currentTime >= BGM_STARTS[1] ? 1 : 0;
+      var want = 0;
+      for (var s = 1; s < BGM_STARTS.length; s++) {
+        if (bgm.currentTime >= BGM_STARTS[s]) want = s;
+      }
       if (want !== bgmIdx) {
         bgmIdx = want;
         bgmSaved.idx = want;
