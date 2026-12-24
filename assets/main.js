@@ -500,10 +500,10 @@
   if (bgm && bgmBox && bgmBtn) {
     var BGM_VOL = 0.4;
     /* one continuous file so its native loop carries 1 -> 2 -> 3 -> 1 even while the phone is locked:
-       Liberty Lee 1 (0:44–2:20 of Can We Kiss Forever?, 95.6s) · Liberty Lee 2 (late-night R&B, 0:00–1:20, 80s) ·
+       Liberty Lee 1 (Focus Drive, 0:00–1:57, 116.928s) · Liberty Lee 2 (0:44–2:20 of Can We Kiss Forever?, 95.6s) ·
        Liberty Lee 3 (Neuanfang 0:00–1:59, 119s) */
-    var BGM_SRC = './assets/bgm-libertylee-loop.mp3?v=20261223b';
-    var BGM_STARTS = [0, 95.6, 175.6];
+    var BGM_SRC = './assets/bgm-libertylee-loop.mp3?v=20261225a';
+    var BGM_STARTS = [0, 116.928, 212.528];
     var BGM_STORE = 'll-bgm-v1';
     var bgmIdx = -1;          /* -1 = nothing loaded yet, so the first play starts at track 1 */
     var bgmSaved = { idx: 0, on: true };
