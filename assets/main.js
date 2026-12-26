@@ -488,7 +488,7 @@
     Array.prototype.forEach.call(items, function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- ambient bgm : 3-track mini playlist (Liberty Lee 1 · Liberty Lee 2 · Liberty Lee 3) ---------- */
+  /* ---------- ambient bgm : 4-track mini playlist (Liberty Lee 1 · Liberty Lee 2 · Liberty Lee 3 · Liberty Lee 4) ---------- */
   var bgm = document.getElementById('ll-bgm');
   var bgmBox = document.getElementById('bgm');
   var bgmBtn = document.getElementById('bgmToggle');
@@ -499,11 +499,11 @@
 
   if (bgm && bgmBox && bgmBtn) {
     var BGM_VOL = 0.4;
-    /* one continuous file so its native loop carries 1 -> 2 -> 3 -> 1 even while the phone is locked:
-       Liberty Lee 1 (Focus Drive, 0:00–1:57, 116.928s) · Liberty Lee 2 (0:44–2:20 of Can We Kiss Forever?, 95.6s) ·
-       Liberty Lee 3 (Neuanfang 0:00–1:59, 119s) */
-    var BGM_SRC = './assets/bgm-libertylee-loop.mp3?v=20261225a';
-    var BGM_STARTS = [0, 116.928, 212.528];
+    /* one continuous file so its native loop carries 1 -> 2 -> 3 -> 4 -> 1 even while the phone is locked:
+       Liberty Lee 1 (Sunset Pulse, 0:00–2:13, 133.2s) · Liberty Lee 2 (0:44–2:20 of Can We Kiss Forever?, 95.6s) ·
+       Liberty Lee 3 (Neuanfang 0:00–1:59, 119s) · Liberty Lee 4 (Focus Drive, 0:00–1:57, 116.928s) */
+    var BGM_SRC = './assets/bgm-libertylee-loop.mp3?v=20261227a';
+    var BGM_STARTS = [0, 133.2, 228.8, 347.8];
     var BGM_STORE = 'll-bgm-v1';
     var bgmIdx = -1;          /* -1 = nothing loaded yet, so the first play starts at track 1 */
     var bgmSaved = { idx: 0, on: true };
@@ -593,19 +593,21 @@
       syncPlaylist();
     };
 
-    var playCurrent = function () {
+    var playCurrent = function (fadeMs) {
+      var fade = fadeMs || 1600;
       bgm.volume = 0;
       var req = bgm.play();
       if (req && typeof req.then === 'function') {
         req.then(function () {
-          fadeTo(BGM_VOL, 1600);
+          fadeTo(BGM_VOL, fade);
           saveBgm(true);
         }).catch(function () {
+          /* autoplay blocked (no user gesture yet): stay quiet and wait for the first gesture */
           bgm.volume = BGM_VOL;
           setBgmState(false);
         });
       } else {
-        fadeTo(BGM_VOL, 1600);
+        fadeTo(BGM_VOL, fade);
         saveBgm(true);
       }
     };
@@ -671,7 +673,7 @@
       });
     }
 
-    /* the file itself loops (1 -> 2 -> 3 -> 1); keep the playlist highlight on the track that is playing */
+    /* the file itself loops (1 -> 2 -> 3 -> 4 -> 1); keep the playlist highlight on the track that is playing */
     bgm.addEventListener('timeupdate', function () {
       if (bgmIdx < 0) return;
       var want = 0;
@@ -703,27 +705,47 @@
       setBgmState(bgmBox.classList.contains('is-on'));
     });
 
-    /* first-touch autoplay: start (or resume) smoothly on the visitor's first gesture */
+    /* play right on page entry when the browser allows it; if autoplay is blocked (promise rejected),
+       keep listening and start on the visitor's first gesture instead — autoDone is only spent once
+       playback really begins (or the visitor taps the pill itself), so a manual pause stays paused */
     var autoDone = false;
+    var autoWatch = false;
     var stopAutoWatch = function () {
+      if (!autoWatch) return;
+      autoWatch = false;
+      document.removeEventListener('pointerdown', onFirstGesture, true);
+      document.removeEventListener('touchstart', onFirstGesture, true);
       document.removeEventListener('touchend', onFirstGesture, true);
       document.removeEventListener('click', onFirstGesture, true);
       document.removeEventListener('keydown', onFirstGesture, true);
     };
-    var onFirstGesture = function (e) {
-      if (autoDone) return;
-      autoDone = true;
-      stopAutoWatch();
-      if (bgmBox.contains(e.target)) return;
-      if (bgm.paused) {
-        if (bgmIdx < 0 || !bgm.getAttribute('src')) loadTrack(bgmSaved.idx);
-        playCurrent();
-      }
-    };
-    if (bgmSaved.on) {
+    var startAutoWatch = function () {
+      if (autoWatch || autoDone) return;
+      autoWatch = true;
+      document.addEventListener('pointerdown', onFirstGesture, true);
+      document.addEventListener('touchstart', onFirstGesture, true);
       document.addEventListener('touchend', onFirstGesture, true);
       document.addEventListener('click', onFirstGesture, true);
       document.addEventListener('keydown', onFirstGesture, true);
+    };
+    var onFirstGesture = function (e) {
+      if (autoDone) return;
+      if (bgmBox.contains(e.target) || !bgm.paused) {
+        autoDone = true;
+        stopAutoWatch();
+        return;
+      }
+      if (bgmIdx < 0 || !bgm.getAttribute('src')) loadTrack(bgmSaved.idx);
+      playCurrent(700);
+    };
+    bgm.addEventListener('playing', function () {
+      autoDone = true;
+      stopAutoWatch();
+    });
+    if (bgmSaved.on) {
+      loadTrack(0);
+      playCurrent(400);
+      startAutoWatch();
     }
   }
 
