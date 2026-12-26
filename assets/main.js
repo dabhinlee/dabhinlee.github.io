@@ -488,7 +488,7 @@
     Array.prototype.forEach.call(items, function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- ambient bgm : 4-track mini playlist (Liberty Lee 1 · Liberty Lee 2 · Liberty Lee 3 · Liberty Lee 4) ---------- */
+  /* ---------- ambient bgm : 5-track mini playlist (Liberty Lee 1 · Liberty Lee 2 · Liberty Lee 3 · Liberty Lee 4 · Liberty Lee 5) ---------- */
   var bgm = document.getElementById('ll-bgm');
   var bgmBox = document.getElementById('bgm');
   var bgmBtn = document.getElementById('bgmToggle');
@@ -499,11 +499,12 @@
 
   if (bgm && bgmBox && bgmBtn) {
     var BGM_VOL = 0.4;
-    /* one continuous file so its native loop carries 1 -> 2 -> 3 -> 4 -> 1 even while the phone is locked:
-       Liberty Lee 1 (Sunset Pulse, 0:00–2:13, 133.2s) · Liberty Lee 2 (0:44–2:20 of Can We Kiss Forever?, 95.6s) ·
-       Liberty Lee 3 (Neuanfang 0:00–1:59, 119s) · Liberty Lee 4 (Focus Drive, 0:00–1:57, 116.928s) */
-    var BGM_SRC = './assets/bgm-libertylee-loop.mp3?v=20261227a';
-    var BGM_STARTS = [0, 133.2, 228.8, 347.8];
+    /* one continuous file so its native loop carries 1 -> 2 -> 3 -> 4 -> 5 -> 1 even while the phone is locked:
+       Liberty Lee 1 (DannyHO – Tear It Up, 0:00–3:31, 210.569s) · Liberty Lee 2 (Sunset Pulse, 0:00–2:13, 133.2s) ·
+       Liberty Lee 3 (0:44–2:20 of Can We Kiss Forever?, 95.6s) · Liberty Lee 4 (Neuanfang 0:00–1:59, 119s) ·
+       Liberty Lee 5 (Focus Drive, 0:00–1:57, 116.928s) */
+    var BGM_SRC = './assets/bgm-libertylee-loop.mp3?v=20261227b';
+    var BGM_STARTS = [0, 210.569, 343.769, 439.369, 558.369];
     var BGM_STORE = 'll-bgm-v1';
     var bgmIdx = -1;          /* -1 = nothing loaded yet, so the first play starts at track 1 */
     var bgmSaved = { idx: 0, on: true };
@@ -673,7 +674,7 @@
       });
     }
 
-    /* the file itself loops (1 -> 2 -> 3 -> 4 -> 1); keep the playlist highlight on the track that is playing */
+    /* the file itself loops (1 -> 2 -> 3 -> 4 -> 5 -> 1); keep the playlist highlight on the track that is playing */
     bgm.addEventListener('timeupdate', function () {
       if (bgmIdx < 0) return;
       var want = 0;
